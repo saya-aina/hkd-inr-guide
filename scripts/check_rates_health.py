@@ -11,6 +11,7 @@ LIVE_WARN = ["panda"]  # promo-only; warn if missing
 BOARD = ["icici", "axisremit", "hdfc", "kotak", "hsbc", "dbs"]  # daily bank board rates (failure if missing)
 BOARD_WARN = ["federalbank", "bochk"]  # warn only: its site sometimes serves a bot-challenge page
 MAX_AGE_H = 6
+GRACE_H = {"instarem": 24}  # temporary: tolerate a short Instarem API outage; alerts again after 24 h
 
 d = json.load(open("rates.json"))
 problems = []
@@ -28,8 +29,9 @@ for pid in LIVE:
     except Exception:
         problems.append("%s has no valid fetched_at" % pid)
         continue
-    if age > MAX_AGE_H:
-        problems.append("%s live quote is %.1f h old (limit %d h)" % (pid, age, MAX_AGE_H))
+    limit = GRACE_H.get(pid, MAX_AGE_H)
+    if age > limit:
+        problems.append("%s live quote is %.1f h old (limit %d h)" % (pid, age, limit))
 for pid in BOARD:
     p = by_id.get(pid, {})
     if p.get("source") != "board":
