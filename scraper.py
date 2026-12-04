@@ -710,7 +710,8 @@ def board_cached_or_fetch(key: str, fn, mid: float, prev: dict[str, dict[str, An
 
 CURATED_ONLY = [
     "mg",
-]  # must match PROVIDERS in assets/providers.js (15 in total with the four live ones)
+    "wirebarley",  # no public rate feed (its rate call only answers its own app); checked by hand
+]  # must match PROVIDERS in assets/providers.js (16 in total with the four live ones)
 
 
 # ---------------------------------------------------------------------------

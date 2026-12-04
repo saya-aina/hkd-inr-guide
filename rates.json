@@ -188,6 +188,10 @@
     {
       "id": "mg",
       "source": "curated"
+    },
+    {
+      "id": "wirebarley",
+      "source": "curated"
     }
   ],
   "note": "Live per-provider fees are populated only where a public API exists. 'curated' entries read their fee/margin from the PROVIDERS table in index.html; 'unavailable' entries attempted a live fetch and failed."
