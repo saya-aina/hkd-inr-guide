@@ -3,57 +3,89 @@
 Run after the rates commit step. A failing job makes GitHub email the repo owner.
 Checks: Wise supplied the mid-market rate, and every live provider has a fresh
 (under 6 hours old) quote from its own source.
+
+Two severities, so a provider-side outage stops emailing once an hour for days:
+
+  * BROKEN  - wrong mid_source, a source field that isn't what we expect, or a
+              timestamp we can't parse. That means our code or the feed's shape
+              changed, which only we can fix -> fail every run, as before.
+  * STALE   - the entry looks right, it's just old. That almost always means the
+              PROVIDER is down, and no amount of emailing makes them come back
+              faster -> fail once a day (ALERT_HOUR_UTC) and warn on every other
+              run, so it stays visible in the log without filling the inbox.
+
+Staleness is still worth knowing about: the site keeps using a live quote for up
+to 36 h (see assets/providers.js), so anything older than that has already
+dropped back to the curated figure.
 """
 import json, sys, datetime as dt
 
 LIVE = ["wise", "instarem", "ofx", "wu", "currencyfair"]
 LIVE_WARN = ["panda"]  # promo-only; warn if missing
-BOARD = ["icici", "axisremit", "hdfc", "kotak", "hsbc", "dbs"]  # daily bank board rates (failure if missing)
+BOARD = ["icici", "axisremit", "hdfc", "kotak", "hsbc", "dbs"]  # daily bank board rates
 BOARD_WARN = ["federalbank", "bochk"]  # warn only: its site sometimes serves a bot-challenge page
 MAX_AGE_H = 6
-GRACE_H = {"instarem": 24}  # temporary: tolerate a short Instarem API outage; alerts again after 24 h
+ALERT_HOUR_UTC = 9  # the one run a day where staleness alone may fail the job
 
 d = json.load(open("rates.json"))
-problems = []
-if d.get("mid_source") != "wise":
-    problems.append("mid_source is %r (expected 'wise'): Wise feed fell back" % d.get("mid_source"))
 now = dt.datetime.now(dt.timezone.utc)
+broken, stale = [], []
+
+
+def age_h(ts):
+    t = dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    return (now - t).total_seconds() / 3600
+
+
+if d.get("mid_source") != "wise":
+    broken.append("mid_source is %r (expected 'wise'): Wise feed fell back" % d.get("mid_source"))
+
 by_id = {p.get("id"): p for p in d.get("providers", [])}
+
 for pid in LIVE:
     p = by_id.get(pid, {})
     if p.get("source") != "api":
-        problems.append("%s source is %r (expected 'api')" % (pid, p.get("source")))
+        broken.append("%s source is %r (expected 'api')" % (pid, p.get("source")))
         continue
     try:
-        age = (now - dt.datetime.strptime(p["fetched_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).total_seconds() / 3600
+        age = age_h(p["fetched_at"])
     except Exception:
-        problems.append("%s has no valid fetched_at" % pid)
+        broken.append("%s has no valid fetched_at" % pid)
         continue
-    limit = GRACE_H.get(pid, MAX_AGE_H)
-    if age > limit:
-        problems.append("%s live quote is %.1f h old (limit %d h)" % (pid, age, limit))
+    if age > MAX_AGE_H:
+        stale.append("%s live quote is %.1f h old (limit %d h)" % (pid, age, MAX_AGE_H))
+
 for pid in BOARD:
     p = by_id.get(pid, {})
     if p.get("source") != "board":
-        problems.append("%s board rate is %r (expected 'board')" % (pid, p.get("source")))
+        broken.append("%s board rate is %r (expected 'board')" % (pid, p.get("source")))
         continue
     try:
-        age = (now - dt.datetime.strptime(p["fetched_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).total_seconds() / 3600
-        pub = (now - dt.datetime.strptime(p["published_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).total_seconds() / 86400
+        age = age_h(p["fetched_at"])
+        pub_days = age_h(p["published_at"]) / 24
     except Exception:
-        problems.append("%s has no valid fetched_at/published_at" % pid)
+        broken.append("%s has no valid fetched_at/published_at" % pid)
         continue
     if age > MAX_AGE_H:
-        problems.append("%s board rate last fetched %.1f h ago (limit %d h)" % (pid, age, MAX_AGE_H))
-    elif pub > 5:
-        problems.append("%s published board rate is %.1f days old" % (pid, pub))
+        stale.append("%s board rate last fetched %.1f h ago (limit %d h)" % (pid, age, MAX_AGE_H))
+    elif pub_days > 5:
+        stale.append("%s published board rate is %.1f days old" % (pid, pub_days))
+
 for pid in LIVE_WARN:
     if by_id.get(pid, {}).get("source") not in ("api", "api_promo"):
         print("WARNING: %s promo rate unavailable (source=%r); site falls back to indicative" % (pid, by_id.get(pid, {}).get("source")))
 for pid in BOARD_WARN:
     if by_id.get(pid, {}).get("source") != "board":
         print("WARNING: %s board rate unavailable (source=%r); site falls back to its checked figure" % (pid, by_id.get(pid, {}).get("source")))
-if problems:
-    print("RATE FEED DEGRADED:\n- " + "\n- ".join(problems))
+
+if stale:
+    print("STALE FEEDS (provider side):\n- " + "\n- ".join(stale))
+if broken:
+    print("RATE FEED DEGRADED:\n- " + "\n- ".join(broken))
+
+if broken or (stale and now.hour == ALERT_HOUR_UTC):
     sys.exit(1)
+if stale:
+    print("Stale only - not failing this run; next staleness alert at %02d:00 UTC." % ALERT_HOUR_UTC)
+    sys.exit(0)
 print("Rate feeds healthy: mid_source=wise, live = " + ", ".join(LIVE) + "; board = " + ", ".join(BOARD))
