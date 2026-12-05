@@ -84,6 +84,24 @@
   </div>
 </section>
 
+<div id="converterWidget" class="converter-widget">
+  <div class="converter-head"><span class="converter-title">HKD to INR converter</span><span class="live-badge" id="converterRateLabel">Mid-market rate</span></div>
+  <div class="converter-row">
+    <div class="converter-field">
+      <span class="flag">🇭🇰</span>
+      <input id="converterHkd" type="number" inputmode="decimal" value="10000" min="0" step="100" aria-label="Amount in HKD">
+      <span class="converter-suffix">HKD</span>
+    </div>
+    <span class="converter-equals">=</span>
+    <div class="converter-field result">
+      <span class="flag">🇮🇳</span>
+      <span class="converter-result" id="converterResult">—</span>
+      <span class="converter-suffix">INR</span>
+    </div>
+  </div>
+  <div class="converter-foot" id="converterRateChip">1 HKD <span class="arrow">→</span> — INR, mid-market</div>
+</div>
+
 <div id="calc" class="calc-bar">
   <div class="field"><label>Amount to send</label><div class="amount-row"><input id="hkd" type="number" inputmode="decimal" value="10000" min="0" step="100"><span class="suffix">HKD</span></div></div>
   <button class="swap-btn" type="button" aria-label="Swap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></button>
@@ -308,6 +326,49 @@ document.querySelectorAll(".filter-chip").forEach(chip => {
 hkdEl.addEventListener("input", render);
 sortEl.addEventListener("change", render);
 loadLiveOverrides().then(render);
+
+// HKD to INR converter widget (above the provider cards). Mirrors the
+// amount field below two-way, and reuses midrate.js's rate feed via the
+// window.__onRateUpdate hook rather than fetching its own.
+(function () {
+  const convHkd = document.getElementById("converterHkd");
+  const convResult = document.getElementById("converterResult");
+  const convChip = document.getElementById("converterRateChip");
+  const convLabel = document.getElementById("converterRateLabel");
+  const mainLabel = document.getElementById("midRateLabel");
+  if (!convHkd) return;
+
+  function updateConverter() {
+    const hkd = parseFloat(convHkd.value) || 0;
+    const mid = window.__midRate;
+    if (mid) {
+      convResult.textContent = fmtPlain(hkd * mid, 2);
+      convChip.innerHTML = '1 HKD <span class="arrow">→</span> ' + fmtRate(mid) + ' INR, mid-market';
+    }
+    if (convLabel && mainLabel) convLabel.textContent = mainLabel.textContent;
+  }
+
+  convHkd.addEventListener("input", () => {
+    if (hkdEl.value !== convHkd.value) {
+      hkdEl.value = convHkd.value;
+      hkdEl.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    updateConverter();
+  });
+  hkdEl.addEventListener("input", () => {
+    if (convHkd.value !== hkdEl.value) convHkd.value = hkdEl.value;
+    updateConverter();
+  });
+
+  const prevOnRateUpdate = window.__onRateUpdate;
+  window.__onRateUpdate = function (mid) {
+    if (prevOnRateUpdate) prevOnRateUpdate(mid);
+    updateConverter();
+  };
+
+  convHkd.value = hkdEl.value; // pick up ?amount= if present
+  updateConverter();
+})();
 </script>
 </body>
 </html>
