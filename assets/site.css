@@ -735,3 +735,20 @@ em.slant, .slant { font-style: italic; }
 .trust-strip a { color: var(--brand-dark); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
 .promo-note { display:block; margin-top:6px; padding:6px 10px; border-radius:8px; background:#f1f5f9; color:#334155; font-size:12.5px; line-height:1.4; }
 .promo-note.warn { background:#fff7ed; color:#9a3412; border:1px solid #fed7aa; }
+
+
+/* India Beat archive */
+.archive-link { margin: 28px 0 0; font-size: 15px; font-weight: 600; color: var(--brand-strong); }
+.archive-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.page-head .archive-link { margin: 10px 0 0; }
+.ib-edition { margin: 0 0 44px; }
+.ib-edition h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; color: var(--dark); margin: 0 0 16px; }
+.ib-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.ib-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 18px 20px; }
+.ib-item .ib-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-dark); background: var(--brand-soft); padding: 4px 10px; border-radius: var(--radius-pill); }
+.ib-item h3 { margin: 10px 0 4px; font-size: 18px; line-height: 1.35; color: var(--dark); }
+.ib-item h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ib-item .ib-meta { display: block; font-size: 13px; color: var(--ink-faint); }
+.ib-item p { margin: 10px 0 8px; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+.ib-item .ib-src { display: block; font-size: 13px; color: var(--ink-faint); }
+.ib-item .ib-src a, .ib-item p a { text-decoration: underline; text-underline-offset: 2px; color: var(--brand-strong); }
