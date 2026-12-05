@@ -223,8 +223,12 @@ COMPARE_AMOUNTS = (1_000, 10_000, 50_000)
 
 # site provider id -> aliases the comparison endpoint uses. For HKD to INR the
 # endpoint lists only Wise, Instarem and OFX (checked 27 Nov 2026).
+# Instarem is included as a fallback source (see main()): Instarem's own public
+# API started 403-ing bot/CI traffic around 5 Dec 2026, so this comparison
+# endpoint is what keeps its quote from going stale when the direct call fails.
 COMPARE_ALIASES = {
     "ofx": ("ofx",),
+    "instarem": ("instarem",),
 }
 
 
@@ -751,14 +755,24 @@ def main() -> int:
             {"id": "wise", "source": "unavailable", "fetched_at": iso_now()}
         )
 
-    inst = fetch_instarem_quote(mid)
-    providers.append(
-        {"id": "instarem", **inst} if inst
-        else {"id": "instarem", "source": "unavailable", "fetched_at": iso_now()}
-    )
-
+    # Instarem's own public API has started 403-ing (bot/CI blocking on their
+    # end, not a bug here); fall back to its row in Wise's public comparison
+    # endpoint before giving up, so the site isn't left serving a stale quote
+    # for days whenever the direct call is blocked.
     live_more = fetch_comparison_providers()
+
+    inst = fetch_instarem_quote(mid)
+    if inst:
+        providers.append({"id": "instarem", **inst})
+    elif "instarem" in live_more:
+        print("[instarem] direct API failed; using Wise-comparison fallback", file=sys.stderr)
+        providers.append({"id": "instarem", **live_more["instarem"]})
+    else:
+        providers.append({"id": "instarem", "source": "unavailable", "fetched_at": iso_now()})
+
     for pid in COMPARE_ALIASES:
+        if pid == "instarem":
+            continue  # handled above, with the direct-API attempt first
         providers.append(
             {"id": pid, **live_more[pid]} if pid in live_more
             else {"id": pid, "source": "unavailable", "fetched_at": iso_now()}
