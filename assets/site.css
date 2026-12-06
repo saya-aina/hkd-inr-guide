@@ -444,6 +444,53 @@ section { margin-bottom: 72px; }
 .callout { margin: 16px 0; padding: 14px 18px; background: var(--brand-soft); border-left: 3px solid var(--brand); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 14px; color: var(--ink); line-height: 1.55; }
 .callout strong { color: var(--brand-dark); font-weight: 700; }
 
+/* NUGGETS — dated regulatory update cards */
+.nuggets-section { margin: 0 0 32px; }
+.nuggets-section .section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; color: var(--brand-dark);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px;
+}
+.nuggets-section .section-eyebrow::before {
+  content: ""; width: 20px; height: 2px; background: var(--brand);
+}
+.nuggets { display: grid; gap: 14px; }
+.nugget {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 20px 24px;
+  box-shadow: 0 2px 12px rgba(15,30,80,0.05);
+  border-left: 4px solid var(--brand);
+  position: relative; overflow: hidden;
+}
+.nugget-date {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; color: var(--brand-dark);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.nugget-title {
+  font-size: 18px; font-weight: 700; color: var(--dark);
+  margin: 0 0 10px; line-height: 1.35; letter-spacing: -0.01em;
+}
+.nugget-body { color: var(--ink-soft); font-size: 15px; line-height: 1.6; margin: 0 0 12px; }
+.nugget-source {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--brand-strong);
+  border-bottom: 1px solid transparent; padding-bottom: 1px;
+  transition: border-color 0.15s;
+}
+.nugget-source:hover { border-bottom-color: var(--brand-strong); }
+.nugget-source .arrow { font-size: 14px; line-height: 1; }
+
+/* Inline abbreviation tooltip — dotted underline invites hover */
+abbr[title] {
+  text-decoration: underline dotted var(--ink-faint);
+  text-underline-offset: 2px;
+  cursor: help;
+  text-decoration-skip-ink: none;
+}
+
 /* MYTHS */
 .myths-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
 .myth-card {
