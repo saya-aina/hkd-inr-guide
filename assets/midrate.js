@@ -38,7 +38,7 @@
         const ageH = ts ? (Date.now() - ts.getTime()) / 3600000 : Infinity;
         if (j && j.mid_market_rate > 0 && ageH < 24) {
           midRate = j.mid_market_rate;
-          setLabel(j.mid_source === "wise" ? "Mid-market · updated " + ts.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "Mid-market · daily feed");
+          setLabel(j.mid_source === "wise" ? "Mid-market · updated " + ts.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Hong_Kong" }) + " HKT" : "Mid-market · daily feed");
           window.__midRate = midRate;
           recalc();
           return;
