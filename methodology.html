@@ -107,16 +107,26 @@
   </ul>
 
   <h2 id="score">The nriremit Score</h2>
-  <p>Checked and Live providers (never Indicative ones — see Rankings above) carry an <strong>nriremit Score</strong> out of 10, shown next to the provider's name. It's a single weighted number built from five things that actually matter for a Hong Kong → India transfer, computed at a fixed HK$10,000 reference amount so the score doesn't shift just because you change the amount in the calculator:</p>
+  <p>Checked and Live providers (never Indicative ones — see Rankings above) carry an <strong>nriremit Score</strong> out of 10, shown next to the provider's name. It's a single weighted number built from six things that actually matter for a Hong Kong → India transfer, computed at a fixed HK$10,000 reference amount so the score doesn't shift just because you change the amount in the calculator:</p>
   <ul>
-    <li><strong>Rate &amp; fee</strong> (8/18 of the score, 44.4%) — how far the provider's FX margin sits below a 5% ceiling at HK$10,000. A 0% margin scores 10; 5% or worse scores 0; it's linear in between.</li>
-    <li><strong>Speed</strong> (3/18, 16.7%) — banded by delivery time: up to an hour scores 10, up to 2 hours scores 9, up to 6 hours scores 7, up to a day scores 6, up to 2 days scores 3, anything slower scores 1.</li>
-    <li><strong>NRE/NRO routing</strong> (3/18, 16.7%) — 10 if the provider routes directly to an NRE/NRO account with a purpose code, 0 if it doesn't.</li>
-    <li><strong>eFIRC</strong> (2/18, 11.1%) — 10 if the provider issues an eFIRC, 0 if it doesn't.</li>
-    <li><strong>Weekend processing</strong> (2/18, 11.1%) — 10 if the provider processes on a Hong Kong Saturday or Sunday, 0 if it doesn't.</li>
+    <li><strong>Rate &amp; fee</strong> (40%) — how far the provider's FX margin sits below a 5% ceiling at HK$10,000. A 0% margin scores 10; 5% or worse scores 0; it's linear in between.</li>
+    <li><strong>Speed</strong> (15%) — banded by delivery time: up to an hour scores 10, up to 2 hours scores 9, up to 6 hours scores 7, up to a day scores 6, up to 2 days scores 3, anything slower scores 1.</li>
+    <li><strong>NRE/NRO routing</strong> (15%) — 10 if the provider routes directly to an NRE/NRO account with a purpose code, 0 if it doesn't.</li>
+    <li><strong>eFIRC</strong> (10%) — 10 if the provider issues an eFIRC, 0 if it doesn't.</li>
+    <li><strong>Weekend processing</strong> (10%) — 10 if the provider processes on a Hong Kong Saturday or Sunday, 0 if it doesn't.</li>
+    <li><strong>HK licensing status</strong> (10%) — 10 if we've verified the provider's entity against a citable public source (its own published terms/legal pages naming a Customs &amp; Excise Money Service Operator licence, or HKMA Authorized Institution status for banks); otherwise this criterion is left out entirely for that provider, rather than scored 0.</li>
   </ul>
-  <p>A sixth criterion — <strong>HK licensing status</strong> (HKMA authorized institution, SFC licence, or Customs &amp; Excise Money Service Operator registration, each ideally linked to the relevant public register) — is intentionally <strong>not yet included</strong> in the computed score. Scoring it from an unverified guess would be a false regulatory claim, which we won't make. The weights above are the original design (rate &amp; fee 40%, speed 15%, NRE 15%, eFIRC 10%, weekend 10%, licensing 10%) renormalized over the 90% that's left once the unverified 10% licensing weight is excluded. Once each provider's registration has been checked against its regulator's public register, licensing will be added back in and the weights above will shift to make room for it.</p>
-  <p>The score updates automatically as the underlying rate and fee data changes (same Live/Checked-manually/Indicative sourcing described above); the NRE, eFIRC and weekend-processing inputs are the same curated facts shown as badges on each provider's card.</p>
+  <p>We only ever score licensing where it's been verified against a citable source — never from a guess, since that would be a false regulatory claim. So far we've confirmed:</p>
+  <ul>
+    <li><strong>Wise</strong> — Wise Payments Hong Kong Limited, Customs &amp; Excise Money Service Operator licence 25-03-03263.</li>
+    <li><strong>Instarem</strong> — Nium Limited, Customs &amp; Excise Money Service Operator licence 16-01-01797.</li>
+    <li><strong>OFX</strong> — OzForex (HK) Limited, Customs &amp; Excise Money Service Operator licence 12-08-00582.</li>
+    <li><strong>Western Union</strong> — Western Union Online Limited, licensed as a Customs &amp; Excise Money Service Operator; the licence number is not published on the provider's own pages, so we've recorded the licence without a number.</li>
+    <li><strong>Panda Remit</strong> — Wo Transfer (HK) Limited, Customs &amp; Excise Money Service Operator licence 20-01-02962.</li>
+  </ul>
+  <p>We have <strong>not</strong> found a citable public source confirming MoneyGram's, WireBarley's or CurrencyFair's Hong Kong MSO registration, so their scores leave licensing out rather than guess at it; this isn't a claim that they're unlicensed, only that we haven't verified it yet. If you can point us to the relevant registration, email <a href="mailto:hello@nriremit.com">hello@nriremit.com</a> and we'll check it. The Customs &amp; Excise Department's own <a href="https://eservices.customs.gov.hk/MSOS/wsrh/001s0">Register of Licensees</a> is search-only, so it can't be cited as a static source list; we cite each provider's own published terms instead.</p>
+  <p>Because a provider's weight total differs depending on whether licensing is verified for it, the score is a <strong>weighted average over whichever criteria apply to that provider</strong>: for a verified provider all six weights above are used as shown (summing to 100%); for an unverified provider the other five weights are used as-is and divided by their own sum (90%), so each is proportionally larger — this is mathematically identical to renormalizing them to 100%. Either way, no provider is scored on a criterion we haven't actually confirmed for it.</p>
+  <p>The score updates automatically as the underlying rate and fee data changes (same Live/Checked-manually/Indicative sourcing described above); the NRE, eFIRC, weekend-processing and licensing inputs are the same curated facts shown as badges (or, for licensing, in the score's own tooltip) on each provider's card.</p>
 
   <h2 id="money">How we make money</h2>
   <p>Some of the provider links on nriremit are affiliate links. If you click one and then become a customer, the provider may pay us a commission. This costs you nothing extra and does not change the price you are quoted.</p>

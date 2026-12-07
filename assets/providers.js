@@ -1,11 +1,11 @@
 /* Shared provider model: used by the home page widget and the remittance page. */
 const PROVIDERS = [
   // ===== Fintechs — verified from provider sites on 2026-10-31 (HKD 10,000 → INR) =====
-  { id: "wise", name: "Wise", host: "wise.com", avatar: "W", fee_flat_hkd: 60.63, aff: true, fee_curve: [[1000, 13.18], [10000, 60.63], [50000, 271.51]], fee_note: "Fee scales with the amount (about 1.3% at HK$1,000, 0.6% at 10,000, 0.5% at 50,000). Mid-market rate. Bank transfer or FPS; paying by debit card costs far more (about 4.8% at HK$10,000).", fx_margin_pct: 0.00, delivery_minutes: 1, delivery_label: "Seconds", max_single_transfer_hkd: 1000000, high_value_friendly: true, iam_smart: false, nre: true, firc: true, weekend_processing: true, instant_imps: true, affiliate_url: "https://wise.prf.hn/click/camref:1100l6zoeY", last_verified: "2026-11-18" },
-  { id: "instarem", name: "Instarem", host: "instarem.com", avatar: "I", fee_flat_hkd: 59, fee_pct: 0.59, aff: true, fee_note: "Fee is 0.59% of the amount sent (bank transfer, checked 4, 7 and 18 Nov 2026). A first-transfer fee waiver may apply; it is not included in these figures. Debit card carries a higher fee.", fx_margin_pct: 0.01, delivery_minutes: 60, delivery_label: "1 Hr", max_single_transfer_hkd: 1000000, high_value_friendly: true, iam_smart: false, nre: true, firc: true, weekend_processing: true, instant_imps: true, affiliate_url: "https://instarem.prf.hn/click/camref:1110lSAw4", last_verified: "2026-11-18" },
-  { id: "wu", name: "Western Union", host: "westernunion.com", avatar: "W", fee_flat_hkd: 5, fx_margin_pct: 0.10, fee_note: "Indicative only. The quote we saw on 7 Nov was a new-customer offer (fee waived, better rate at small amounts), so we cannot confirm the standard price. Standard fee appears to be about HK$5.", delivery_minutes: 1, delivery_label: "Real-time", max_single_transfer_hkd: 15000, high_value_friendly: false, iam_smart: false, nre: true, firc: true, weekend_processing: true, instant_imps: true, affiliate_url: "https://www.westernunion.com/", last_verified: null },
-  { id: "panda", name: "Panda Remit", host: "pandaremit.com", avatar: "P", aff: true, cta_note: "New customers only", fee_flat_hkd: 100, fx_margin_pct: 0.42, fee_note: "Indicative only. Panda Remit shows rates and fees only to new customers (promo pricing), so we cannot confirm the standard price. Standard fee appears to be about HK$100.", delivery_minutes: 120, delivery_label: "2 Hrs", max_single_transfer_hkd: 100000, high_value_friendly: false, iam_smart: false, nre: true, firc: false, weekend_processing: true, instant_imps: true, affiliate_url: "https://pandaremit.sjv.io/yZ1YQB", last_verified: null },
-  { id: "ofx", name: "OFX", host: "ofx.com", avatar: "O", fee_flat_hkd: 60, fee_steps: [[0, 60], [50000, 0]], margin_curve: [[1000, 4.31], [10000, 3.65], [50000, 3.16]], fee_note: "HK$60 fee below HK$50,000, none above. The rate is 3–4% below mid-market, much worse than the fintechs (checked 18 Nov 2026, bank transfer).", fx_margin_pct: 3.65, delivery_minutes: 1440, delivery_label: "1–2 Days", max_single_transfer_hkd: 1000000, high_value_friendly: true, iam_smart: false, nre: true, firc: false, weekend_processing: false, instant_imps: false, affiliate_url: "https://www.ofx.com/", last_verified: "2026-11-18" },
+  { id: "wise", hk_license: { entity: "Wise Payments Hong Kong Limited", licence_no: "25-03-03263", regulator: "C&ED MSO" }, name: "Wise", host: "wise.com", avatar: "W", fee_flat_hkd: 60.63, aff: true, fee_curve: [[1000, 13.18], [10000, 60.63], [50000, 271.51]], fee_note: "Fee scales with the amount (about 1.3% at HK$1,000, 0.6% at 10,000, 0.5% at 50,000). Mid-market rate. Bank transfer or FPS; paying by debit card costs far more (about 4.8% at HK$10,000).", fx_margin_pct: 0.00, delivery_minutes: 1, delivery_label: "Seconds", max_single_transfer_hkd: 1000000, high_value_friendly: true, iam_smart: false, nre: true, firc: true, weekend_processing: true, instant_imps: true, affiliate_url: "https://wise.prf.hn/click/camref:1100l6zoeY", last_verified: "2026-11-18" },
+  { id: "instarem", hk_license: { entity: "Nium Limited", licence_no: "16-01-01797", regulator: "C&ED MSO" }, name: "Instarem", host: "instarem.com", avatar: "I", fee_flat_hkd: 59, fee_pct: 0.59, aff: true, fee_note: "Fee is 0.59% of the amount sent (bank transfer, checked 4, 7 and 18 Nov 2026). A first-transfer fee waiver may apply; it is not included in these figures. Debit card carries a higher fee.", fx_margin_pct: 0.01, delivery_minutes: 60, delivery_label: "1 Hr", max_single_transfer_hkd: 1000000, high_value_friendly: true, iam_smart: false, nre: true, firc: true, weekend_processing: true, instant_imps: true, affiliate_url: "https://instarem.prf.hn/click/camref:1110lSAw4", last_verified: "2026-11-18" },
+  { id: "wu", hk_license: { entity: "Western Union Online Limited", licence_no: null, regulator: "C&ED MSO" }, name: "Western Union", host: "westernunion.com", avatar: "W", fee_flat_hkd: 5, fx_margin_pct: 0.10, fee_note: "Indicative only. The quote we saw on 7 Nov was a new-customer offer (fee waived, better rate at small amounts), so we cannot confirm the standard price. Standard fee appears to be about HK$5.", delivery_minutes: 1, delivery_label: "Real-time", max_single_transfer_hkd: 15000, high_value_friendly: false, iam_smart: false, nre: true, firc: true, weekend_processing: true, instant_imps: true, affiliate_url: "https://www.westernunion.com/", last_verified: null },
+  { id: "panda", hk_license: { entity: "Wo Transfer (HK) Limited", licence_no: "20-01-02962", regulator: "C&ED MSO" }, name: "Panda Remit", host: "pandaremit.com", avatar: "P", aff: true, cta_note: "New customers only", fee_flat_hkd: 100, fx_margin_pct: 0.42, fee_note: "Indicative only. Panda Remit shows rates and fees only to new customers (promo pricing), so we cannot confirm the standard price. Standard fee appears to be about HK$100.", delivery_minutes: 120, delivery_label: "2 Hrs", max_single_transfer_hkd: 100000, high_value_friendly: false, iam_smart: false, nre: true, firc: false, weekend_processing: true, instant_imps: true, affiliate_url: "https://pandaremit.sjv.io/yZ1YQB", last_verified: null },
+  { id: "ofx", hk_license: { entity: "OzForex (HK) Limited", licence_no: "12-08-00582", regulator: "C&ED MSO" }, name: "OFX", host: "ofx.com", avatar: "O", fee_flat_hkd: 60, fee_steps: [[0, 60], [50000, 0]], margin_curve: [[1000, 4.31], [10000, 3.65], [50000, 3.16]], fee_note: "HK$60 fee below HK$50,000, none above. The rate is 3–4% below mid-market, much worse than the fintechs (checked 18 Nov 2026, bank transfer).", fx_margin_pct: 3.65, delivery_minutes: 1440, delivery_label: "1–2 Days", max_single_transfer_hkd: 1000000, high_value_friendly: true, iam_smart: false, nre: true, firc: false, weekend_processing: false, instant_imps: false, affiliate_url: "https://www.ofx.com/", last_verified: "2026-11-18" },
   { id: "mg", name: "MoneyGram", host: "moneygram.com", avatar: "M", fee_flat_hkd: 8, fx_margin_pct: 1.08, fee_note: "Flat HK$8 fee, same rate at any amount (1 HKD = 11.7406 INR). About 1.1% below mid-market (last verified 5 Dec 2026). Verified weekly; live API feed pending.", delivery_minutes: 1440, delivery_label: "1 Day", max_single_transfer_hkd: 1500000, high_value_friendly: true, iam_smart: false, nre: true, firc: true, weekend_processing: true, instant_imps: true, affiliate_url: "https://www.moneygram.com/", last_verified: "2026-12-05" },
   { id: "wirebarley", name: "WireBarley", host: "wirebarley.com", avatar: "W", fee_flat_hkd: 20, margin_curve: [[1000, 1.19], [5000, 0.94], [10000, 0.84], [35000, 0.84]], fee_note: "Flat HK$20 fee at every amount, bank transfer (deposit) to an Indian bank account. The rate is about 0.8% below mid-market at HK$10,000 and above, and slightly worse on small amounts (about 1.2% at HK$1,000). Checked 5 Dec 2026. New customers see a welcome coupon (HK$28 off) that is not included here. Limit HK$35,000 per transfer. NRE and FIRC support not confirmed. Verified by hand; WireBarley has no public rate feed.", fx_margin_pct: 0.84, delivery_minutes: 1440, delivery_label: "1–2 Days", max_single_transfer_hkd: 35000, high_value_friendly: false, iam_smart: false, nre: false, firc: false, weekend_processing: false, instant_imps: false, affiliate_url: "https://www.wirebarley.com/en/hk/send-money/india", last_verified: "2026-12-05" },
   // ===== Indian bank NRI remittance services — INDICATIVE (needs manual verification) =====
@@ -115,20 +115,23 @@ function effectiveINR(p, hkdIn) {
 
 /* ===== nriremit Score (see methodology.html#score for the published formula) =====
    A 0-10 score for Checked/Live providers only — never computed for Indicative ones,
-   same rule as the "Best Value" badge. Five sub-scores, fixed-amount so the number
-   doesn't move as a visitor edits the amount field:
-     Rate & fee  8/18 (44.4%)  fx margin at a fixed HK$10,000 reference amount
-     Speed       3/18 (16.7%)  delivery_minutes, banded
-     NRE routing 3/18 (16.7%)  routes to NRE/NRO with purpose code
-     eFIRC       2/18 (11.1%)  issues eFIRC
-     Weekend FX  2/18 (11.1%)  processes on HK Saturday/Sunday
-   A sixth criterion, HK licensing status (HKMA/SFC/C&ED MSO register), is in the
-   published methodology's weighting but is deliberately left out of this computed
-   score until each provider's registration is verified against the public register —
-   scoring it from an unverified guess would be a false regulatory claim. Weights above
-   are the original 40/15/15/10/10 renormalized over the 90% that's left once the 10%
-   licensing weight is excluded. */
+   same rule as the "Best Value" badge. Published weights (of 100%):
+     Rate & fee   40%  fx margin at a fixed HK$10,000 reference amount
+     Speed        15%  delivery_minutes, banded
+     NRE routing  15%  routes to NRE/NRO with purpose code
+     eFIRC        10%  issues eFIRC
+     Weekend FX   10%  processes on HK Saturday/Sunday
+     HK licensing 10%  provider entity verified on the C&ED Money Service Operator
+                       register (or, for banks, HKMA Authorized Institution status)
+   HK licensing is only ever scored when a provider's registration has been verified
+   against a citable public source (see methodology.html#score for the list and
+   sources) — it is never guessed. When a provider has no verified `hk_license`,
+   its score is computed over the other five criteria only, with their weights
+   renormalized to sum to 100%, so an unverified provider is never penalized for
+   licensing status we simply haven't confirmed yet, and a verified provider's
+   licensing credit is never diluted by criteria we didn't need. */
 const SCORE_REF_HKD = 10000;
+const SCORE_WEIGHTS = { rateFee: 40, speed: 15, nre: 15, firc: 10, weekend: 10, licensing: 10 };
 function rateFeeSubscore(p) {
   const eff = effectiveINR(p, SCORE_REF_HKD);
   if (!eff || eff.margin == null) return null;
@@ -149,9 +152,17 @@ function nriremitScore(p) {
   const rateFee = rateFeeSubscore(p);
   if (rateFee == null) return null; // rates not loaded yet
   const speed = speedSubscore(p);
-  const nre = p.nre ? 10 : 0;
-  const firc = p.firc ? 10 : 0;
-  const weekend = p.weekend_processing ? 10 : 0;
-  const total = (rateFee * 8 + speed * 3 + nre * 3 + firc * 2 + weekend * 2) / 18;
-  return { total: Math.round(total * 10) / 10, breakdown: { rateFee, speed, nre, firc, weekend } };
+  const parts = [
+    { key: "rateFee", score: rateFee, weight: SCORE_WEIGHTS.rateFee },
+    { key: "speed", score: speed, weight: SCORE_WEIGHTS.speed },
+    { key: "nre", score: p.nre ? 10 : 0, weight: SCORE_WEIGHTS.nre },
+    { key: "firc", score: p.firc ? 10 : 0, weight: SCORE_WEIGHTS.firc },
+    { key: "weekend", score: p.weekend_processing ? 10 : 0, weight: SCORE_WEIGHTS.weekend },
+  ];
+  if (p.hk_license) parts.push({ key: "licensing", score: 10, weight: SCORE_WEIGHTS.licensing });
+  const totalWeight = parts.reduce((s, x) => s + x.weight, 0);
+  const total = parts.reduce((s, x) => s + x.score * x.weight, 0) / totalWeight;
+  const breakdown = {};
+  parts.forEach(x => { breakdown[x.key] = x.score; });
+  return { total: Math.round(total * 10) / 10, breakdown, licensingVerified: !!p.hk_license };
 }
