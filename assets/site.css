@@ -206,7 +206,16 @@ h1.hero-head .accent::after {
   font-size: 12px; font-weight: 600;
 }
 .best-rate-tag::before { content: "★ "; }
-@media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 40px; padding: 10px 0 60px; } }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; padding: 10px 0 60px; }
+  /* On mobile, stack the widget ABOVE the text column so the first live number
+     is reachable without scrolling past marketing copy. (§2.1 of beat-monito-plan) */
+  .hero > .widget { order: -1; }
+}
+
+/* Standalone pro-tip block — appears after the hero on /remittance so it doesn't
+   push the live widget below the fold on mobile. (§2.1) */
+.hero-tip-standalone { max-width: none; margin: 0 0 24px; }
 
 /* CALC BAR */
 .calc-bar {
@@ -252,6 +261,14 @@ h1.hero-head .accent::after {
 @media (max-width: 900px) {
   .calc-bar { grid-template-columns: 1fr; }
   .calc-bar .swap-btn { margin-top: 0; }
+}
+/* On mobile, hide the calc-bar entirely. Its only unique control is the "Update
+   Rates" button; rates.json auto-fetches on page load, so the button is
+   nice-to-have, not essential. The "Amount to send" input duplicates the hero
+   widget's input, which stays visible and keeps driving the comparison via the
+   existing bidirectional sync. (§2.1) */
+@media (max-width: 760px) {
+  .calc-bar { display: none; }
 }
 
 /* SECTION HEADS, FILTERS */
@@ -335,6 +352,27 @@ section { margin-bottom: 72px; }
 }
 @media (max-width: 520px) {
   .filters-grid { grid-template-columns: 1fr; }
+}
+
+/* Filters toggle — shown only on mobile, collapses the chip grid behind a tap.
+   Full-width chip cards stacked 1-per-row made the provider list four to five
+   screens away on mobile; the panel is now collapsed by default and reveals on
+   demand. (§2.1) */
+.filters-toggle { display: none; }
+@media (max-width: 760px) {
+  .filters-toggle {
+    display: flex; align-items: center; gap: 6px; width: 100%;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-sm); padding: 12px 14px;
+    font-weight: 600; font-size: 14px; color: var(--dark);
+    cursor: pointer; text-align: left;
+  }
+  .filters-toggle .filters-count { color: var(--brand); font-weight: 700; }
+  .filters-toggle .filters-caret { margin-left: auto; transition: transform .2s; font-size: 12px; color: var(--ink-faint); }
+  .filters-toggle[aria-expanded="true"] .filters-caret { transform: rotate(180deg); }
+  .filters-block .filters-head { display: none; }
+  .filters-block:not(.filters-open) .filters-grid { display: none; }
+  .filters-block.filters-open .filters-grid { margin-top: 12px; }
 }
 
 /* PROVIDER GRID */
