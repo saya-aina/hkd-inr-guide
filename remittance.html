@@ -186,6 +186,7 @@
 
 <script src="assets/midrate.js"></script>
 <script src="assets/providers.js"></script>
+<script src="assets/counters.js"></script>
 <script>
 
 const hkdEl = document.getElementById("hkd");
@@ -328,6 +329,17 @@ function render() {
   };
   const mainList = list.filter(p => !p.group), bankList = list.filter(p => p.group);
   listEl.innerHTML = mainList.map(card).join("") + (bankList.length ? '<details class="bank-group"><summary>Bank NRI services for account holders (' + bankList.length + ') · indicative, not verified</summary>' + bankList.map(card).join("") + '</details>' : "");
+
+  // Record one "comparison run" per page view, with a savings estimate vs a representative
+  // bank board rate, for the homepage hero counters. Best-effort, silent no-op if the
+  // counters Worker isn't configured (see assets/counters.js).
+  if (!window.__comparisonCounted && topEff && bankList.length) {
+    const bankEff = bankList.map(p => effectiveINR(p)).find(Boolean);
+    if (bankEff) {
+      window.__comparisonCounted = true;
+      recordComparison(topEff.net_inr - bankEff.net_inr);
+    }
+  }
 }
 
 window.__onRateUpdate = render;
