@@ -112,3 +112,46 @@ function effectiveINR(p, hkdIn) {
   const margin = iOk ? iLive.fx_margin_pct : (p.margin_curve ? marginFor(p, hkd) : (live.fx_margin_pct != null ? live.fx_margin_pct : p.fx_margin_pct));
   return { net_inr: Math.max(0, hkd - flat) * midRate * (1 - margin / 100), rate: midRate * (1 - margin / 100), flat, margin, live_source: (iOk || wOk) ? "api" : live.source, live_at: iOk ? iLive.fetched_at : (wOk ? wLive.fetched_at : null) };
 }
+
+/* ===== nriremit Score (see methodology.html#score for the published formula) =====
+   A 0-10 score for Checked/Live providers only — never computed for Indicative ones,
+   same rule as the "Best Value" badge. Five sub-scores, fixed-amount so the number
+   doesn't move as a visitor edits the amount field:
+     Rate & fee  8/18 (44.4%)  fx margin at a fixed HK$10,000 reference amount
+     Speed       3/18 (16.7%)  delivery_minutes, banded
+     NRE routing 3/18 (16.7%)  routes to NRE/NRO with purpose code
+     eFIRC       2/18 (11.1%)  issues eFIRC
+     Weekend FX  2/18 (11.1%)  processes on HK Saturday/Sunday
+   A sixth criterion, HK licensing status (HKMA/SFC/C&ED MSO register), is in the
+   published methodology's weighting but is deliberately left out of this computed
+   score until each provider's registration is verified against the public register —
+   scoring it from an unverified guess would be a false regulatory claim. Weights above
+   are the original 40/15/15/10/10 renormalized over the 90% that's left once the 10%
+   licensing weight is excluded. */
+const SCORE_REF_HKD = 10000;
+function rateFeeSubscore(p) {
+  const eff = effectiveINR(p, SCORE_REF_HKD);
+  if (!eff || eff.margin == null) return null;
+  return Math.max(0, Math.min(10, 10 - eff.margin * 2)); // 0% margin -> 10, 5%+ margin -> 0
+}
+function speedSubscore(p) {
+  const m = p.delivery_minutes;
+  if (m == null) return null;
+  if (m <= 60) return 10;
+  if (m <= 120) return 9;
+  if (m <= 360) return 7;
+  if (m <= 1440) return 6;
+  if (m <= 2880) return 3;
+  return 1;
+}
+function nriremitScore(p) {
+  if (!p.last_verified) return null; // indicative/board-rate providers are never scored, same as "Best Value"
+  const rateFee = rateFeeSubscore(p);
+  if (rateFee == null) return null; // rates not loaded yet
+  const speed = speedSubscore(p);
+  const nre = p.nre ? 10 : 0;
+  const firc = p.firc ? 10 : 0;
+  const weekend = p.weekend_processing ? 10 : 0;
+  const total = (rateFee * 8 + speed * 3 + nre * 3 + firc * 2 + weekend * 2) / 18;
+  return { total: Math.round(total * 10) / 10, breakdown: { rateFee, speed, nre, firc, weekend } };
+}
