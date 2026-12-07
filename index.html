@@ -79,6 +79,10 @@
     </div>
 
     <p class="trust-strip">Independent &middot; based in India, focused on the Hong Kong &rarr; India corridor &middot; built by a banker with 25 years in NRI services &middot; <a href="methodology.html#money">How we make money &rarr;</a></p>
+    <div class="hero-stats" id="heroStats" hidden>
+      <span id="heroStatComparisons"></span>
+      <span id="heroStatSaved"></span>
+    </div>
   </div>
   <div class="widget">
     <div class="widget-head"><span class="widget-title">Transfer Money</span><span class="live-badge" id="midRateLabel">Mid-market rate</span></div>
@@ -227,7 +231,25 @@
 
 <script src="assets/midrate.js"></script>
 <script src="assets/providers.js"></script>
+<script src="assets/counters.js"></script>
 <script>
+(function () {
+  loadCounterStats(function (d) {
+    const strip = document.getElementById("heroStats");
+    if (!strip) return;
+    const fmtInt = n => n.toLocaleString("en-IN");
+    let shown = false;
+    if (d.comparisons_this_month > 0) {
+      document.getElementById("heroStatComparisons").textContent = fmtInt(d.comparisons_this_month) + " comparisons run this month";
+      shown = true;
+    }
+    if (d.inr_saved_total > 0) {
+      document.getElementById("heroStatSaved").textContent = "₹" + fmtInt(d.inr_saved_total) + " saved vs a bank so far";
+      shown = true;
+    }
+    if (shown) strip.hidden = false;
+  });
+})();
 (function () {
   const hkdEl = document.getElementById("hkd");
   const fmt = (n, d) => n.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
