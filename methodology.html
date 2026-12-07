@@ -75,28 +75,36 @@
 </div>
 
 <div class="legal">
-  <p class="updated">Last updated 14 November 2026</p>
+  <p class="updated">Last updated 7 December 2026</p>
 
   <h2>What we compare</h2>
   <p>Hong Kong dollar (HKD) to Indian rupee (INR) transfers, from a mix of online money-transfer services, Hong Kong banks and Indian bank NRI remittance services. We show how many rupees arrive for the amount you send, not just the headline fee.</p>
 
-  <h2>The mid-market rate</h2>
-  <p>The reference mid-market HKD to INR rate comes from an open currency-data feed that updates once a day. It is a reference point, not a quote you can transact at, and it can differ from tools such as XE or Google, which update continuously during the day. Every provider's margin is applied against this same reference so providers are compared on equal terms.</p>
+  <h2 id="rates">The mid-market rate</h2>
+  <p>The reference mid-market HKD to INR rate is fetched automatically every hour. We prefer Wise's own quoted rate, since it carries no markup and is fresher than a daily feed; if that call fails, or disagrees with an independent daily currency feed by more than 1%, we fall back to the daily feed instead. Either way it is a reference point, not a quote you can transact at, and it can differ slightly from tools such as XE or Google. Every provider's margin is applied against this same reference so providers are compared on equal terms.</p>
 
   <h2>Where provider figures come from</h2>
-  <p>Each provider card is labelled with how its numbers were obtained:</p>
+  <p>Each provider card is labelled with how its numbers were obtained. There are three tiers:</p>
   <ul>
-    <li><strong>Live</strong>: fetched automatically from the provider's public quote. At the moment this applies to Wise only, and it is refreshed hourly. Other providers do not publish a quote we can fetch automatically.</li>
-    <li><strong>Last verified [date]</strong>: fees and margins we checked by hand against the provider's own website or app on the date shown. Providers change prices without notice, so treat these as a snapshot.</li>
-    <li><strong>Indicative</strong> or <strong>Needs verification</strong>: figures we have not been able to confirm to the same standard. This includes products that require an account login to see a quote. They are estimates, clearly labelled, and should be checked with the provider.</li>
+    <li><strong>Live</strong>: fetched automatically, every hour, from a public source — most often the provider's own quote tool. For a small number of providers whose own public quote isn't reachable by an automated fetch, we use a trusted third-party rate-comparison tool's figure for that provider instead, clearly marked as such internally. A quote keeps its "Live" badge for up to 36 hours since the last successful fetch, so one failed hourly run doesn't make a provider vanish or look broken — if a provider's feed stays down longer than that, it drops out of the live tier until a fresh fetch succeeds.</li>
+    <li><strong>Checked manually [date]</strong>: for the small number of providers with no public rate feed at all, we check the provider's own website or app by hand on a regular cadence and date the check. Providers change prices without notice, so treat these as a snapshot, not a live quote.</li>
+    <li><strong>Indicative</strong> or <strong>Needs verification</strong>: figures that are informational ballparks rather than a transaction-specific quote. This tier includes: promotional, new-customer-only pricing (shown on its own line, separate from the figure used to rank the provider); and Indian and Hong Kong bank board rates, which are a bank's published reference rate for inward remittance rather than a personalised quote — where a Hong Kong bank doesn't publish its own board rate for this corridor, we estimate from the Hong Kong Association of Banks' published reference rate instead, and say so on the card.</li>
   </ul>
 
   <h2>How "you receive" is calculated</h2>
   <p>For each provider: take the amount you send, subtract the flat fee, convert at the mid-market rate, then reduce the result by the provider's FX margin.</p>
   <p class="formula">INR received = (HKD sent − flat fee) × mid-market rate × (1 − margin %)</p>
-  <p>This is an estimate. Real quotes can differ because of payment method, transfer size, time of day and promotions.</p>
-  <p>On 7 November 2026 we re-checked Wise, Instarem, MoneyGram and OFX by bank transfer at HK$1,000, 10,000 and 50,000, within the same quarter-hour. Western Union and Panda Remit only showed new-customer promotional pricing, so they are listed as indicative and are never ranked first. WireBarley has no public rate feed, so we check it by hand at the same amounts and date each check. Card payments are not ranked because they cost far more than bank transfer or FPS.</p>
-  <p>Some providers charge a fee that depends on the amount rather than a flat sum. For these, the fee on the card is worked out from the amount you enter. Wise's fee is estimated from quotes we checked at HK$1,000, HK$10,000 and HK$50,000, and is interpolated between those points. Instarem's fee is 0.59% of the amount sent, as checked on 4 November 2026. Both were checked for bank transfers. Introductory offers for new customers, such as a first-transfer fee waiver, are mentioned in a note on the card but are not used to rank providers.</p>
+  <p>This is an estimate. Real quotes can differ because of payment method, transfer size, time of day and promotions. Card payments are not ranked because they cost far more than bank transfer or FPS.</p>
+  <p>Some providers charge a fee that depends on the amount rather than a flat sum. For these, the fee on the card is worked out from the amount you enter, using a fee schedule built from quotes checked or fetched at a few reference amounts (typically HK$1,000, 10,000 and 50,000) and interpolated in between. Introductory offers for new customers, such as a first-transfer fee waiver, are mentioned in a note on the card but are not used to rank providers.</p>
+
+  <h2 id="rankings">Rankings</h2>
+  <p>The sort options on the comparison page — <strong>Best Value</strong>, <strong>Fastest</strong>, <strong>Lowest fee</strong> and <strong>Name A–Z</strong> — reorder the same set of provider cards; they never hide a provider or change its figures.</p>
+  <ul>
+    <li><strong>One badge, one provider.</strong> Sorted by Best Value, at most one card carries the "Best Value" badge — the highest-amount-received provider among those in the Live or Checked-manually tiers. Sorting by Fastest, Lowest fee or Name reorders the same cards but doesn't award the badge elsewhere. We don't hand out several "best for X" badges across the page at once.</li>
+    <li><strong>Indicative figures are never crowned.</strong> Providers in the Indicative / Needs verification tier — including bank board rates and promotional new-customer pricing — are always listed after the checked providers, and the "Best Value" badge never lands on one of them, however good the number looks. The ordering line above the provider list on the comparison page states this directly: "Checked providers ranked first; indicative figures last and never crowned."</li>
+    <li><strong>Promotional pricing is shown, not ranked on.</strong> Where a provider's only public figure is a new-customer promotional rate, we display it on its own line, separate from the regular price used for ranking, so it's visible without inflating the provider's position.</li>
+    <li><strong>Filters narrow the list, not the ranking logic.</strong> Checking a filter (iAM Smart, NRE routing, eFIRC, weekend processing, instant delivery, high-value transfers) removes providers that don't match; it doesn't change how the remaining providers are ordered.</li>
+  </ul>
 
   <h2 id="money">How we make money</h2>
   <p>Some of the provider links on nriremit are affiliate links. If you click one and then become a customer, the provider may pay us a commission. This costs you nothing extra and does not change the price you are quoted.</p>
