@@ -200,6 +200,12 @@ h1.hero-head .accent::after {
   margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
   font-size: 13px; color: var(--ink-faint);
 }
+/* Homepage hero widget's NRI-feature chips (iAM Smart, Weekend FX). Placed
+   inside the widget card so they're visible without scrolling on every
+   breakpoint — the widget is always the first above-the-fold element, on
+   desktop's two-column layout and on mobile post-§2.1 (widget ordered first).
+   Reuses .mini-badge (defined with the provider-card badges below). */
+.widget-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .best-rate-tag {
   background: var(--brand-soft); color: var(--brand-dark);
   padding: 4px 10px; border-radius: var(--radius-pill);
