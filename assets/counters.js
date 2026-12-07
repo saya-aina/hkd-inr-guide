@@ -2,7 +2,7 @@
 // hero, backed by the Cloudflare Worker in cloudflare/counters/. Set COUNTER_API to the Worker's
 // URL (see cloudflare/counters/README.md). Left blank, every function here is a silent no-op —
 // nothing on the page depends on this loading or succeeding.
-var COUNTER_API = "";
+var COUNTER_API = "https://nriremit-counters.bangera-vinod.workers.dev";
 
 // Called once per page view from remittance.html, after the comparison table has rendered with
 // a real amount and at least one checked provider and one bank board-rate provider to compare
