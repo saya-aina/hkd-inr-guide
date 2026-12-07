@@ -71,7 +71,6 @@
     <div class="hero-badge"><span class="dot"></span> Compare 16 providers · Hong Kong → India</div>
     <h1 class="hero-head">HKD to INR rate <span class="accent">today</span>.</h1>
     <p class="hero-sub">Compare rates and fees from Wise, Instarem, HK banks and more — with iAM Smart onboarding, NRE routing, FIRC and high-value compliance filters you won't find on generic comparison sites.</p>
-    <div class="hero-tip"><span class="i">i</span><p><strong>Pro tip:</strong> <strong>Wise</strong> and <strong>Instarem</strong> consistently offer the tightest FX margins on this corridor. <strong>Western Union</strong> is surprisingly competitive for small amounts (HK$5 fee), capped at HKD 15,000 per transfer. HK banks via iAM Smart are worth the small premium if you're onboarding fast.</p></div>
   </div>
   <div class="widget">
     <div class="widget-head"><span class="widget-title">Transfer Money</span><span class="live-badge" id="midRateLabel">Mid-market rate</span></div>
@@ -83,6 +82,8 @@
     <div class="widget-foot"><span id="widgetBestVia">Best via —</span><span class="best-rate-tag">Best Rate</span></div>
   </div>
 </section>
+
+<div class="hero-tip hero-tip-standalone"><span class="i">i</span><p><strong>Pro tip:</strong> <strong>Wise</strong> and <strong>Instarem</strong> consistently offer the tightest FX margins on this corridor. <strong>Western Union</strong> is surprisingly competitive for small amounts (HK$5 fee), capped at HKD 15,000 per transfer. HK banks via iAM Smart are worth the small premium if you're onboarding fast.</p></div>
 
 <div id="calc" class="calc-bar">
   <div class="field"><label>Amount to send</label><div class="amount-row"><input id="hkd" type="number" inputmode="decimal" value="10000" min="0" step="100"><span class="suffix">HKD</span></div></div>
@@ -194,6 +195,35 @@ const listEl = document.getElementById("providers");
 const metaInfo = document.getElementById("providerMeta");
 const widgetReceive = document.getElementById("widgetReceiveDisplay");
 const widgetBestVia = document.getElementById("widgetBestVia");
+
+// Mobile filters toggle — collapses the chip grid behind a tap on narrow
+// viewports so the provider list isn't 4-5 screens below the fold. Shows active
+// filter count on the toggle. No-op on desktop (CSS hides the button there).
+(function () {
+  const panel = document.querySelector(".filters-block");
+  if (!panel) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "filters-toggle";
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-controls", "filters-grid");
+  btn.innerHTML = '<span>Filters</span><span class="filters-count"></span><span class="filters-caret" aria-hidden="true">▾</span>';
+  btn.addEventListener("click", () => {
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!expanded));
+    panel.classList.toggle("filters-open", !expanded);
+  });
+  panel.insertBefore(btn, panel.firstChild);
+  const grid = panel.querySelector(".filters-grid");
+  if (grid) grid.id = "filters-grid";
+  const countEl = btn.querySelector(".filters-count");
+  function updateCount() {
+    const n = panel.querySelectorAll("[data-filter]:checked").length;
+    countEl.textContent = n > 0 ? " (" + n + " active)" : "";
+  }
+  panel.querySelectorAll("[data-filter]").forEach(cb => cb.addEventListener("change", updateCount));
+  updateCount();
+})();
 
 function fmtINR(n, d) { d = d || 2; return !isFinite(n) ? "—" : "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: d, minimumFractionDigits: d }); }
 function fmtPlain(n, d) { d = d || 2; return !isFinite(n) ? "—" : n.toLocaleString("en-IN", { maximumFractionDigits: d, minimumFractionDigits: d }); }
