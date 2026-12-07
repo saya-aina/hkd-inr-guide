@@ -242,9 +242,9 @@
     const best = ranked[0];
     document.getElementById("widgetReceiveDisplay").textContent = fmt(best.e.net_inr, 2);
     document.getElementById("widgetRateChip").innerHTML = "1 HKD <span class=\"arrow\">→</span> " + fmt(best.e.rate, 4) + " INR";
-    document.getElementById("widgetVia").textContent = "Best checked option today: " + best.p.name + " (fee HK$" + fmt(best.e.flat, 2) + " included)";
+    document.getElementById("widgetVia").textContent = "Best Value today: " + best.p.name + " (fee HK$" + fmt(best.e.flat, 2) + " included)";
     document.getElementById("widgetMid").textContent = "Mid-market " + fmt(mid, 4) + " · indicative, not a quote";
-    document.getElementById("widgetTag").textContent = "Best checked";
+    document.getElementById("widgetTag").textContent = "Best Value";
   }
   window.__onRateUpdate = update;
   hkdEl.addEventListener("input", update);
