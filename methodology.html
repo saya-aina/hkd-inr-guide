@@ -106,6 +106,18 @@
     <li><strong>Filters narrow the list, not the ranking logic.</strong> Checking a filter (iAM Smart, NRE routing, eFIRC, weekend processing, instant delivery, high-value transfers) removes providers that don't match; it doesn't change how the remaining providers are ordered.</li>
   </ul>
 
+  <h2 id="score">The nriremit Score</h2>
+  <p>Checked and Live providers (never Indicative ones — see Rankings above) carry an <strong>nriremit Score</strong> out of 10, shown next to the provider's name. It's a single weighted number built from five things that actually matter for a Hong Kong → India transfer, computed at a fixed HK$10,000 reference amount so the score doesn't shift just because you change the amount in the calculator:</p>
+  <ul>
+    <li><strong>Rate &amp; fee</strong> (8/18 of the score, 44.4%) — how far the provider's FX margin sits below a 5% ceiling at HK$10,000. A 0% margin scores 10; 5% or worse scores 0; it's linear in between.</li>
+    <li><strong>Speed</strong> (3/18, 16.7%) — banded by delivery time: up to an hour scores 10, up to 2 hours scores 9, up to 6 hours scores 7, up to a day scores 6, up to 2 days scores 3, anything slower scores 1.</li>
+    <li><strong>NRE/NRO routing</strong> (3/18, 16.7%) — 10 if the provider routes directly to an NRE/NRO account with a purpose code, 0 if it doesn't.</li>
+    <li><strong>eFIRC</strong> (2/18, 11.1%) — 10 if the provider issues an eFIRC, 0 if it doesn't.</li>
+    <li><strong>Weekend processing</strong> (2/18, 11.1%) — 10 if the provider processes on a Hong Kong Saturday or Sunday, 0 if it doesn't.</li>
+  </ul>
+  <p>A sixth criterion — <strong>HK licensing status</strong> (HKMA authorized institution, SFC licence, or Customs &amp; Excise Money Service Operator registration, each ideally linked to the relevant public register) — is intentionally <strong>not yet included</strong> in the computed score. Scoring it from an unverified guess would be a false regulatory claim, which we won't make. The weights above are the original design (rate &amp; fee 40%, speed 15%, NRE 15%, eFIRC 10%, weekend 10%, licensing 10%) renormalized over the 90% that's left once the unverified 10% licensing weight is excluded. Once each provider's registration has been checked against its regulator's public register, licensing will be added back in and the weights above will shift to make room for it.</p>
+  <p>The score updates automatically as the underlying rate and fee data changes (same Live/Checked-manually/Indicative sourcing described above); the NRE, eFIRC and weekend-processing inputs are the same curated facts shown as badges on each provider's card.</p>
+
   <h2 id="money">How we make money</h2>
   <p>Some of the provider links on nriremit are affiliate links. If you click one and then become a customer, the provider may pay us a commission. This costs you nothing extra and does not change the price you are quoted.</p>
   <ul>
