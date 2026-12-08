@@ -289,15 +289,16 @@ function passes(p, f) {
   if (hkd && p.max_single_transfer_hkd && hkd > p.max_single_transfer_hkd) return false;
   return true;
 }
+function isRankable(p) { return !!p.last_verified && !p.service_notice; } // checked AND not reporting a service outage
 function sorter(mode) {
   return (a, b) => {
     const ea = effectiveINR(a), eb = effectiveINR(b);
     switch (mode) {
       case "speed": return a.delivery_minutes - b.delivery_minutes;
-      case "fee": if (!!a.last_verified !== !!b.last_verified) return a.last_verified ? -1 : 1;
+      case "fee": if (isRankable(a) !== isRankable(b)) return isRankable(a) ? -1 : 1;
         return (ea ? ea.flat : a.fee_flat_hkd) - (eb ? eb.flat : b.fee_flat_hkd);
       case "name": return a.name.localeCompare(b.name);
-      default: if (!!a.last_verified !== !!b.last_verified) return a.last_verified ? -1 : 1; // verified/live first, unverified last
+      default: if (isRankable(a) !== isRankable(b)) return isRankable(a) ? -1 : 1; // verified/live first, unverified or outage-flagged last
         if (!ea || !eb) return 0; return eb.net_inr - ea.net_inr;
     }
   };
@@ -308,7 +309,7 @@ function badge(t, c) { return '<span class="mini-badge ' + c + '">' + t + '</spa
 function renderSnapshot(list) {
   const el = document.getElementById("snapshot");
   const hkd = parseFloat(hkdEl.value) || 0;
-  const rows = list.filter(p => p.last_verified).map(p => ({ p: p, e: effectiveINR(p) })).filter(r => r.e);
+  const rows = list.filter(p => p.last_verified && !p.service_notice).map(p => ({ p: p, e: effectiveINR(p) })).filter(r => r.e);
   if (!rows.length || !hkd) { el.innerHTML = ""; return; }
   const byNet = rows.slice().sort((a, b) => b.e.net_inr - a.e.net_inr);
   const byRate = rows.slice().sort((a, b) => b.e.rate - a.e.rate);
@@ -337,7 +338,7 @@ function render() {
   const list = PROVIDERS.filter(p => passes(p, f)).sort(sorter(sortEl.value));
   if (!list.length) { listEl.innerHTML = '<div class="empty">No providers match these filters. Try loosening one.</div>'; metaInfo.textContent = "0 of " + PROVIDERS.length + " providers shown."; return; }
   metaInfo.textContent = "Showing " + list.length + " providers · Checked providers ranked first; indicative figures last and never crowned";
-  const bestP = list.find(p => p.last_verified); // never crown an unverified (indicative) provider
+  const bestP = list.find(p => p.last_verified && !p.service_notice); // never crown an unverified or outage-flagged provider
   const topEff = bestP ? effectiveINR(bestP) : null;
   if (topEff && widgetReceive) { widgetReceive.textContent = fmtPlain(topEff.net_inr, 2); widgetBestVia.textContent = "Best via " + bestP.name; }
   renderSnapshot(list);
@@ -345,13 +346,17 @@ function render() {
     const eff = effectiveINR(p);
     const isLive = eff && (eff.live_source === "api" || eff.live_source === "api_promo");
     const isPromo = eff && eff.live_source === "api_promo";
-    const statusPill = isPromo
+    const isServiceDown = !!p.service_notice;
+    const statusPill = isServiceDown
+      ? '<span class="status-pill indicative" style="background:#fee2e2;color:#991b1b" title="' + p.service_notice.replace(/"/g, "&quot;") + '">\u26a0 Service outage reported</span>'
+      : isPromo
       ? '<span class="status-pill promo" title="Promo rate shown to new customers only.">Promo \u00b7 new customers</span>'
       : isLive
       ? '<span class="status-pill live" title="Rate and fee fetched from the provider API.">Live</span>'
       : (p.last_verified
         ? '<span class="status-pill checked" title="Rate and fee checked manually on ' + p.last_verified + '.">Checked ' + p.last_verified + '</span>'
         : '<span class="status-pill indicative" title="Indicative figure \u2014 not a quote.">Indicative</span>');
+    const outageBanner = isServiceDown ? '<p class="service-outage-note" style="margin:6px 0 0;padding:8px 10px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;font-size:13px;color:#991b1b">' + p.service_notice + '</p>' : '';
     const isBest = bestP && p.id === bestP.id && sortEl.value === "rate";
     const score = (typeof nriremitScore === "function") ? nriremitScore(p) : null;
     const licenseNote = (score && score.licensingVerified && p.hk_license)
@@ -377,7 +382,7 @@ function render() {
     const promoOk = !!(lo && lo.source === "api" && lo.promo_fee_pct != null && lo.fetched_at && (Date.now() - new Date(lo.fetched_at).getTime()) < 36 * 3600 * 1000);
     const promoLine = promoOk ? '<span class="promo-note"><strong>New customers only, first transfer:</strong> ' + (lo.promo_fee_pct === 0 ? 'fee waived (normally ' + lo.fee_pct + '%)' : 'fee ' + lo.promo_fee_pct + '% instead of ' + lo.fee_pct + '%') + '. Rankings use the regular price.</span>' : '';
     const footBlock = promoBanner + promoLine + (isLive ? '<span class="live-marker">' + (isPromo ? 'Promo rate · new customers only · fetched ' : 'Live rate · fetched ') + (eff.live_at ? new Date(eff.live_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Hong_Kong" }) + " HKT" : "hourly") + '</span>' : '<span class="indic">' + (p.last_verified ? 'Checked manually' : 'Indicative · not ranked') + '</span>' + (verifiedText ? '<span class="show-methods">' + verifiedText + '</span>' : ''));
-    return '<article class="provider-card' + (isBest ? ' best' : '') + '" data-id="' + p.id + '">' + (isBest ? '<span class="best-badge">BEST VALUE</span>' : '') + '<div class="provider-row"><div class="provider-identity"><div class="avatar">' + p.avatar + '</div><div><p class="pname">' + p.name + '</p><p class="prating">' + p.host + '</p>' + scoreChip + '</div></div><div><div class="col-label">Rate</div><div class="col-value rate">' + (eff ? fmtRate(eff.rate) : '—') + '</div></div><div><div class="col-label">Fee</div>' + feeDisplay + '</div><div><div class="col-label">Speed</div><div class="col-value"><span class="ic">◷</span>' + p.delivery_label + '</div></div><div><div class="col-label">Recipient Gets</div><div class="col-value get">' + (eff ? fmtINR(eff.net_inr) : '—') + '</div></div><div>' + ctaBlock + '</div></div><div class="badges-row">' + miniBadges + '</div><div class="provider-foot">' + footBlock + '</div>' + (((bdl && bdl.note) || p.fee_note) ? '<p class="prov-note">' + ((bdl && bdl.note) || p.fee_note) + '</p>' : '') + '</article>';
+    return '<article class="provider-card' + (isBest ? ' best' : '') + '" data-id="' + p.id + '">' + (isBest ? '<span class="best-badge">BEST VALUE</span>' : '') + '<div class="provider-row"><div class="provider-identity"><div class="avatar">' + p.avatar + '</div><div><p class="pname">' + p.name + '</p><p class="prating">' + p.host + '</p>' + statusPill + scoreChip + '</div></div><div><div class="col-label">Rate</div><div class="col-value rate">' + (eff ? fmtRate(eff.rate) : '—') + '</div></div><div><div class="col-label">Fee</div>' + feeDisplay + '</div><div><div class="col-label">Speed</div><div class="col-value"><span class="ic">◷</span>' + p.delivery_label + '</div></div><div><div class="col-label">Recipient Gets</div><div class="col-value get">' + (eff ? fmtINR(eff.net_inr) : '—') + '</div></div><div>' + ctaBlock + '</div></div><div class="badges-row">' + miniBadges + '</div><div class="provider-foot">' + footBlock + '</div>' + outageBanner + (((bdl && bdl.note) || p.fee_note) ? '<p class="prov-note">' + ((bdl && bdl.note) || p.fee_note) + '</p>' : '') + '</article>';
   };
   const mainList = list.filter(p => !p.group), bankList = list.filter(p => p.group);
   listEl.innerHTML = mainList.map(card).join("") + (bankList.length ? '<details class="bank-group"><summary>Bank NRI services for account holders (' + bankList.length + ') · indicative, not verified</summary>' + bankList.map(card).join("") + '</details>' : "");

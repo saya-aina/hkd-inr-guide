@@ -23,6 +23,12 @@ import requests
 AMOUNT_HKD = 10_000
 TIMEOUT = 15
 OUT_PATH = Path("rates.json")
+# A wise-comparison fallback quote older than this is treated as not live,
+# regardless of how recently we fetched it (fetched_at tracks when WE asked,
+# not when the underlying quote last changed). Added 8 Dec 2026 after
+# Instarem's fallback quote was found silently stuck at 2 Dec for 6+ days
+# while fetched_at kept refreshing hourly — see check_rates_health.py.
+MAX_QUOTE_AGE_H = 48
 
 FX_PRIMARY = (
     "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/"
@@ -35,6 +41,21 @@ FX_FALLBACK = (
 
 def iso_now() -> str:
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def hours_since(iso_ts: str | None) -> float | None:
+    """Hours between now and an ISO-8601 timestamp (with or without fractional
+    seconds). Returns None if iso_ts is missing or unparseable."""
+    if not iso_ts:
+        return None
+    try:
+        ts = iso_ts.replace("Z", "+00:00")
+        parsed = dt.datetime.fromisoformat(ts)
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=dt.timezone.utc)
+        return (dt.datetime.now(dt.timezone.utc) - parsed).total_seconds() / 3600
+    except Exception:
+        return None
 
 
 # ---------------------------------------------------------------------------
@@ -287,6 +308,16 @@ def fetch_comparison_providers() -> dict[str, dict[str, Any]]:
             if q.get("dateCollected"):
                 collected.append(q["dateCollected"])
         ref = next((p for p in points if p["amount_hkd"] == AMOUNT_HKD), None)
+        quote_collected_at = min(collected) if collected else None
+        quote_age_h = hours_since(quote_collected_at)
+        if ref and quote_age_h is not None and quote_age_h > MAX_QUOTE_AGE_H:
+            # Wise's own comparison cache for this provider hasn't moved in
+            # days — that almost always means the PROVIDER is down upstream of
+            # Wise too, not just blocking us directly. Don't label a frozen
+            # quote "api"/live just because we successfully re-fetched the
+            # same stale number; let the caller fall back to "unavailable".
+            print(f"[compare] {pid}: fallback quote is {quote_age_h:.1f}h old (limit {MAX_QUOTE_AGE_H}h) — treating as not live", file=sys.stderr)
+            ref = None
         if ref:
             out[pid] = {
                 "fee_flat_hkd": ref["fee_hkd"],
@@ -295,7 +326,7 @@ def fetch_comparison_providers() -> dict[str, dict[str, Any]]:
                 "reference_amount_hkd": AMOUNT_HKD,
                 "source": "api",
                 "via": "wise-comparison",
-                "quote_collected_at": min(collected) if collected else None,
+                "quote_collected_at": quote_collected_at,
                 "fetched_at": iso_now(),
             }
         else:

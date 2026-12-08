@@ -143,6 +143,7 @@
 
   <h2>Corrections</h2>
   <p>If a figure is out of date or wrong, email <a href="mailto:hello@nriremit.com">hello@nriremit.com</a> with the provider and a screenshot or link if you have one. We will check it and correct the page.</p>
+  <p><strong>8 December 2026 — Instarem service outage.</strong> A reader flagged that Instarem's site (login, transfers and its amaze card) had been down since early December, while our comparison page kept showing its rate as "Live." We found the cause: Instarem's own API has been blocking our scraper since 5 December, so our pipeline was falling back to reading Instarem's row from Wise's public rate-comparison feed — a legitimate secondary source in general, but in this case Wise's own cached Instarem quote had itself been frozen since 2 December, and our scraper was stamping it with the current fetch time regardless, making six-day-old numbers look fresh. We've fixed the pipeline to check the age of the underlying quote, not just when we last fetched it, and added a manual outage flag so Instarem is shown with a "Service outage reported" notice, excluded from the Best Value pick and the nriremit Score, and listed as indicative rather than live until it confirms service is restored. The figures still shown for Instarem are our last independently checked rate from 18 November 2026, not a live quote.</p>
 
   <h2>Limits</h2>
   <p>nriremit is informational only. It is not financial, tax or legal advice, and we are not authorised by the HKMA, SFC or RBI. See the <a href="terms.html">terms</a>.</p>

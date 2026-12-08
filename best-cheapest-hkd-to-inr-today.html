@@ -157,12 +157,14 @@ async function loadMidRateAndTimestamp() {
 
 function mainListOnly(providers) { return providers.filter(p => !p.group); }
 function tieredByNet(rows) {
-  // rows: [{p, e}]. Checked (last_verified truthy) first, ranked by net_inr desc; indicative after, also by net_inr desc.
-  const checked = rows.filter(r => r.p.last_verified).sort((a,b) => b.e.net_inr - a.e.net_inr);
-  const indicative = rows.filter(r => !r.p.last_verified).sort((a,b) => b.e.net_inr - a.e.net_inr);
+  // rows: [{p, e}]. Checked and not outage-flagged first, ranked by net_inr desc; everything else (indicative, or a reported service outage) after, also by net_inr desc.
+  const rankable = r => r.p.last_verified && !r.p.service_notice;
+  const checked = rows.filter(rankable).sort((a,b) => b.e.net_inr - a.e.net_inr);
+  const indicative = rows.filter(r => !rankable(r)).sort((a,b) => b.e.net_inr - a.e.net_inr);
   return checked.concat(indicative);
 }
 function statusLabel(p) {
+  if (p.service_notice) return '\u26a0 Service outage reported';
   return p.last_verified ? ('Checked ' + p.last_verified) : 'Indicative';
 }
 

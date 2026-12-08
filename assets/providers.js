@@ -2,7 +2,7 @@
 const PROVIDERS = [
   // ===== Fintechs — verified from provider sites on 2026-10-31 (HKD 10,000 → INR) =====
   { id: "wise", upi: true, upi_limit_inr: 200000, hk_license: { entity: "Wise Payments Hong Kong Limited", licence_no: "25-03-03263", regulator: "C&ED MSO" }, name: "Wise", host: "wise.com", avatar: "W", fee_flat_hkd: 60.63, aff: true, fee_curve: [[1000, 13.18], [10000, 60.63], [50000, 271.51]], fee_note: "Fee scales with the amount (about 1.3% at HK$1,000, 0.6% at 10,000, 0.5% at 50,000). Mid-market rate. Bank transfer or FPS; paying by debit card costs far more (about 4.8% at HK$10,000).", fx_margin_pct: 0.00, delivery_minutes: 1, delivery_label: "Seconds", max_single_transfer_hkd: 1000000, high_value_friendly: true, iam_smart: false, nre: true, firc: true, weekend_processing: true, instant_imps: true, affiliate_url: "https://wise.prf.hn/click/camref:1100l6zoeY", last_verified: "2026-11-18" },
-  { id: "instarem", upi: true, upi_limit_inr: 100000, hk_license: { entity: "Nium Limited", licence_no: "16-01-01797", regulator: "C&ED MSO" }, name: "Instarem", host: "instarem.com", avatar: "I", fee_flat_hkd: 59, fee_pct: 0.59, aff: true, fee_note: "Fee is 0.59% of the amount sent (bank transfer, checked 4, 7 and 18 Nov 2026). A first-transfer fee waiver may apply; it is not included in these figures. Debit card carries a higher fee.", fx_margin_pct: 0.01, delivery_minutes: 60, delivery_label: "1 Hr", max_single_transfer_hkd: 1000000, high_value_friendly: true, iam_smart: false, nre: true, firc: true, weekend_processing: true, instant_imps: true, affiliate_url: "https://instarem.prf.hn/click/camref:1110lSAw4", last_verified: "2026-11-18" },
+  { id: "instarem", upi: true, upi_limit_inr: 100000, hk_license: { entity: "Nium Limited", licence_no: "16-01-01797", regulator: "C&ED MSO" }, name: "Instarem", host: "instarem.com", avatar: "I", fee_flat_hkd: 59, fee_pct: 0.59, aff: true, fee_note: "Fee is 0.59% of the amount sent (bank transfer, checked 4, 7 and 18 Nov 2026). A first-transfer fee waiver may apply; it is not included in these figures. Debit card carries a higher fee.", fx_margin_pct: 0.01, delivery_minutes: 60, delivery_label: "1 Hr", max_single_transfer_hkd: 1000000, high_value_friendly: true, iam_smart: false, nre: true, firc: true, weekend_processing: true, instant_imps: true, affiliate_url: "https://instarem.prf.hn/click/camref:1110lSAw4", last_verified: "2026-11-18", service_notice: "Instarem has reported a full service outage (site login, transfers and its amaze card all unavailable) as of 8 Dec 2026. The figures shown are our last independently checked rate from 18 Nov 2026, not a live quote — do not rely on this for an active transfer until Instarem confirms service is restored.", service_notice_since: "2026-12-08" },
   { id: "wu", upi: true, upi_limit_inr: 200000, fee_additive: true, hk_license: { entity: "Western Union Online Limited", licence_no: null, regulator: "C&ED MSO" }, name: "Western Union", host: "westernunion.com", avatar: "W", fee_flat_hkd: 5, fx_margin_pct: 0.10, fee_note: "Indicative only. The quote we saw on 7 Nov was a new-customer offer (fee waived, better rate at small amounts), so we cannot confirm the standard price. Standard fee appears to be about HK$5. Western Union charges its fee on top of the amount sent (the full amount is converted; the fee is an extra charge to the sender, confirmed against Western Union's own stated fee model, 8 Dec 2026) — not deducted from the amount before conversion.", delivery_minutes: 1, delivery_label: "Real-time", max_single_transfer_hkd: 15000, high_value_friendly: false, iam_smart: false, nre: true, firc: true, weekend_processing: true, instant_imps: true, affiliate_url: "https://www.westernunion.com/", last_verified: null },
   { id: "panda", upi: true, fee_additive: true, hk_license: { entity: "Wo Transfer (HK) Limited", licence_no: "20-01-02962", regulator: "C&ED MSO" }, name: "Panda Remit", host: "pandaremit.com", avatar: "P", aff: true, cta_note: "New customers only", fee_flat_hkd: 100, fx_margin_pct: 0.42, fee_note: "Indicative only. Panda Remit shows rates and fees only to new customers (promo pricing), so we cannot confirm the standard price. Standard fee appears to be about HK$100. Treated as additive (fee charged on top, full amount converted), matching the \"Transfer fee\" shown as a separate line rather than folded into the sent amount — the same pattern confirmed for WireBarley, OFX, Western Union and MoneyGram. We haven't been able to confirm this with a non-zero fee, since Panda's own quote page only shows pricing at the promotional HK$0 rate, and a waived fee looks identical under either formula.", delivery_minutes: 120, delivery_label: "2 Hrs", max_single_transfer_hkd: 100000, high_value_friendly: false, iam_smart: false, nre: true, firc: false, weekend_processing: true, instant_imps: true, affiliate_url: "https://pandaremit.sjv.io/yZ1YQB", last_verified: null },
   { id: "ofx", fee_additive: true, hk_license: { entity: "OzForex (HK) Limited", licence_no: "12-08-00582", regulator: "C&ED MSO" }, name: "OFX", host: "ofx.com", avatar: "O", fee_flat_hkd: 60, fee_steps: [[0, 60], [50000, 0]], margin_curve: [[1000, 4.31], [10000, 3.65], [50000, 3.16]], fee_note: "HK$60 fee below HK$50,000, none above, charged on top of the amount sent — OFX converts the full declared amount and bills the fee separately (confirmed directly against OFX's own quote page, 8 Dec 2026). The rate is 3–4% below mid-market, much worse than the fintechs.", fx_margin_pct: 3.65, delivery_minutes: 1440, delivery_label: "1–2 Days", max_single_transfer_hkd: 1000000, high_value_friendly: true, iam_smart: false, nre: true, firc: false, weekend_processing: false, instant_imps: false, affiliate_url: "https://www.ofx.com/", last_verified: "2026-11-18" },
@@ -55,6 +55,15 @@ function liveFromPoints(id, hkd) {
   const o = liveOverrides[id];
   if (!o || o.source !== "api" || !Array.isArray(o.points) || !o.points.length || !o.fetched_at) return null;
   if (Date.now() - new Date(o.fetched_at).getTime() > 36 * 3600 * 1000) return null;
+  // A wise-comparison-sourced quote can have a fresh fetched_at every hour while the
+  // underlying quote itself is frozen (found 8 Dec 2026: Instarem's fallback quote was
+  // stuck at 2 Dec for 6+ days while fetched_at kept refreshing). The scraper now
+  // screens this out before it reaches rates.json, but we check it here too as a
+  // second line of defense, independent of what any given commit of rates.json says.
+  if (o.via === "wise-comparison" && o.quote_collected_at) {
+    const quoteAgeH = (Date.now() - new Date(o.quote_collected_at).getTime()) / 3600000;
+    if (quoteAgeH > 48) return null;
+  }
   const pts = o.points.slice().sort((a, b) => a.amount_hkd - b.amount_hkd);
   const lerp = (k) => {
     if (hkd <= pts[0].amount_hkd) return pts[0][k];
@@ -103,6 +112,16 @@ function effectiveINR(p, hkdIn) {
   const hkd = hkdIn != null ? hkdIn : (parseFloat(document.getElementById("hkd").value) || 0);
   const midRate = window.__midRate;
   if (!midRate || !hkd) return null;
+  // A manually-flagged service outage (see service_notice on the provider object)
+  // overrides every live/promo/board path below: while a provider has told us
+  // directly that its service is down, we show only our last independently
+  // checked figure, never a "live" or "promo" number, however fresh that feed
+  // claims to be.
+  if (p.service_notice) {
+    const f = p.fee_flat_hkd || 0;
+    const m = p.fx_margin_pct || 0;
+    return { net_inr: principalFor(p, hkd, f) * midRate * (1 - m / 100), rate: midRate * (1 - m / 100), flat: f, margin: m, live_source: "service_notice", live_at: null };
+  }
   const pp = livePandaPromo(p);
   if (pp) { return { net_inr: principalFor(p, hkd, pp.flat) * midRate * (1 - pp.margin / 100), rate: midRate * (1 - pp.margin / 100), flat: pp.flat, margin: pp.margin, live_source: "api_promo", live_at: pp.at, live_published: pp.published_at }; }
   const bd = liveFromBoard(p);
@@ -160,6 +179,7 @@ function speedSubscore(p) {
 }
 function nriremitScore(p) {
   if (!p.last_verified) return null; // indicative/board-rate providers are never scored, same as "Best Value"
+  if (p.service_notice) return null; // reported service outage: do not score a provider customers can't currently use
   const rateFee = rateFeeSubscore(p);
   if (rateFee == null) return null; // rates not loaded yet
   const speed = speedSubscore(p);
