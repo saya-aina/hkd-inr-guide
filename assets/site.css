@@ -478,6 +478,9 @@ section { margin-bottom: 72px; }
 .side-card .chart { margin: 20px 0 10px; }
 .side-card .chart-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
 .side-card .chart-note { font-size: 13px; color: var(--ink-soft); margin: 14px 0 0; line-height: 1.5; }
+.plain-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.plain-list a { color: var(--brand-dark); font-size: 14px; font-weight: 600; }
+.plain-list a:hover { text-decoration: underline; }
 .side-card .chart-note strong { color: var(--ink); font-weight: 600; }
 .steps { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
 .step { display: flex; gap: 14px; align-items: flex-start; }
