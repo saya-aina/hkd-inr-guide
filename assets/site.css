@@ -360,6 +360,26 @@ section { margin-bottom: 72px; }
   .filters-grid { grid-template-columns: 1fr; }
 }
 
+/* ===== "SEND FOR" PRESETS — one tap pre-applies a filter + sort combo ===== */
+.presets-block { margin-bottom: 32px; }
+.presets-head { margin-bottom: 12px; }
+.presets-label {
+  font-size: 11px; color: var(--ink-faint); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em;
+}
+.presets-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.preset-chip {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 9px 18px;
+  font-size: 13px; font-weight: 600; color: var(--dark);
+  cursor: pointer; transition: all .15s ease;
+  font-family: inherit;
+}
+.preset-chip:hover { border-color: var(--brand-highlight); background: var(--surface); }
+.preset-chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+
 /* Filters toggle — shown only on mobile, collapses the chip grid behind a tap.
    Full-width chip cards stacked 1-per-row made the provider list four to five
    screens away on mobile; the panel is now collapsed by default and reveals on

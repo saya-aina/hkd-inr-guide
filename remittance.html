@@ -138,6 +138,24 @@
         <span class="chip-sub">IMPS, usually under 15 minutes</span>
       </span>
     </label>
+    <label class="filter-chip">
+      <input type="checkbox" data-filter="upi">
+      <span class="chip-text">
+        <span class="chip-title">UPI payout</span>
+        <span class="chip-sub">Straight to a UPI ID, no bank details</span>
+      </span>
+    </label>
+  </div>
+</div>
+
+<div class="presets-block">
+  <div class="presets-head"><span class="presets-label">Send for</span></div>
+  <div class="presets-row">
+    <button type="button" class="preset-chip" data-preset="family">Family monthly</button>
+    <button type="button" class="preset-chip" data-preset="emi">EMI / rent</button>
+    <button type="button" class="preset-chip" data-preset="property">Property purchase</button>
+    <button type="button" class="preset-chip" data-preset="school">School fees</button>
+    <button type="button" class="preset-chip" data-preset="investment">Investment</button>
   </div>
 </div>
 
@@ -241,6 +259,7 @@ function passes(p, f) {
   if (f.firc && !p.firc) return false;
   if (f.weekend && !p.weekend_processing) return false;
   if (f.instant && !p.instant_imps) return false;
+  if (f.upi && !p.upi) return false;
   if (hkd && p.max_single_transfer_hkd && hkd > p.max_single_transfer_hkd) return false;
   return true;
 }
@@ -319,6 +338,7 @@ function render() {
       p.firc ? badge("eFIRC", "") : badge("No eFIRC", "warn"),
       p.weekend_processing ? badge("Weekend FX", "") : badge("Weekday FX only", "warn"),
       p.instant_imps ? badge("Instant IMPS", "") : badge("Batched", "neutral"),
+      p.upi ? badge("UPI payout", "") : null,
       p.high_value_friendly ? null : badge("Not for >HKD 120k", "warn")
     ].filter(Boolean).join("");
     const feeDisplay = (eff && eff.flat === 0) ? '<span class="col-value fee-zero">ZERO</span>' : '<span class="col-value">' + fmtFee(eff ? eff.flat : p.fee_flat_hkd) + '</span>';
@@ -355,6 +375,31 @@ document.querySelectorAll(".filter-chip").forEach(chip => {
 });
 hkdEl.addEventListener("input", render);
 sortEl.addEventListener("change", render);
+
+/* "Send for" presets — one tap pre-applies a filter + sort combination for a
+   common reason to send money. Doesn't touch the amount field. */
+const SEND_FOR_PRESETS = {
+  family:     { filters: ["instant"],              sort: "rate"  }, // Family monthly: low fee + instant
+  emi:        { filters: ["instant"],              sort: "speed" }, // EMI / rent: speed first
+  property:   { filters: ["nre", "firc", "high_value"], sort: "rate" }, // Property purchase: NRE + eFIRC + high-value
+  school:     { filters: ["nre", "firc"],           sort: "rate"  }, // School fees: NRE account with purpose code, eFIRC for records
+  investment: { filters: ["nre", "high_value"],     sort: "rate"  }  // Investment: NRE + high-value
+};
+document.querySelectorAll(".preset-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const preset = SEND_FOR_PRESETS[btn.dataset.preset];
+    if (!preset) return;
+    document.querySelectorAll(".preset-chip").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("[data-filter]").forEach(cb => {
+      cb.checked = preset.filters.includes(cb.dataset.filter);
+      cb.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    sortEl.value = preset.sort;
+    render();
+    document.getElementById("calc").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
 loadLiveOverrides().then(render);
 
 // "You send" in the hero widget is now the editable converter — same
