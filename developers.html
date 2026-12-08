@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developers &amp; API — nriremit</title>
+<meta name="description" content="A free HKD → INR rate widget to embed on your site, and a documented, free JSON API for the same live comparison data nriremit.com shows.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nriremit">
+<meta property="og:title" content="Developers &amp; API — nriremit">
+<meta property="og:description" content="A free HKD → INR rate widget to embed on your site, and a documented, free JSON API for the same live comparison data nriremit.com shows.">
+<meta property="og:url" content="https://nriremit.com/developers.html">
+<meta property="og:image" content="https://nriremit.com/assets/logo.png">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="234">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@nriremit">
+<meta name="twitter:title" content="Developers &amp; API — nriremit">
+<meta name="twitter:description" content="A free HKD → INR rate widget to embed on your site, and a documented, free JSON API for the same live comparison data nriremit.com shows.">
+<meta name="twitter:image" content="https://nriremit.com/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="canonical" href="https://nriremit.com/developers.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script src="assets/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nriremit.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Developers & API", "item": "https://nriremit.com/developers.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the nriremit rate API free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is a free, read-only JSON endpoint of our HKD to INR comparison data, refreshed hourly. We ask for attribution (a link back to nriremit.com) if you display the figures publicly, but there is no sign-up, no key and no charge." }
+    },
+    {
+      "@type": "Question",
+      "name": "How often does the data update?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Hourly, on the same schedule as the comparison table on nriremit.com itself. generated_at in the response tells you exactly when that run happened." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I embed the rate widget on my site?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, with a single iframe tag, free, with no approval needed. It shows today's best-value HKD to INR provider and links back to nriremit.com with your own UTM tag so you can track the traffic it sends you." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="nav-wrap">
+  <nav class="main">
+    <a class="logo-link" href="index.html"><img class="logo-img" src="assets/logo.png" alt="nriremit"></a>
+    <div class="nav-items">
+      <a href="index.html"><svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a>
+      <a href="remittance.html"><svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Remittance</span></a>
+      <a href="guides.html"><svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Guides</span></a>
+      <a href="myths.html"><svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Myths &amp; Facts</span></a>
+      <a href="india-beat.html"><svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>India Beat</span></a>
+      <a href="mumbai-buzurg.html"><svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span>Mumbai Buzurg</span></a>
+    <a href="alerts.html"><svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Rate Alert</span></a>
+    </div>
+    <a href="remittance.html" class="cta-pill">Compare Rates</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+<div class="page-head">
+  <div class="eyebrow">For partners &amp; developers</div>
+  <h1>Embed our <span class="accent">rates</span>. For free.</h1>
+  <p class="sub">A drop-in widget for your blog or community site, and a documented JSON API for anyone building on HKD → INR data. No sign-up, no key, no charge — we only ask for a link back.</p>
+  <p class="updated">Last updated 8 December 2026</p>
+</div>
+
+<div class="legal">
+
+<div class="toc">
+  <span class="toc-label">On this page</span>
+  <ol>
+    <li><a href="#widget">Embeddable rate widget</a></li>
+    <li><a href="#api">Public rate API</a></li>
+    <li><a href="#schema">Response schema</a></li>
+    <li><a href="#terms">Attribution &amp; terms</a></li>
+  </ol>
+</div>
+
+<h2 id="widget">Embeddable rate widget</h2>
+<p>A 400×600 card that shows today's best-value HKD → INR provider, refreshed every 15 minutes while the page is open. Drop it into a blog post, a community site's sidebar, or an Indian bank NRI resources page. Every click carries a UTM tag back to nriremit.com so you can see the traffic it sends you in your own analytics.</p>
+
+<div class="widget-preview-frame">
+  <iframe src="widget.html?utm_source=developers-preview&amp;utm_campaign=docs-preview" title="nriremit HKD to INR rate widget preview" loading="lazy"></iframe>
+</div>
+
+<p>Copy this, replacing <code>your-site-name</code> with something that identifies you (so we — and you — can tell your traffic apart in analytics):</p>
+
+<pre><code>&lt;iframe
+  src="https://nriremit.com/widget.html?utm_source=your-site-name&amp;utm_campaign=embed"
+  width="400" height="600" style="border:0;max-width:100%"
+  loading="lazy" title="HKD to INR rate comparison"&gt;
+&lt;/iframe&gt;</code></pre>
+
+<h3>Customize it</h3>
+<table>
+  <tr><th>Parameter</th><th>Values</th><th>Default</th></tr>
+  <tr><td><code>amount</code></td><td>An HKD amount, 100–1,000,000</td><td><code>10000</code></td></tr>
+  <tr><td><code>theme</code></td><td><code>light</code> or <code>dark</code></td><td><code>light</code></td></tr>
+  <tr><td><code>utm_source</code></td><td>Your site name (letters, numbers, <code>-</code>/<code>_</code>)</td><td><code>widget</code></td></tr>
+  <tr><td><code>utm_campaign</code></td><td>Free text, e.g. <code>sidebar</code> or <code>blog-post</code></td><td><code>embed</code></td></tr>
+</table>
+<p>Example with a dark theme and a HK$50,000 reference amount: <code>https://nriremit.com/widget.html?theme=dark&amp;amount=50000&amp;utm_source=your-site-name</code></p>
+
+<h2 id="api">Public rate API</h2>
+<p>A free, read-only JSON endpoint of the same comparison data the site itself shows — not the raw scraper output, but the computed result: net INR received, effective rate, fee and our nriremit Score per provider, at three reference amounts. It's generated by running the site's own rate logic once per hourly refresh, so it can't drift from what a visitor sees on nriremit.com.</p>
+
+<pre><code>GET https://nriremit.com/api/v1/rates.json</code></pre>
+
+<p>No authentication, no API key, no request limit enforced today. This is a best-effort free service on top of a comparison site, not a commercial API product — there's no uptime SLA, and the schema may gain new optional fields over time (we won't remove or rename existing ones without notice on this page). If your use case needs a guarantee we don't currently offer, <a href="contact.html">get in touch</a> and tell us what you're building.</p>
+
+<p>Quick look with curl:</p>
+<pre><code>curl -s https://nriremit.com/api/v1/rates.json | jq '.providers[] | {id, name, quotes}'</code></pre>
+
+<h2 id="schema">Response schema</h2>
+<table>
+  <tr><th>Field</th><th>Description</th></tr>
+  <tr><td><code>schema_version</code></td><td>API contract version, currently <code>"v1"</code></td></tr>
+  <tr><td><code>generated_at</code></td><td>When this file was generated (ISO 8601, UTC)</td></tr>
+  <tr><td><code>mid_market_rate</code></td><td>Reference HKD→INR mid-market rate used for every provider's effective rate</td></tr>
+  <tr><td><code>reference_amounts_hkd</code></td><td>The HKD amounts each provider's <code>quotes</code> is computed at: 1,000 / 10,000 / 50,000</td></tr>
+  <tr><td><code>best_value_provider_id</code></td><td>The provider <code>id</code> with the highest INR received at HK$10,000 among checked, non-outage providers — same rule as the "Best Value" badge on nriremit.com</td></tr>
+  <tr><td><code>providers[].quotes["1000"|"10000"|"50000"]</code></td><td><code>net_inr</code> (what the recipient gets), <code>effective_rate_inr_per_hkd</code>, <code>fee_hkd</code>, <code>fx_margin_pct</code></td></tr>
+  <tr><td><code>providers[].nriremit_score</code></td><td>0–10, or <code>null</code> for indicative/board-rate providers or ones with a reported service outage — see <a href="methodology.html#score">methodology</a></td></tr>
+  <tr><td><code>providers[].checked</code> / <code>last_verified</code></td><td>Whether we've independently verified this provider's pricing, and when</td></tr>
+  <tr><td><code>providers[].service_notice</code></td><td>Non-null when a provider has a reported outage or other issue affecting its figures right now</td></tr>
+  <tr><td><code>providers[].profile_url</code></td><td>Deep link to this provider's card on nriremit.com</td></tr>
+</table>
+<p>See a live example by fetching the endpoint directly, or <a href="https://nriremit.com/api/v1/rates.json">open it in your browser</a>.</p>
+
+<h2 id="terms">Attribution &amp; terms</h2>
+<p>Free to use, commercially or non-commercially, with attribution: if you display these figures publicly, please link back to <a href="https://nriremit.com">nriremit.com</a>. We don't require a specific wording, but "Rates from nriremit.com" or similar, linked, is enough.</p>
+<p>No warranty of accuracy. Always confirm with the provider directly before sending money — see our full <a href="methodology.html">methodology</a> for how every figure is checked or sourced. If you spot something off, <a href="contact.html">tell us</a> and we'll fix it.</p>
+
+</div>
+
+</div>
+
+<footer class="site">
+  <div class="inner">
+    <div class="brand">
+      <div class="footer-logo"><img src="assets/logo.png" alt="nriremit"></div>
+      <p>Your one-stop HKD → INR money-transfer guide for Hong Kong NRIs. Independent, compliance-aware, with a little bit of soul.</p>
+    </div>
+    <div><h5>Compare</h5><ul><li><a href="remittance.html">HKD → INR</a></li><li><a href="remittance.html">All providers</a></li><li><a href="corridor-cost-report.html">Corridor cost report</a></li></ul></div>
+    <div><h5>Learn</h5><ul><li><a href="guides.html">Compliance guides</a></li><li><a href="myths.html">Myths &amp; Facts</a></li><li><a href="send-money-hong-kong-to-india.html">Complete guide</a></li></ul></div>
+    <div><h5>Columns</h5><ul><li><a href="india-beat.html">India Beat</a></li><li><a href="mumbai-buzurg.html">Mumbai Buzurg</a></li><li><a href="mailto:hello@nriremit.com">Email us</a></li></ul></div>
+    <div><h5>About</h5><ul><li><a href="about.html">About nriremit</a></li><li><a href="methodology.html">Methodology</a></li><li><a href="methodology.html#money">How we make money</a></li><li><a href="developers.html">Developers &amp; API</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="disclaim"><strong>Disclaimer:</strong> nriremit provides comparison information only. We are not a financial advisor, bank, or money transfer operator. Always verify rates and fees directly with providers before initiating a transfer.</div>
+  <div class="copyright"><span>© 2026 nriremit. All rights reserved.</span><div class="links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="privacy.html#cookies">Cookies</a></div></div>
+</footer>
+
+<script src="assets/midrate.js"></script>
+</body>
+</html>
