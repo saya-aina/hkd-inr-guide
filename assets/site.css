@@ -767,6 +767,8 @@ footer.site .copyright a:hover { color: #fff; }
 .legal abbr[title] { text-decoration: underline dotted; cursor: help; text-decoration-color: var(--ink-faint); }
 .legal .cluster-nav { display: flex; gap: 14px; flex-wrap: wrap; margin: 24px 0; padding: 16px 20px; background: var(--brand-soft); border-radius: var(--radius-sm); }
 .legal .cluster-nav a { font-weight: 700; }
+.legal .chart-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 20px 24px; margin: 18px 0 28px; overflow-x: auto; }
+.legal .chart-box svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 .news-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .news-footer a.arrow { color: inherit; text-decoration: none; }
 .news-visual { display: flex; align-items: center; justify-content: center; }
