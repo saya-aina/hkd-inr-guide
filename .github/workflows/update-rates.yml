@@ -43,16 +43,26 @@ jobs:
       - name: Run scraper
         run: python scraper.py
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate public API payload
+        # Reuses assets/providers.js's own effectiveINR()/nriremitScore() logic (via Node's
+        # vm module) so api/v1/rates.json can never drift from what the site itself shows.
+        run: node scripts/generate_public_api.js
+
       - name: Commit if changed
         run: |
           git config user.name  "rates-bot"
           git config user.email "rates-bot@users.noreply.github.com"
-          git add rates.json
+          git add rates.json api/v1/rates.json
           if git diff --cached --quiet; then
             echo "No change in rates.json — nothing to commit."
             exit 0
           fi
-          git commit -m "chore: update rates.json ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git commit -m "chore: update rates.json and public API ($(date -u +%Y-%m-%dT%H:%MZ))"
           git push
 
       - name: Check feed health

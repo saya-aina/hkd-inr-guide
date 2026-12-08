@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKD → INR rate widget — nriremit</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+    background: #ffffff; color: #0b1220;
+  }
+  .card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    height: 100%; padding: 18px 20px 14px; min-height: 0;
+  }
+  .card.theme-dark { background: #0b1428; color: #e2e8f0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 14px; letter-spacing: -0.01em; }
+  .brand img { height: 20px; width: auto; display: block; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block; flex: none; }
+  .live-label { font-size: 11px; font-weight: 600; color: #64748b; display: flex; align-items: center; gap: 5px; }
+  .theme-dark .live-label { color: #94a3b8; }
+  .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin: 14px 0 2px; }
+  .theme-dark .eyebrow { color: #94a3b8; }
+  .provider-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .provider-name { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+  .score-chip { font-size: 11px; font-weight: 700; background: #dcfce7; color: #166534; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .theme-dark .score-chip { background: #14532d; color: #86efac; }
+  .amount-row { font-size: 13px; color: #475569; margin-top: 2px; }
+  .theme-dark .amount-row { color: #94a3b8; }
+  .receive {
+    margin: 10px 0 2px; font-size: 34px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05;
+  }
+  .receive .unit { font-size: 16px; font-weight: 700; color: #64748b; margin-left: 4px; }
+  .theme-dark .receive .unit { color: #94a3b8; }
+  .rate-line { font-size: 13px; color: #475569; margin-bottom: 10px; }
+  .theme-dark .rate-line { color: #94a3b8; }
+  .outage {
+    font-size: 11.5px; line-height: 1.45; background: #fef2f2; color: #991b1b;
+    border: 1px solid #fecaca; border-radius: 8px; padding: 8px 10px; margin: 2px 0 10px;
+  }
+  .divider { border: none; border-top: 1px solid #e2e8f3; margin: 10px 0; }
+  .theme-dark .divider { border-top-color: #1e2a4a; }
+  .mid { font-size: 11.5px; color: #94a3b8; }
+  .cta {
+    display: block; text-align: center; margin-top: 12px; padding: 11px 14px;
+    background: #1d4ed8; color: #fff; font-weight: 700; font-size: 13.5px;
+    border-radius: 10px; text-decoration: none;
+  }
+  .cta:hover { background: #1e3a8a; }
+  .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 10.5px; color: #94a3b8; }
+  .foot a { color: inherit; text-decoration: none; font-weight: 600; }
+  .foot a:hover { text-decoration: underline; }
+  .skeleton { opacity: .45; }
+  .error-state { font-size: 12px; color: #991b1b; padding: 10px 0; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div>
+    <div class="head">
+      <div class="brand"><img src="assets/logo.png" alt=""><span>nriremit</span></div>
+      <span class="live-label"><span class="live-dot" id="liveDot"></span><span id="liveText">Loading…</span></span>
+    </div>
+    <div class="eyebrow">Best value today · HKD → INR</div>
+    <div id="body" class="skeleton">
+      <div class="provider-row"><span class="provider-name">—</span></div>
+      <div class="amount-row">&nbsp;</div>
+      <div class="receive">—</div>
+      <div class="rate-line">&nbsp;</div>
+    </div>
+    <hr class="divider">
+    <div class="mid" id="midLine">Mid-market rate loading…</div>
+  </div>
+  <div>
+    <a class="cta" id="ctaLink" href="https://nriremit.com/remittance.html" target="_top" rel="noopener">Compare all 16 providers →</a>
+    <div class="foot">
+      <span>Updated hourly · not a quote</span>
+      <a href="https://nriremit.com/methodology.html" target="_top" rel="noopener">Methodology</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const qs = new URLSearchParams(location.search);
+  const amount = Math.max(100, Math.min(1000000, parseInt(qs.get("amount"), 10) || 10000));
+  const theme = qs.get("theme") === "dark" ? "dark" : "light";
+  const utmCampaign = (qs.get("utm_campaign") || "embed").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || "embed";
+  const utmSource = (qs.get("utm_source") || "widget").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || "widget";
+
+  document.getElementById("card").classList.toggle("theme-dark", theme === "dark");
+
+  const fmtINR = n => "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 0 });
+  const fmtHKD = n => n.toLocaleString("en-IN", { maximumFractionDigits: 0 });
+
+  function pickQuote(p) {
+    // The API only carries quotes at 1,000 / 10,000 / 50,000 HKD reference points
+    // (see developers.html#api). Use the closest one to the requested amount so an
+    // out-of-range ?amount= still renders something sensible rather than nothing.
+    const amounts = Object.keys(p.quotes).map(Number).sort((a, b) => a - b);
+    let best = amounts[0];
+    for (const a of amounts) if (Math.abs(a - amount) < Math.abs(best - amount)) best = a;
+    return { amountUsed: best, q: p.quotes[String(best)] };
+  }
+
+  function ctaUrl() {
+    const u = new URL("https://nriremit.com/remittance.html");
+    u.searchParams.set("amount", String(amount));
+    u.searchParams.set("utm_source", utmSource);
+    u.searchParams.set("utm_medium", "embed");
+    u.searchParams.set("utm_campaign", utmCampaign);
+    return u.toString();
+  }
+  document.getElementById("ctaLink").href = ctaUrl();
+
+  function render(data) {
+    const id = data.best_value_provider_id;
+    const p = data.providers.find(x => x.id === id);
+    document.getElementById("body").classList.remove("skeleton");
+    if (!p) {
+      document.getElementById("body").innerHTML = '<div class="error-state">Rates temporarily unavailable.</div>';
+      return;
+    }
+    const { amountUsed, q } = pickQuote(p);
+    let html = '<div class="provider-row"><span class="provider-name">' + p.name + '</span>';
+    if (p.nriremit_score != null) html += '<span class="score-chip">' + p.nriremit_score.toFixed(1) + '/10</span>';
+    html += '</div>';
+    html += '<div class="amount-row">Sending HK$' + fmtHKD(amountUsed) + '</div>';
+    html += '<div class="receive">' + fmtINR(q.net_inr) + '<span class="unit">received</span></div>';
+    html += '<div class="rate-line">1 HKD → ' + q.effective_rate_inr_per_hkd.toFixed(4) + ' INR · fee HK$' + q.fee_hkd.toFixed(2) + '</div>';
+    document.getElementById("body").innerHTML = html;
+    document.getElementById("midLine").textContent = "Mid-market " + data.mid_market_rate.toFixed(4) + " · indicative, not a quote";
+    document.getElementById("liveText").textContent = "Live";
+  }
+
+  function fail() {
+    document.getElementById("liveText").textContent = "Offline";
+    document.getElementById("liveDot").style.background = "#cbd5e5";
+    document.getElementById("body").classList.remove("skeleton");
+    document.getElementById("body").innerHTML = '<div class="error-state">Couldn’t load rates right now — <a href="https://nriremit.com/remittance.html" target="_top">see nriremit.com</a>.</div>';
+  }
+
+  function load() {
+    fetch("api/v1/rates.json", { cache: "no-store" })
+      .then(r => { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(render)
+      .catch(fail);
+  }
+
+  load();
+  // Keep an embedded widget reasonably fresh without the page reloading the iframe.
+  setInterval(load, 15 * 60 * 1000);
+})();
+</script>
+</body>
+</html>

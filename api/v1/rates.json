@@ -1,0 +1,731 @@
+{
+  "schema_version": "v1",
+  "generated_at": "2026-12-08T16:55:28Z",
+  "source_updated_at": "2026-12-08T16:00:56Z",
+  "mid_market_rate": 11.8264,
+  "mid_source": "wise",
+  "reference_amounts_hkd": [
+    1000,
+    10000,
+    50000
+  ],
+  "best_value_provider_id": "wise",
+  "providers": [
+    {
+      "id": "wise",
+      "name": "Wise",
+      "type": "fintech",
+      "quotes": {
+        "1000": {
+          "net_inr": 11670.53,
+          "effective_rate_inr_per_hkd": 11.8264,
+          "fee_hkd": 13.18,
+          "fx_margin_pct": 0
+        },
+        "10000": {
+          "net_inr": 117546.85,
+          "effective_rate_inr_per_hkd": 11.8264,
+          "fee_hkd": 60.64,
+          "fx_margin_pct": 0
+        },
+        "50000": {
+          "net_inr": 588108.54,
+          "effective_rate_inr_per_hkd": 11.8264,
+          "fee_hkd": 271.55,
+          "fx_margin_pct": 0
+        }
+      },
+      "delivery_label": "Seconds",
+      "delivery_minutes": 1,
+      "max_single_transfer_hkd": 1000000,
+      "flags": {
+        "nre": true,
+        "firc": true,
+        "weekend_processing": true,
+        "instant_imps": true,
+        "iam_smart": false,
+        "upi": true,
+        "high_value_friendly": true
+      },
+      "hk_license": {
+        "entity": "Wise Payments Hong Kong Limited",
+        "licence_no": "25-03-03263",
+        "regulator": "C&ED MSO"
+      },
+      "nriremit_score": 10,
+      "checked": true,
+      "last_verified": "2026-11-18",
+      "service_notice": null,
+      "live_source": "api",
+      "profile_url": "https://nriremit.com/remittance.html?provider=wise"
+    },
+    {
+      "id": "instarem",
+      "name": "Instarem",
+      "type": "fintech",
+      "quotes": {
+        "1000": {
+          "net_inr": 11127.53,
+          "effective_rate_inr_per_hkd": 11.8252,
+          "fee_hkd": 59,
+          "fx_margin_pct": 0.01
+        },
+        "10000": {
+          "net_inr": 117554.49,
+          "effective_rate_inr_per_hkd": 11.8252,
+          "fee_hkd": 59,
+          "fx_margin_pct": 0.01
+        },
+        "50000": {
+          "net_inr": 590563.18,
+          "effective_rate_inr_per_hkd": 11.8252,
+          "fee_hkd": 59,
+          "fx_margin_pct": 0.01
+        }
+      },
+      "delivery_label": "1 Hr",
+      "delivery_minutes": 60,
+      "max_single_transfer_hkd": 1000000,
+      "flags": {
+        "nre": true,
+        "firc": true,
+        "weekend_processing": true,
+        "instant_imps": true,
+        "iam_smart": false,
+        "upi": true,
+        "high_value_friendly": true
+      },
+      "hk_license": {
+        "entity": "Nium Limited",
+        "licence_no": "16-01-01797",
+        "regulator": "C&ED MSO"
+      },
+      "nriremit_score": null,
+      "checked": true,
+      "last_verified": "2026-11-18",
+      "service_notice": "Instarem has reported a full service outage (site login, transfers and its amaze card all unavailable) as of 8 Dec 2026. The figures shown are our last independently checked rate from 18 Nov 2026, not a live quote — do not rely on this for an active transfer until Instarem confirms service is restored.",
+      "live_source": "service_notice",
+      "profile_url": "https://nriremit.com/remittance.html?provider=instarem"
+    },
+    {
+      "id": "wu",
+      "name": "Western Union",
+      "type": "fintech",
+      "quotes": {
+        "1000": {
+          "net_inr": 11770.93,
+          "effective_rate_inr_per_hkd": 11.7709,
+          "fee_hkd": 5,
+          "fx_margin_pct": 0.47
+        },
+        "10000": {
+          "net_inr": 117709.34,
+          "effective_rate_inr_per_hkd": 11.7709,
+          "fee_hkd": 5,
+          "fx_margin_pct": 0.47
+        }
+      },
+      "delivery_label": "Real-time",
+      "delivery_minutes": 1,
+      "max_single_transfer_hkd": 15000,
+      "flags": {
+        "nre": true,
+        "firc": true,
+        "weekend_processing": true,
+        "instant_imps": true,
+        "iam_smart": false,
+        "upi": true,
+        "high_value_friendly": false
+      },
+      "hk_license": {
+        "entity": "Western Union Online Limited",
+        "licence_no": null,
+        "regulator": "C&ED MSO"
+      },
+      "nriremit_score": null,
+      "checked": false,
+      "last_verified": null,
+      "service_notice": null,
+      "live_source": "api",
+      "profile_url": "https://nriremit.com/remittance.html?provider=wu"
+    },
+    {
+      "id": "panda",
+      "name": "Panda Remit",
+      "type": "fintech",
+      "quotes": {
+        "1000": {
+          "net_inr": 11771.17,
+          "effective_rate_inr_per_hkd": 11.7712,
+          "fee_hkd": 30,
+          "fx_margin_pct": 0.47
+        },
+        "10000": {
+          "net_inr": 117711.71,
+          "effective_rate_inr_per_hkd": 11.7712,
+          "fee_hkd": 30,
+          "fx_margin_pct": 0.47
+        },
+        "50000": {
+          "net_inr": 588558.54,
+          "effective_rate_inr_per_hkd": 11.7712,
+          "fee_hkd": 30,
+          "fx_margin_pct": 0.47
+        }
+      },
+      "delivery_label": "2 Hrs",
+      "delivery_minutes": 120,
+      "max_single_transfer_hkd": 100000,
+      "flags": {
+        "nre": true,
+        "firc": false,
+        "weekend_processing": true,
+        "instant_imps": true,
+        "iam_smart": false,
+        "upi": true,
+        "high_value_friendly": false
+      },
+      "hk_license": {
+        "entity": "Wo Transfer (HK) Limited",
+        "licence_no": "20-01-02962",
+        "regulator": "C&ED MSO"
+      },
+      "nriremit_score": null,
+      "checked": false,
+      "last_verified": null,
+      "service_notice": null,
+      "live_source": "api_promo",
+      "profile_url": "https://nriremit.com/remittance.html?provider=panda"
+    },
+    {
+      "id": "ofx",
+      "name": "OFX",
+      "type": "fintech",
+      "quotes": {
+        "1000": {
+          "net_inr": 11458.24,
+          "effective_rate_inr_per_hkd": 11.4582,
+          "fee_hkd": 60,
+          "fx_margin_pct": 3.11
+        },
+        "10000": {
+          "net_inr": 114582.44,
+          "effective_rate_inr_per_hkd": 11.4582,
+          "fee_hkd": 60,
+          "fx_margin_pct": 3.11
+        },
+        "50000": {
+          "net_inr": 577459.46,
+          "effective_rate_inr_per_hkd": 11.5492,
+          "fee_hkd": 0,
+          "fx_margin_pct": 2.34
+        }
+      },
+      "delivery_label": "1–2 Days",
+      "delivery_minutes": 1440,
+      "max_single_transfer_hkd": 1000000,
+      "flags": {
+        "nre": true,
+        "firc": false,
+        "weekend_processing": false,
+        "instant_imps": false,
+        "iam_smart": false,
+        "upi": false,
+        "high_value_friendly": true
+      },
+      "hk_license": {
+        "entity": "OzForex (HK) Limited",
+        "licence_no": "12-08-00582",
+        "regulator": "C&ED MSO"
+      },
+      "nriremit_score": 4.9,
+      "checked": true,
+      "last_verified": "2026-11-18",
+      "service_notice": null,
+      "live_source": "api",
+      "profile_url": "https://nriremit.com/remittance.html?provider=ofx"
+    },
+    {
+      "id": "mg",
+      "name": "MoneyGram",
+      "type": "fintech",
+      "quotes": {
+        "1000": {
+          "net_inr": 11698.67,
+          "effective_rate_inr_per_hkd": 11.6987,
+          "fee_hkd": 8,
+          "fx_margin_pct": 1.08
+        },
+        "10000": {
+          "net_inr": 116986.75,
+          "effective_rate_inr_per_hkd": 11.6987,
+          "fee_hkd": 8,
+          "fx_margin_pct": 1.08
+        },
+        "50000": {
+          "net_inr": 584933.74,
+          "effective_rate_inr_per_hkd": 11.6987,
+          "fee_hkd": 8,
+          "fx_margin_pct": 1.08
+        }
+      },
+      "delivery_label": "1 Day",
+      "delivery_minutes": 1440,
+      "max_single_transfer_hkd": 1500000,
+      "flags": {
+        "nre": true,
+        "firc": true,
+        "weekend_processing": true,
+        "instant_imps": true,
+        "iam_smart": false,
+        "upi": true,
+        "high_value_friendly": true
+      },
+      "hk_license": null,
+      "nriremit_score": 8.4,
+      "checked": true,
+      "last_verified": "2026-12-05",
+      "service_notice": null,
+      "live_source": "curated",
+      "profile_url": "https://nriremit.com/remittance.html?provider=mg"
+    },
+    {
+      "id": "wirebarley",
+      "name": "WireBarley",
+      "type": "fintech",
+      "quotes": {
+        "1000": {
+          "net_inr": 11685.67,
+          "effective_rate_inr_per_hkd": 11.6857,
+          "fee_hkd": 20,
+          "fx_margin_pct": 1.19
+        },
+        "10000": {
+          "net_inr": 117270.58,
+          "effective_rate_inr_per_hkd": 11.7271,
+          "fee_hkd": 20,
+          "fx_margin_pct": 0.84
+        }
+      },
+      "delivery_label": "1–2 Days",
+      "delivery_minutes": 1440,
+      "max_single_transfer_hkd": 35000,
+      "flags": {
+        "nre": false,
+        "firc": false,
+        "weekend_processing": false,
+        "instant_imps": false,
+        "iam_smart": false,
+        "upi": false,
+        "high_value_friendly": false
+      },
+      "hk_license": null,
+      "nriremit_score": 4.7,
+      "checked": true,
+      "last_verified": "2026-12-08",
+      "service_notice": null,
+      "live_source": "curated",
+      "profile_url": "https://nriremit.com/remittance.html?provider=wirebarley"
+    },
+    {
+      "id": "currencyfair",
+      "name": "CurrencyFair",
+      "type": "fintech",
+      "quotes": {
+        "1000": {
+          "net_inr": 11623.01,
+          "effective_rate_inr_per_hkd": 11.743,
+          "fee_hkd": 10.22,
+          "fx_margin_pct": 0.71
+        },
+        "10000": {
+          "net_inr": 117310.23,
+          "effective_rate_inr_per_hkd": 11.743,
+          "fee_hkd": 10.22,
+          "fx_margin_pct": 0.71
+        },
+        "50000": {
+          "net_inr": 587031.18,
+          "effective_rate_inr_per_hkd": 11.743,
+          "fee_hkd": 10.22,
+          "fx_margin_pct": 0.71
+        }
+      },
+      "delivery_label": "1–2 Days",
+      "delivery_minutes": 1440,
+      "max_single_transfer_hkd": 1000000,
+      "flags": {
+        "nre": false,
+        "firc": false,
+        "weekend_processing": false,
+        "instant_imps": false,
+        "iam_smart": false,
+        "upi": false,
+        "high_value_friendly": true
+      },
+      "hk_license": null,
+      "nriremit_score": null,
+      "checked": false,
+      "last_verified": null,
+      "service_notice": null,
+      "live_source": "api",
+      "profile_url": "https://nriremit.com/remittance.html?provider=currencyfair"
+    },
+    {
+      "id": "axisremit",
+      "name": "Axis Remit",
+      "type": "bank",
+      "quotes": {
+        "1000": {
+          "net_inr": 11449.97,
+          "effective_rate_inr_per_hkd": 11.45,
+          "fee_hkd": 0,
+          "fx_margin_pct": 3.18
+        },
+        "10000": {
+          "net_inr": 114499.66,
+          "effective_rate_inr_per_hkd": 11.45,
+          "fee_hkd": 0,
+          "fx_margin_pct": 3.18
+        },
+        "50000": {
+          "net_inr": 572498.28,
+          "effective_rate_inr_per_hkd": 11.45,
+          "fee_hkd": 0,
+          "fx_margin_pct": 3.18
+        }
+      },
+      "delivery_label": "1 Day",
+      "delivery_minutes": 1440,
+      "max_single_transfer_hkd": 2500000,
+      "flags": {
+        "nre": true,
+        "firc": true,
+        "weekend_processing": false,
+        "instant_imps": false,
+        "iam_smart": false,
+        "upi": false,
+        "high_value_friendly": true
+      },
+      "hk_license": null,
+      "nriremit_score": null,
+      "checked": false,
+      "last_verified": null,
+      "service_notice": null,
+      "live_source": "board",
+      "profile_url": "https://nriremit.com/remittance.html?provider=axisremit"
+    },
+    {
+      "id": "hdfc",
+      "name": "HDFC RemitNow",
+      "type": "bank",
+      "quotes": {
+        "1000": {
+          "net_inr": 11469.95,
+          "effective_rate_inr_per_hkd": 11.47,
+          "fee_hkd": 0,
+          "fx_margin_pct": 3.01
+        },
+        "10000": {
+          "net_inr": 114699.52,
+          "effective_rate_inr_per_hkd": 11.47,
+          "fee_hkd": 0,
+          "fx_margin_pct": 3.01
+        },
+        "50000": {
+          "net_inr": 573497.62,
+          "effective_rate_inr_per_hkd": 11.47,
+          "fee_hkd": 0,
+          "fx_margin_pct": 3.01
+        }
+      },
+      "delivery_label": "1 Day",
+      "delivery_minutes": 1440,
+      "max_single_transfer_hkd": 2500000,
+      "flags": {
+        "nre": true,
+        "firc": true,
+        "weekend_processing": false,
+        "instant_imps": false,
+        "iam_smart": false,
+        "upi": false,
+        "high_value_friendly": true
+      },
+      "hk_license": null,
+      "nriremit_score": null,
+      "checked": false,
+      "last_verified": null,
+      "service_notice": null,
+      "live_source": "board",
+      "profile_url": "https://nriremit.com/remittance.html?provider=hdfc"
+    },
+    {
+      "id": "kotak",
+      "name": "Kotak Remit",
+      "type": "bank",
+      "quotes": {
+        "1000": {
+          "net_inr": 11469.95,
+          "effective_rate_inr_per_hkd": 11.47,
+          "fee_hkd": 0,
+          "fx_margin_pct": 3.01
+        },
+        "10000": {
+          "net_inr": 114699.52,
+          "effective_rate_inr_per_hkd": 11.47,
+          "fee_hkd": 0,
+          "fx_margin_pct": 3.01
+        },
+        "50000": {
+          "net_inr": 573497.62,
+          "effective_rate_inr_per_hkd": 11.47,
+          "fee_hkd": 0,
+          "fx_margin_pct": 3.01
+        }
+      },
+      "delivery_label": "1 Day",
+      "delivery_minutes": 1440,
+      "max_single_transfer_hkd": 2500000,
+      "flags": {
+        "nre": true,
+        "firc": true,
+        "weekend_processing": false,
+        "instant_imps": false,
+        "iam_smart": false,
+        "upi": false,
+        "high_value_friendly": true
+      },
+      "hk_license": null,
+      "nriremit_score": null,
+      "checked": false,
+      "last_verified": null,
+      "service_notice": null,
+      "live_source": "board",
+      "profile_url": "https://nriremit.com/remittance.html?provider=kotak"
+    },
+    {
+      "id": "icici",
+      "name": "ICICI Money2India",
+      "type": "bank",
+      "quotes": {
+        "1000": {
+          "net_inr": 11460.02,
+          "effective_rate_inr_per_hkd": 11.46,
+          "fee_hkd": 0,
+          "fx_margin_pct": 3.1
+        },
+        "10000": {
+          "net_inr": 114600.18,
+          "effective_rate_inr_per_hkd": 11.46,
+          "fee_hkd": 0,
+          "fx_margin_pct": 3.1
+        },
+        "50000": {
+          "net_inr": 573000.91,
+          "effective_rate_inr_per_hkd": 11.46,
+          "fee_hkd": 0,
+          "fx_margin_pct": 3.1
+        }
+      },
+      "delivery_label": "1 Day",
+      "delivery_minutes": 1440,
+      "max_single_transfer_hkd": 2500000,
+      "flags": {
+        "nre": true,
+        "firc": true,
+        "weekend_processing": false,
+        "instant_imps": false,
+        "iam_smart": false,
+        "upi": false,
+        "high_value_friendly": true
+      },
+      "hk_license": null,
+      "nriremit_score": null,
+      "checked": false,
+      "last_verified": null,
+      "service_notice": null,
+      "live_source": "board",
+      "profile_url": "https://nriremit.com/remittance.html?provider=icici"
+    },
+    {
+      "id": "federalbank",
+      "name": "Federal Bank NRI",
+      "type": "bank",
+      "quotes": {
+        "1000": {
+          "net_inr": 11612.11,
+          "effective_rate_inr_per_hkd": 11.6121,
+          "fee_hkd": 0,
+          "fx_margin_pct": 1.81
+        },
+        "10000": {
+          "net_inr": 116121.06,
+          "effective_rate_inr_per_hkd": 11.6121,
+          "fee_hkd": 0,
+          "fx_margin_pct": 1.81
+        },
+        "50000": {
+          "net_inr": 580605.28,
+          "effective_rate_inr_per_hkd": 11.6121,
+          "fee_hkd": 0,
+          "fx_margin_pct": 1.81
+        }
+      },
+      "delivery_label": "1 Day",
+      "delivery_minutes": 1440,
+      "max_single_transfer_hkd": 2500000,
+      "flags": {
+        "nre": true,
+        "firc": true,
+        "weekend_processing": false,
+        "instant_imps": false,
+        "iam_smart": false,
+        "upi": false,
+        "high_value_friendly": true
+      },
+      "hk_license": null,
+      "nriremit_score": null,
+      "checked": false,
+      "last_verified": null,
+      "service_notice": null,
+      "live_source": "board",
+      "profile_url": "https://nriremit.com/remittance.html?provider=federalbank"
+    },
+    {
+      "id": "hsbc",
+      "name": "HSBC Global Transfers",
+      "type": "bank",
+      "quotes": {
+        "1000": {
+          "net_inr": 10988.97,
+          "effective_rate_inr_per_hkd": 10.989,
+          "fee_hkd": 0,
+          "fx_margin_pct": 7.08
+        },
+        "10000": {
+          "net_inr": 109889.73,
+          "effective_rate_inr_per_hkd": 10.989,
+          "fee_hkd": 0,
+          "fx_margin_pct": 7.08
+        },
+        "50000": {
+          "net_inr": 549448.63,
+          "effective_rate_inr_per_hkd": 10.989,
+          "fee_hkd": 0,
+          "fx_margin_pct": 7.08
+        }
+      },
+      "delivery_label": "1 Hr",
+      "delivery_minutes": 60,
+      "max_single_transfer_hkd": 5000000,
+      "flags": {
+        "nre": true,
+        "firc": true,
+        "weekend_processing": false,
+        "instant_imps": false,
+        "iam_smart": true,
+        "upi": false,
+        "high_value_friendly": true
+      },
+      "hk_license": null,
+      "nriremit_score": null,
+      "checked": false,
+      "last_verified": null,
+      "service_notice": null,
+      "live_source": "board",
+      "profile_url": "https://nriremit.com/remittance.html?provider=hsbc"
+    },
+    {
+      "id": "dbs",
+      "name": "DBS Remit (DBS HK)",
+      "type": "bank",
+      "quotes": {
+        "1000": {
+          "net_inr": 10988.97,
+          "effective_rate_inr_per_hkd": 10.989,
+          "fee_hkd": 0,
+          "fx_margin_pct": 7.08
+        },
+        "10000": {
+          "net_inr": 109889.73,
+          "effective_rate_inr_per_hkd": 10.989,
+          "fee_hkd": 0,
+          "fx_margin_pct": 7.08
+        },
+        "50000": {
+          "net_inr": 549448.63,
+          "effective_rate_inr_per_hkd": 10.989,
+          "fee_hkd": 0,
+          "fx_margin_pct": 7.08
+        }
+      },
+      "delivery_label": "1 Hr",
+      "delivery_minutes": 60,
+      "max_single_transfer_hkd": 3000000,
+      "flags": {
+        "nre": true,
+        "firc": true,
+        "weekend_processing": false,
+        "instant_imps": false,
+        "iam_smart": true,
+        "upi": false,
+        "high_value_friendly": true
+      },
+      "hk_license": null,
+      "nriremit_score": null,
+      "checked": false,
+      "last_verified": null,
+      "service_notice": null,
+      "live_source": "board",
+      "profile_url": "https://nriremit.com/remittance.html?provider=dbs"
+    },
+    {
+      "id": "bochk",
+      "name": "Bank of China (HK)",
+      "type": "bank",
+      "quotes": {
+        "1000": {
+          "net_inr": 10993.3,
+          "effective_rate_inr_per_hkd": 11.5719,
+          "fee_hkd": 50,
+          "fx_margin_pct": 2.15
+        },
+        "10000": {
+          "net_inr": 115140.36,
+          "effective_rate_inr_per_hkd": 11.5719,
+          "fee_hkd": 50,
+          "fx_margin_pct": 2.15
+        },
+        "50000": {
+          "net_inr": 578016.2,
+          "effective_rate_inr_per_hkd": 11.5719,
+          "fee_hkd": 50,
+          "fx_margin_pct": 2.15
+        }
+      },
+      "delivery_label": "1 Day",
+      "delivery_minutes": 1440,
+      "max_single_transfer_hkd": 3000000,
+      "flags": {
+        "nre": true,
+        "firc": true,
+        "weekend_processing": false,
+        "instant_imps": false,
+        "iam_smart": true,
+        "upi": false,
+        "high_value_friendly": true
+      },
+      "hk_license": null,
+      "nriremit_score": null,
+      "checked": false,
+      "last_verified": null,
+      "service_notice": null,
+      "live_source": "board",
+      "profile_url": "https://nriremit.com/remittance.html?provider=bochk"
+    }
+  ],
+  "methodology_url": "https://nriremit.com/methodology.html",
+  "documentation_url": "https://nriremit.com/developers.html",
+  "attribution": "Data by nriremit.com. If you display these figures publicly, please link back to https://nriremit.com.",
+  "license": "Free to use for non-commercial and commercial display with attribution. No warranty of accuracy — always confirm with the provider before sending money. See methodology_url."
+}

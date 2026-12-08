@@ -408,6 +408,11 @@ section { margin-bottom: 72px; }
 .provider-card { background: var(--surface); border-radius: var(--radius); padding: 22px; box-shadow: 0 2px 12px rgba(15,30,80,0.05); transition: box-shadow .15s; position: relative; }
 .provider-card:hover { box-shadow: 0 6px 24px rgba(15,30,80,0.08); }
 .provider-card.best { border: 2px solid var(--brand); padding: 20px; }
+.provider-card.linked-highlight { animation: linkedPulse 2.6s ease-out 1; }
+@keyframes linkedPulse {
+  0% { box-shadow: 0 0 0 3px var(--brand-highlight), 0 6px 24px rgba(15,30,80,0.08); }
+  100% { box-shadow: 0 2px 12px rgba(15,30,80,0.05); }
+}
 .status-legend { font-size: 13px; color: var(--ink-soft); margin: 0 0 16px; line-height: 1.8; }
 /* Provider status pills — visible at the top of each card */
 .status-pill { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: var(--radius-pill); margin-left: 6px; vertical-align: middle; white-space: nowrap; }
@@ -792,6 +797,11 @@ footer.site .copyright a:hover { color: #fff; }
 .legal .cluster-nav a { font-weight: 700; }
 .legal .chart-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 20px 24px; margin: 18px 0 28px; overflow-x: auto; }
 .legal .chart-box svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.legal pre { background: var(--dark); color: #e2e8f0; border-radius: var(--radius-sm); padding: 16px 20px; overflow-x: auto; font-size: 13px; line-height: 1.6; margin: 0 0 18px; }
+.legal pre code { color: inherit; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: none; border: none; padding: 0; }
+.legal code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; font-size: 0.88em; color: var(--dark); }
+.legal .widget-preview-frame { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; width: 400px; max-width: 100%; height: 600px; margin: 0 0 20px; box-shadow: 0 4px 16px rgba(11,20,40,.08); }
+.legal .widget-preview-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 .news-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .news-footer a.arrow { color: inherit; text-decoration: none; }
 .news-visual { display: flex; align-items: center; justify-content: center; }

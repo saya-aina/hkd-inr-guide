@@ -224,7 +224,7 @@
     <div><h5>Compare</h5><ul><li><a href="remittance.html">HKD → INR</a></li><li><a href="remittance.html">All providers</a></li><li><a href="corridor-cost-report.html">Corridor cost report</a></li></ul></div>
     <div><h5>Learn</h5><ul><li><a href="guides.html">Compliance guides</a></li><li><a href="myths.html">Myths &amp; Facts</a></li><li><a href="send-money-hong-kong-to-india.html">Complete guide</a></li></ul></div>
     <div><h5>Columns</h5><ul><li><a href="india-beat.html">India Beat</a></li><li><a href="mumbai-buzurg.html">Mumbai Buzurg</a></li><li><a href="mailto:hello@nriremit.com">Email us</a></li></ul></div>
-    <div><h5>About</h5><ul><li><a href="about.html">About nriremit</a></li><li><a href="methodology.html">Methodology</a></li><li><a href="methodology.html#money">How we make money</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h5>About</h5><ul><li><a href="about.html">About nriremit</a></li><li><a href="methodology.html">Methodology</a></li><li><a href="methodology.html#money">How we make money</a></li><li><a href="developers.html">Developers &amp; API</a></li><li><a href="contact.html">Contact</a></li></ul></div>
   </div>
   <div class="copyright"><span>© 2026 nriremit.</span><div class="links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
 </footer>
@@ -431,7 +431,19 @@ document.querySelectorAll(".preset-chip").forEach(btn => {
   });
 });
 
-loadLiveOverrides().then(render);
+loadLiveOverrides().then(render).then(() => {
+  // Deep link from the public API's profile_url (developers.html#schema) or any
+  // external link: ?provider=wise scrolls to and briefly highlights that card.
+  try {
+    const wantId = new URLSearchParams(location.search).get("provider");
+    if (!wantId) return;
+    const card = listEl.querySelector('.provider-card[data-id="' + CSS.escape(wantId) + '"]');
+    if (!card) return;
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.add("linked-highlight");
+    setTimeout(() => card.classList.remove("linked-highlight"), 2600);
+  } catch (_) {}
+});
 
 // "You send" in the hero widget is now the editable converter — same
 // pattern as index.html. Two-way sync with #hkd (which still drives the
