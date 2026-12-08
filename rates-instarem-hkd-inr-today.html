@@ -103,6 +103,8 @@
   <p class="updated" id="tsLine">Loading live rates…</p>
 </div>
 
+<div id="outageNotice"></div>
+
 <div class="legal">
 
 <div class="callout" style="padding:18px 20px">
@@ -156,12 +158,14 @@ async function loadMidRateAndTimestamp() {
 
 function mainListOnly(providers) { return providers.filter(p => !p.group); }
 function tieredByNet(rows) {
-  // rows: [{p, e}]. Checked (last_verified truthy) first, ranked by net_inr desc; indicative after, also by net_inr desc.
-  const checked = rows.filter(r => r.p.last_verified).sort((a,b) => b.e.net_inr - a.e.net_inr);
-  const indicative = rows.filter(r => !r.p.last_verified).sort((a,b) => b.e.net_inr - a.e.net_inr);
+  // rows: [{p, e}]. Checked and not outage-flagged first, ranked by net_inr desc; everything else (indicative, or a reported service outage) after, also by net_inr desc.
+  const rankable = r => r.p.last_verified && !r.p.service_notice;
+  const checked = rows.filter(rankable).sort((a,b) => b.e.net_inr - a.e.net_inr);
+  const indicative = rows.filter(r => !rankable(r)).sort((a,b) => b.e.net_inr - a.e.net_inr);
   return checked.concat(indicative);
 }
 function statusLabel(p) {
+  if (p.service_notice) return '\u26a0 Service outage reported';
   return p.last_verified ? ('Checked ' + p.last_verified) : 'Indicative';
 }
 
@@ -175,8 +179,12 @@ function renderTimestamp(elId) {
 
 function renderProviderTable() {
   const el = document.getElementById("provTable");
+  const noticeEl = document.getElementById("outageNotice");
   const p = PROVIDERS.find(x => x.id === "instarem");
   if (!window.__midRate || !p) { el.innerHTML = "Live rate data is unavailable right now — see the <a href=\"remittance.html\">full comparison page</a> instead."; return; }
+  if (p.service_notice && noticeEl) {
+    noticeEl.innerHTML = '<div class="callout" style="padding:14px 18px;margin-bottom:16px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#991b1b"><strong>⚠ Service outage reported.</strong> ' + p.service_notice + '</div>';
+  }
   const amounts = [5000,10000,25000,50000,100000];
   let html = '<table><tr><th>Amount sent</th><th>They receive</th><th>Effective rate</th><th>Fee</th></tr>';
   amounts.forEach(hkd => {

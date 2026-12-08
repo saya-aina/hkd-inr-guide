@@ -25,6 +25,7 @@ LIVE_WARN = ["panda"]  # promo-only; warn if missing
 BOARD = ["icici", "axisremit", "hdfc", "kotak", "hsbc", "dbs"]  # daily bank board rates
 BOARD_WARN = ["federalbank", "bochk"]  # warn only: its site sometimes serves a bot-challenge page
 MAX_AGE_H = 6
+MAX_QUOTE_AGE_H = 48  # for wise-comparison fallback providers: the underlying quote, not just our fetch
 ALERT_HOUR_UTC = 9  # the one run a day where staleness alone may fail the job
 
 d = json.load(open("rates.json"))
@@ -33,7 +34,11 @@ broken, stale = [], []
 
 
 def age_h(ts):
-    t = dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    # Handles both our own "%Y-%m-%dT%H:%M:%SZ" stamps and third-party
+    # timestamps with fractional seconds (e.g. Wise's quote_collected_at).
+    t = dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
     return (now - t).total_seconds() / 3600
 
 
@@ -54,6 +59,18 @@ for pid in LIVE:
         continue
     if age > MAX_AGE_H:
         stale.append("%s live quote is %.1f h old (limit %d h)" % (pid, age, MAX_AGE_H))
+    # A provider sourced via Wise's comparison endpoint (not its own API) can have
+    # a fresh fetched_at every hour while the underlying quote itself is frozen —
+    # that's exactly what let Instarem's 2 Dec quote pass as "live" for 6+ days
+    # (caught 8 Dec, see scraper.py MAX_QUOTE_AGE_H). Check the quote's own age too.
+    if p.get("via") == "wise-comparison" and p.get("quote_collected_at"):
+        try:
+            quote_age = age_h(p["quote_collected_at"])
+        except Exception:
+            broken.append("%s has an unparseable quote_collected_at" % pid)
+            continue
+        if quote_age > MAX_QUOTE_AGE_H:
+            stale.append("%s fallback quote itself is %.1f h old (limit %d h), even though fetched_at looks fresh" % (pid, quote_age, MAX_QUOTE_AGE_H))
 
 for pid in BOARD:
     p = by_id.get(pid, {})
