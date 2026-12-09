@@ -58,11 +58,15 @@ jobs:
         # from the same api/v1/rates.json this job just wrote — never a separate source.
         run: node scripts/generate_static_rates_table.js
 
+      - name: Update sitemap lastmod (remittance.html)
+        # remittance.html is rewritten every run, so its lastmod is today's date.
+        run: python3 scripts/update_sitemap_lastmod.py
+
       - name: Commit if changed
         run: |
           git config user.name  "rates-bot"
           git config user.email "rates-bot@users.noreply.github.com"
-          git add rates.json api/v1/rates.json remittance.html
+          git add rates.json api/v1/rates.json remittance.html sitemap.xml
           if git diff --cached --quiet; then
             echo "No change in rates.json — nothing to commit."
             exit 0
