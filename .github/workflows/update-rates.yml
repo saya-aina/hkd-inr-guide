@@ -53,11 +53,16 @@ jobs:
         # vm module) so api/v1/rates.json can never drift from what the site itself shows.
         run: node scripts/generate_public_api.js
 
+      - name: Generate static rates table (remittance.html)
+        # Writes a plain-HTML snapshot into remittance.html for crawlers/no-JS visitors,
+        # from the same api/v1/rates.json this job just wrote — never a separate source.
+        run: node scripts/generate_static_rates_table.js
+
       - name: Commit if changed
         run: |
           git config user.name  "rates-bot"
           git config user.email "rates-bot@users.noreply.github.com"
-          git add rates.json api/v1/rates.json
+          git add rates.json api/v1/rates.json remittance.html
           if git diff --cached --quiet; then
             echo "No change in rates.json — nothing to commit."
             exit 0
