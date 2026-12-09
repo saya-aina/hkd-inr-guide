@@ -867,7 +867,9 @@ em.slant, .slant { font-style: italic; }
 .alert-page { max-width: 560px; margin: 32px auto; }
 .alert-form { display: grid; gap: 14px; margin-top: 16px; }
 .alert-form label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
-.alert-form input[type=email], .alert-form input[type=number] { padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 15px; }
+.alert-form input[type=email], .alert-form input[type=number], .alert-form input[type=text], .alert-form select, .alert-form textarea { padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; }
+.alert-form textarea { resize: vertical; }
+.alert-form .field-note { font-weight: 400; color: var(--ink-faint); font-size: 12.5px; }
 .alert-form .consent { display: flex; gap: 8px; font-weight: 400; align-items: flex-start; }
 .alert-form .hp { position: absolute; left: -9999px; }
 .alert-form button { justify-self: start; border: 0; cursor: pointer; }
