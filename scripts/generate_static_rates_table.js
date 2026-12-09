@@ -58,6 +58,17 @@ function main() {
   const genLabel = genDate.toISOString().slice(0, 16).replace("T", " ") + " UTC";
 
   let html = "";
+  // Text version of the JS "HKD to INR snapshot today" box, so the best-rate summary is
+  // in the server-sent HTML too (the JS box is filled in client-side).
+  const ranked = rows.filter(({ p }) => p.checked && !p.service_notice);
+  if (ranked.length) {
+    const bestNet = ranked[0];
+    const bestRate = ranked.slice().sort((x, y) => y.q.effective_rate_inr_per_hkd - x.q.effective_rate_inr_per_hkd)[0];
+    html += '<p class="static-summary"><strong>HKD to INR remittance rates today:</strong> sending HK$' + REFERENCE_HKD.toLocaleString("en-IN") +
+      ", the most rupees received is ₹" + Math.round(bestNet.q.net_inr).toLocaleString("en-IN") + " with " + esc(bestNet.p.name) +
+      ". The best effective exchange rate is " + bestRate.q.effective_rate_inr_per_hkd.toFixed(4) + " INR per HKD, from " + esc(bestRate.p.name) +
+      ". " + rows.length + " providers compared below.</p>\n";
+  }
   html += '<p class="status-legend">Static snapshot of all ' + rows.length + ' providers at HK$' + REFERENCE_HKD.toLocaleString("en-IN") + ', generated ' + genLabel + ' — enable JavaScript above for the interactive, filterable, any-amount comparison.</p>\n';
   html += '<table class="static-rates-table">\n';
   html += "  <tr><th>Provider</th><th>Status</th><th>You receive</th><th>Effective rate</th><th>Fee</th><th>Score</th></tr>\n";
