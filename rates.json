@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T14:00:38Z",
-  "mid_market_rate": 11.841,
+  "updated_at": "2026-12-10T15:00:41Z",
+  "mid_market_rate": 11.845,
   "mid_source": "wise",
   "reference_amount_hkd": 10000,
   "providers": [
@@ -11,7 +11,7 @@
       "fx_margin_pct": 0.0,
       "reference_amount_hkd": 10000,
       "source": "api",
-      "fetched_at": "2026-12-10T14:00:32Z"
+      "fetched_at": "2026-12-10T15:00:33Z"
     },
     {
       "id": "instarem",
@@ -43,96 +43,96 @@
     {
       "id": "ofx",
       "fee_flat_hkd": 60.0,
-      "fx_margin_pct": 3.049,
+      "fx_margin_pct": 3.121,
       "points": [
         {
           "amount_hkd": 10000,
           "fee_hkd": 60.0,
-          "fx_margin_pct": 3.049
+          "fx_margin_pct": 3.121
         },
         {
           "amount_hkd": 50000,
           "fee_hkd": 0.0,
-          "fx_margin_pct": 2.281
+          "fx_margin_pct": 2.354
         }
       ],
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "wise-comparison",
-      "quote_collected_at": "2026-12-10T12:24:26.176729Z",
-      "fetched_at": "2026-12-10T14:00:33Z"
+      "quote_collected_at": "2026-12-10T14:24:11.666415Z",
+      "fetched_at": "2026-12-10T15:00:34Z"
     },
     {
       "id": "wu",
       "fee_flat_hkd": 5.0,
-      "fx_margin_pct": 0.363,
+      "fx_margin_pct": 0.396,
       "points": [
         {
           "amount_hkd": 1000,
           "fee_hkd": 5.0,
-          "fx_margin_pct": 0.363
+          "fx_margin_pct": 0.396
         },
         {
           "amount_hkd": 10000,
           "fee_hkd": 5.0,
-          "fx_margin_pct": 0.363
+          "fx_margin_pct": 0.396
         },
         {
           "amount_hkd": 50000,
           "fee_hkd": 5.0,
-          "fx_margin_pct": 0.363
+          "fx_margin_pct": 0.396
         }
       ],
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "western-union-catalog",
-      "fetched_at": "2026-12-10T14:00:35Z"
+      "fetched_at": "2026-12-10T15:00:36Z"
     },
     {
       "id": "currencyfair",
-      "fee_flat_hkd": 10.21,
-      "fx_margin_pct": 0.735,
+      "fee_flat_hkd": 10.2,
+      "fx_margin_pct": 0.692,
       "points": [
         {
           "amount_hkd": 1000,
-          "fee_hkd": 10.21,
-          "fx_margin_pct": 0.735,
+          "fee_hkd": 10.2,
+          "fx_margin_pct": 0.692,
           "fee_inr_flat": 120.0
         },
         {
           "amount_hkd": 10000,
-          "fee_hkd": 10.21,
-          "fx_margin_pct": 0.735,
+          "fee_hkd": 10.2,
+          "fx_margin_pct": 0.692,
           "fee_inr_flat": 120.0
         },
         {
           "amount_hkd": 50000,
-          "fee_hkd": 10.21,
-          "fx_margin_pct": 0.735,
+          "fee_hkd": 10.2,
+          "fx_margin_pct": 0.692,
           "fee_inr_flat": 120.0
         }
       ],
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "currencyfair-comparisonQuotes",
-      "fetched_at": "2026-12-10T14:00:37Z"
+      "fetched_at": "2026-12-10T15:00:39Z"
     },
     {
       "id": "panda",
       "fee_flat_hkd": 30.0,
-      "fx_margin_pct": 0.355,
+      "fx_margin_pct": 0.392,
       "reference_amount_hkd": 10000,
       "source": "api_promo",
       "promo_label": "new_customer_only",
-      "published_at": "2026-12-10T14:04:38Z",
-      "fetched_at": "2026-12-10T14:00:38Z"
+      "published_at": "2026-12-10T15:04:39Z",
+      "fetched_at": "2026-12-10T15:00:39Z"
     },
     {
       "id": "icici",
       "source": "board",
       "kind": "tt_buying",
       "rate_inr_per_hkd": 11.47,
-      "fx_margin_pct": 3.133,
+      "fx_margin_pct": 3.166,
       "published_at": "2026-12-10T03:47:18Z",
       "fetched_at": "2026-12-10T13:00:47Z"
     },
@@ -141,7 +141,7 @@
       "source": "board",
       "kind": "tt_buying",
       "rate_inr_per_hkd": 11.48,
-      "fx_margin_pct": 3.049,
+      "fx_margin_pct": 3.081,
       "published_at": "2026-12-10T05:24:00Z",
       "fetched_at": "2026-12-10T12:01:00Z"
     },
@@ -150,7 +150,7 @@
       "source": "board",
       "kind": "tt_buying",
       "rate_inr_per_hkd": 11.61,
-      "fx_margin_pct": 1.951,
+      "fx_margin_pct": 1.984,
       "published_at": "2026-12-10T03:30:27Z",
       "fetched_at": "2026-12-10T09:00:45Z"
     },
@@ -159,7 +159,7 @@
       "source": "board",
       "kind": "tt_buying",
       "rate_inr_per_hkd": 11.45,
-      "fx_margin_pct": 3.302,
+      "fx_margin_pct": 3.335,
       "published_at": "2026-12-10T03:41:53Z",
       "fetched_at": "2026-12-10T12:01:01Z"
     },
@@ -168,7 +168,7 @@
       "source": "board",
       "kind": "tt_buying",
       "rate_inr_per_hkd": 11.5,
-      "fx_margin_pct": 2.88,
+      "fx_margin_pct": 2.913,
       "published_at": "2026-12-10T12:01:01Z",
       "fetched_at": "2026-12-10T12:01:01Z"
     },
@@ -177,7 +177,7 @@
       "source": "board",
       "kind": "hkab_reference",
       "rate_inr_per_hkd": 10.929,
-      "fx_margin_pct": 7.702,
+      "fx_margin_pct": 7.733,
       "published_at": "2026-12-10T00:13:52Z",
       "fetched_at": "2026-12-10T12:01:04Z",
       "hkab_selling_hkd_per_100_inr": 9.15
@@ -187,7 +187,7 @@
       "source": "board",
       "kind": "hkab_reference",
       "rate_inr_per_hkd": 10.929,
-      "fx_margin_pct": 7.702,
+      "fx_margin_pct": 7.733,
       "published_at": "2026-12-10T00:13:52Z",
       "fetched_at": "2026-12-10T12:01:04Z",
       "hkab_selling_hkd_per_100_inr": 9.15
