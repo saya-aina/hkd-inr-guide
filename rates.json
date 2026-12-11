@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T22:00:48Z",
+  "updated_at": "2026-12-11T23:00:44Z",
   "mid_market_rate": 11.7806,
   "mid_source": "wise",
   "reference_amount_hkd": 10000,
@@ -11,7 +11,7 @@
       "fx_margin_pct": 0.0,
       "reference_amount_hkd": 10000,
       "source": "api",
-      "fetched_at": "2026-12-11T22:00:32Z"
+      "fetched_at": "2026-12-11T23:00:33Z"
     },
     {
       "id": "instarem",
@@ -43,50 +43,50 @@
     {
       "id": "ofx",
       "fee_flat_hkd": 60.0,
-      "fx_margin_pct": 2.968,
+      "fx_margin_pct": 3.178,
       "points": [
         {
           "amount_hkd": 10000,
           "fee_hkd": 60.0,
-          "fx_margin_pct": 2.968
+          "fx_margin_pct": 3.178
         },
         {
           "amount_hkd": 50000,
           "fee_hkd": 0.0,
-          "fx_margin_pct": 2.198
+          "fx_margin_pct": 2.411
         }
       ],
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "wise-comparison",
-      "quote_collected_at": "2026-12-11T20:24:00.397320Z",
-      "fetched_at": "2026-12-11T22:00:33Z"
+      "quote_collected_at": "2026-12-11T22:24:20.690352Z",
+      "fetched_at": "2026-12-11T23:00:34Z"
     },
     {
       "id": "wu",
       "fee_flat_hkd": 5.0,
-      "fx_margin_pct": 0.147,
+      "fx_margin_pct": 0.145,
       "points": [
         {
           "amount_hkd": 1000,
           "fee_hkd": 5.0,
-          "fx_margin_pct": 0.147
+          "fx_margin_pct": 0.145
         },
         {
           "amount_hkd": 10000,
           "fee_hkd": 5.0,
-          "fx_margin_pct": 0.147
+          "fx_margin_pct": 0.145
         },
         {
           "amount_hkd": 50000,
           "fee_hkd": 5.0,
-          "fx_margin_pct": 0.147
+          "fx_margin_pct": 0.145
         }
       ],
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "western-union-catalog",
-      "fetched_at": "2026-12-11T22:00:34Z"
+      "fetched_at": "2026-12-11T23:00:36Z"
     },
     {
       "id": "currencyfair",
@@ -115,7 +115,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "currencyfair-comparisonQuotes",
-      "fetched_at": "2026-12-11T22:00:36Z"
+      "fetched_at": "2026-12-11T23:00:38Z"
     },
     {
       "id": "panda",
@@ -124,8 +124,8 @@
       "reference_amount_hkd": 10000,
       "source": "api_promo",
       "promo_label": "new_customer_only",
-      "published_at": "2026-12-11T22:04:36Z",
-      "fetched_at": "2026-12-11T22:00:37Z"
+      "published_at": "2026-12-11T23:04:39Z",
+      "fetched_at": "2026-12-11T23:00:39Z"
     },
     {
       "id": "icici",

@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
-  "generated_at": "2026-12-11T22:00:52Z",
-  "source_updated_at": "2026-12-11T22:00:48Z",
+  "generated_at": "2026-12-11T23:00:48Z",
+  "source_updated_at": "2026-12-11T23:00:44Z",
   "mid_market_rate": 11.7806,
   "mid_source": "wise",
   "reference_amounts_hkd": [
@@ -113,16 +113,16 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11763.28,
-          "effective_rate_inr_per_hkd": 11.7633,
+          "net_inr": 11763.52,
+          "effective_rate_inr_per_hkd": 11.7635,
           "fee_hkd": 5,
-          "fx_margin_pct": 0.15
+          "fx_margin_pct": 0.14
         },
         "10000": {
-          "net_inr": 117632.83,
-          "effective_rate_inr_per_hkd": 11.7633,
+          "net_inr": 117635.18,
+          "effective_rate_inr_per_hkd": 11.7635,
           "fee_hkd": 5,
-          "fx_margin_pct": 0.15
+          "fx_margin_pct": 0.14
         }
       },
       "delivery_label": "Real-time",
@@ -203,22 +203,22 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11430.95,
-          "effective_rate_inr_per_hkd": 11.431,
+          "net_inr": 11406.21,
+          "effective_rate_inr_per_hkd": 11.4062,
           "fee_hkd": 60,
-          "fx_margin_pct": 2.97
+          "fx_margin_pct": 3.18
         },
         "10000": {
-          "net_inr": 114309.52,
-          "effective_rate_inr_per_hkd": 11.431,
+          "net_inr": 114062.13,
+          "effective_rate_inr_per_hkd": 11.4062,
           "fee_hkd": 60,
-          "fx_margin_pct": 2.97
+          "fx_margin_pct": 3.18
         },
         "50000": {
-          "net_inr": 576083.12,
-          "effective_rate_inr_per_hkd": 11.5217,
+          "net_inr": 574828.49,
+          "effective_rate_inr_per_hkd": 11.4966,
           "fee_hkd": 0,
-          "fx_margin_pct": 2.2
+          "fx_margin_pct": 2.41
         }
       },
       "delivery_label": "1–2 Days",
@@ -238,7 +238,7 @@
         "licence_no": "12-08-00582",
         "regulator": "C&ED MSO"
       },
-      "nriremit_score": 5,
+      "nriremit_score": 4.9,
       "checked": true,
       "last_verified": "2026-11-18",
       "service_notice": null,
