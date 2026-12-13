@@ -1,0 +1,30 @@
+{
+  "_note": "Facts for bank pages, each taken from existing nriremit pages (wise-vs-hsbc-hk, wise-vs-hdfc-bank, idfc-first-remitfirst2india). Moving numbers come from api/v1/rates.json.",
+  "hsbc": {
+    "slug": "hsbc-hk-to-india-remittance.html", "name": "HSBC Hong Kong (HSBC Global Transfers)",
+    "kind": "Hong Kong bank transfer for existing HSBC customers",
+    "rate_basis": "HSBC does not publish a live retail rate on this corridor, so our figure is estimated from the Hong Kong Association of Banks reference selling rate for INR (a ballpark, dated 19 Nov 2026), not an HSBC quote. Your actual online or branch rate may differ.",
+    "suits": "An existing HSBC customer who wants iAM Smart digital-ID onboarding, or a very large single transfer: the HK$5,000,000 per-transfer limit is five times Wise's HK$1,000,000.",
+    "not_suits": "A routine remittance. The board-rate gap to mid-market is the main cost, and HSBC does not process weekend transfers. Ask HSBC for the actual online rate before you send.",
+    "extra": "Hong Kong banks generally do not itemise a fee on this corridor; the cost sits in the exchange rate. That is why the gap is wide even though the stated fee is HK$0.",
+    "vs": "wise-vs-hsbc-hk-hkd-inr.html"
+  },
+  "hdfc": {
+    "slug": "hdfc-remitnow-hong-kong.html", "name": "HDFC Bank RemitNow",
+    "kind": "Indian bank remittance scheme for NRIs",
+    "rate_basis": "HDFC's published TT buying rate (board rate, last checked 18 Nov 2026). It is a rate, not a quote, and account holders can sometimes negotiate a better one.",
+    "suits": "An existing HDFC account holder, especially one with a relationship-manager-serviced NRI account, sending large, infrequent amounts where you can ask for the actual rate on offer.",
+    "not_suits": "Anyone comparing on price for a routine transfer: there is no separately stated fee, but the cost is built into a wide exchange-rate margin that statements never show.",
+    "extra": "Both HDFC and Wise route to NRE accounts and issue an eFIRC, so the difference is the rate, not the compliance features.",
+    "vs": "wise-vs-hdfc-bank-hkd-inr.html"
+  },
+  "federalbank": {
+    "slug": "federal-bank-nri-remittance-hong-kong.html", "name": "Federal Bank NRI remittance",
+    "kind": "Indian bank route through a licensed Hong Kong partner",
+    "rate_basis": "Federal Bank's board rate as tracked in our feed (indicative, not hand-verified).",
+    "suits": "Someone with a Federal Bank NRI account who is comfortable registering once at a branch of the Hong Kong partner and then transferring in person; the recipient is credited in real time on that route.",
+    "not_suits": "Anyone who wants a fully digital, no-branch-visit service. We could not find a product named \"Federal Bank Rapid Remit\"; the real route is a branch-based tie-up with Lulu Financial Services Hong Kong (Lulu Money).",
+    "extra": "Our table's delivery label is 1 day; the partner route describes real-time crediting once the transfer is processed, so confirm timing when you register.",
+    "vs": "idfc-first-remitfirst2india.html"
+  }
+}
