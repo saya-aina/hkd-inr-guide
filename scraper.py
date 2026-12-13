@@ -868,7 +868,7 @@ def main() -> int:
         prev = {}
     for i, p in enumerate(providers):
         old = prev.get(p["id"])
-        if p.get("source") == "unavailable" and old and old.get("source") in ("api", "api_promo", "board") and old.get("fetched_at"):
+        if p.get("source") == "unavailable" and not p.get("paused") and old and old.get("source") in ("api", "api_promo", "board") and old.get("fetched_at"):
             print(f"[carry] {p['id']}: keeping previous live quote from {old['fetched_at']}", file=sys.stderr)
             providers[i] = old
 
