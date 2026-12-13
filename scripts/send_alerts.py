@@ -39,13 +39,19 @@ def contacts():
         off += 500
 
 
-def best_provider(rates):
-    """Best checked provider at HK$10,000 from rates.json, if the scraper recorded one."""
-    for k in ("wise", "instarem"):
-        e = rates.get(k) or {}
-        if k == "instarem" and e.get("source") == "api" and e.get("fee_pct") is not None:
-            return "Instarem", 10000 * (1 - e["fee_pct"] / 100) * rates["mid_market_rate"] * (1 - (e.get("fx_margin_pct") or 0) / 100)
-    return None, None
+def best_provider(api):
+    """Best checked provider at HK$10,000, from the public API payload (same model as the site).
+
+    Skips unchecked (indicative) figures, banks, and any provider with a service notice.
+    """
+    best = None
+    for p in api.get("providers", []):
+        if p.get("type") != "fintech" or not p.get("checked") or p.get("service_notice"):
+            continue
+        inr = ((p.get("quotes") or {}).get("10000") or {}).get("net_inr")
+        if inr and (best is None or inr > best[1]):
+            best = (p["name"], inr)
+    return best or (None, None)
 
 
 def build(rate, target, prov, inr):
@@ -67,7 +73,11 @@ def main():
     rate = rates.get("mid_market_rate")
     if not rate:
         print("No mid_market_rate; skipping."); return 0
-    prov, inr = best_provider(rates)
+    try:
+        prov, inr = best_provider(json.load(open("api/v1/rates.json")))
+    except (OSError, ValueError) as e:
+        print("No provider line: could not read api/v1/rates.json:", e)
+        prov, inr = None, None
     sent = skipped = 0
     for c in contacts():
         if sent >= MAX_SENDS:

@@ -13,11 +13,9 @@ function recordComparison(savedInr) {
   if (!COUNTER_API) return;
   try {
     const body = JSON.stringify({ type: "comparison", saved_inr: Math.round(savedInr) || 0 });
-    if (navigator.sendBeacon) {
-      navigator.sendBeacon(COUNTER_API.replace(/\/$/, "") + "/event", new Blob([body], { type: "application/json" }));
-    } else {
-      fetch(COUNTER_API.replace(/\/$/, "") + "/event", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(function () {});
-    }
+    // Not sendBeacon: it always sends credentials, so a cross-origin JSON beacon is blocked unless
+    // the Worker returns Access-Control-Allow-Credentials. fetch with keepalive sends none.
+    fetch(COUNTER_API.replace(/\/$/, "") + "/event", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(function () {});
   } catch (e) { /* best-effort only */ }
 }
 
