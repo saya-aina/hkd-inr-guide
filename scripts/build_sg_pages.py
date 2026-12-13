@@ -148,7 +148,7 @@ def rates_page():
 <p>Sending S$1,000 or less? Read about <a href="/singapore/upi-paynow.html">sending directly to a UPI ID with PayNow</a>.</p>"""
     page("rates", "SGD to INR Today: Compare Singapore to India Transfers | nriremit",
          "Compare SGD to INR transfer rates and fees from Singapore to India, with the collection time shown.",
-         "Singapore → India", 'SGD to INR: <span class="accent">what arrives in India today</span>.',
+         "Singapore → India", 'SGD to INR: <span class="accent">what arrives in India today.</span>',
          "Rates and fees side by side, with the time they were collected.", body)
 
 
@@ -187,7 +187,7 @@ def guide_page():
 {panda_box()}"""
     page("guide", "Send Money from Singapore to India: NRI Guide | nriremit",
          "How to send money from Singapore to India: options, costs, MAS licensing, NRE and NRO accounts, FIRC and tax.",
-         "Singapore → Guide", 'Sending money from Singapore to India: <span class="accent">the NRI guide</span>.',
+         "Singapore → Guide", 'Sending money from Singapore to India: <span class="accent">the NRI guide.</span>',
          "Options, real costs, licensing and the India-side rules.", body)
 
 
@@ -213,7 +213,7 @@ def upi_page():
 <p>See the <a href="/singapore/send-money-singapore-to-india.html">full Singapore to India guide</a>.</p>"""
     page("upi", "PayNow to UPI: Send Money from Singapore to India | nriremit",
          "How PayNow to UPI works from Singapore to India: the S$1,000 daily limit, who can send, and which Indian banks receive.",
-         "Singapore → PayNow", 'PayNow to UPI: <span class="accent">limits, banks and when to use it</span>.',
+         "Singapore → PayNow", 'PayNow to UPI: <span class="accent">limits, banks and when to use it.</span>',
          "Sending straight from Singapore to a UPI ID in India.", body)
 
 
