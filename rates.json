@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T09:49:01Z",
+  "updated_at": "2026-12-13T09:51:09Z",
   "mid_market_rate": 11.7806,
   "mid_source": "wise",
   "reference_amount_hkd": 10000,
@@ -11,34 +11,13 @@
       "fx_margin_pct": 0.0,
       "reference_amount_hkd": 10000,
       "source": "api",
-      "fetched_at": "2026-12-13T09:48:51Z"
+      "fetched_at": "2026-12-13T09:51:00Z"
     },
     {
       "id": "instarem",
-      "fee_flat_hkd": 59.0,
-      "fx_margin_pct": 0.068,
-      "points": [
-        {
-          "amount_hkd": 1000,
-          "fee_hkd": 5.9,
-          "fx_margin_pct": 0.068
-        },
-        {
-          "amount_hkd": 10000,
-          "fee_hkd": 59.0,
-          "fx_margin_pct": 0.068
-        },
-        {
-          "amount_hkd": 50000,
-          "fee_hkd": 295.0,
-          "fx_margin_pct": 0.068
-        }
-      ],
-      "reference_amount_hkd": 10000,
-      "source": "api",
-      "via": "wise-comparison",
-      "quote_collected_at": "2026-12-02T06:29:39.523966Z",
-      "fetched_at": "2026-12-08T15:00:39Z"
+      "source": "unavailable",
+      "paused": true,
+      "fetched_at": "2026-12-13T09:51:00Z"
     },
     {
       "id": "ofx",
@@ -60,7 +39,7 @@
       "source": "api",
       "via": "wise-comparison",
       "quote_collected_at": "2026-12-13T08:24:08.262572Z",
-      "fetched_at": "2026-12-13T09:48:51Z"
+      "fetched_at": "2026-12-13T09:51:00Z"
     },
     {
       "id": "wu",
@@ -86,7 +65,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "western-union-catalog",
-      "fetched_at": "2026-12-13T09:48:53Z"
+      "fetched_at": "2026-12-13T09:51:02Z"
     },
     {
       "id": "currencyfair",
@@ -115,7 +94,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "currencyfair-comparisonQuotes",
-      "fetched_at": "2026-12-13T09:48:55Z"
+      "fetched_at": "2026-12-13T09:51:03Z"
     },
     {
       "id": "panda",
@@ -124,8 +103,8 @@
       "reference_amount_hkd": 10000,
       "source": "api_promo",
       "promo_label": "new_customer_only",
-      "published_at": "2026-12-13T09:52:55Z",
-      "fetched_at": "2026-12-13T09:48:56Z"
+      "published_at": "2026-12-13T09:55:04Z",
+      "fetched_at": "2026-12-13T09:51:04Z"
     },
     {
       "id": "icici",
