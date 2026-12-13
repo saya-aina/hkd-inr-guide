@@ -181,7 +181,7 @@
       <table class="static-rates-table">
         <tr><th>Provider</th><th>Status</th><th>You receive</th><th>Effective rate</th><th>Fee</th><th>Score</th></tr>
         <tr>
-          <td>Wise</td>
+          <td><a href="rates-wise-hkd-inr-today.html">Wise</a></td>
           <td><span class="status-pill live">Live</span></td>
           <td>₹1,17,092</td>
           <td>11.7806</td>
@@ -189,7 +189,7 @@
           <td>10.0</td>
         </tr>
         <tr>
-          <td>WireBarley</td>
+          <td><a href="wirebarley-hkd-to-inr.html">WireBarley</a></td>
           <td><span class="status-pill checked">Checked</span></td>
           <td>₹1,16,840</td>
           <td>11.6840</td>
@@ -197,7 +197,7 @@
           <td>4.7</td>
         </tr>
         <tr>
-          <td>MoneyGram</td>
+          <td><a href="moneygram-hkd-to-inr.html">MoneyGram</a></td>
           <td><span class="status-pill checked">Checked</span></td>
           <td>₹1,16,769</td>
           <td>11.6769</td>
@@ -205,7 +205,7 @@
           <td>8.6</td>
         </tr>
         <tr>
-          <td>OFX</td>
+          <td><a href="ofx-hkd-to-inr.html">OFX</a></td>
           <td><span class="status-pill live">Live</span></td>
           <td>₹1,14,062</td>
           <td>11.4062</td>
@@ -213,7 +213,7 @@
           <td>4.9</td>
         </tr>
         <tr>
-          <td>Western Union</td>
+          <td><a href="western-union-hkd-to-inr.html">Western Union</a></td>
           <td><span class="status-pill indicative">Indicative</span></td>
           <td>₹1,17,635</td>
           <td>11.7635</td>
@@ -221,7 +221,7 @@
           <td>—</td>
         </tr>
         <tr>
-          <td>Instarem</td>
+          <td><a href="rates-instarem-hkd-inr-today.html">Instarem</a></td>
           <td><span class="status-pill indicative" style="background:#fee2e2;color:#991b1b">⚠ Service outage reported</span></td>
           <td>₹1,17,099</td>
           <td>11.7794</td>
@@ -229,7 +229,7 @@
           <td>—</td>
         </tr>
         <tr>
-          <td>CurrencyFair</td>
+          <td><a href="currencyfair-hkd-to-inr.html">CurrencyFair</a></td>
           <td><span class="status-pill indicative">Indicative</span></td>
           <td>₹1,17,040</td>
           <td>11.7160</td>
@@ -237,7 +237,7 @@
           <td>—</td>
         </tr>
         <tr>
-          <td>Panda Remit</td>
+          <td><a href="panda-remit-review.html">Panda Remit</a></td>
           <td><span class="status-pill indicative">Indicative</span></td>
           <td>₹1,17,012</td>
           <td>11.7012</td>
@@ -245,7 +245,7 @@
           <td>—</td>
         </tr>
         <tr>
-          <td>Federal Bank NRI <span class="type-tag">bank</span></td>
+          <td><a href="federal-bank-nri-remittance-hong-kong.html">Federal Bank NRI</a> <span class="type-tag">bank</span></td>
           <td><span class="status-pill indicative">Indicative</span></td>
           <td>₹1,15,700</td>
           <td>11.5700</td>
@@ -285,7 +285,7 @@
           <td>—</td>
         </tr>
         <tr>
-          <td>HDFC RemitNow <span class="type-tag">bank</span></td>
+          <td><a href="hdfc-remitnow-hong-kong.html">HDFC RemitNow</a> <span class="type-tag">bank</span></td>
           <td><span class="status-pill indicative">Indicative</span></td>
           <td>₹1,14,200</td>
           <td>11.4200</td>
@@ -293,7 +293,7 @@
           <td>—</td>
         </tr>
         <tr>
-          <td>HSBC Global Transfers <span class="type-tag">bank</span></td>
+          <td><a href="hsbc-hk-to-india-remittance.html">HSBC Global Transfers</a> <span class="type-tag">bank</span></td>
           <td><span class="status-pill indicative">Indicative</span></td>
           <td>₹1,09,290</td>
           <td>10.9290</td>
@@ -487,6 +487,7 @@ function render() {
   const topEff = bestP ? effectiveINR(bestP) : null;
   if (topEff && widgetReceive) { widgetReceive.textContent = fmtPlain(topEff.net_inr, 2); widgetBestVia.textContent = "Best via " + bestP.name; }
   renderSnapshot(list);
+  const PROVIDER_PAGES = {wise:"rates-wise-hkd-inr-today.html",instarem:"rates-instarem-hkd-inr-today.html",wu:"western-union-hkd-to-inr.html",ofx:"ofx-hkd-to-inr.html",mg:"moneygram-hkd-to-inr.html",wirebarley:"wirebarley-hkd-to-inr.html",currencyfair:"currencyfair-hkd-to-inr.html",panda:"panda-remit-review.html",hsbc:"hsbc-hk-to-india-remittance.html",hdfc:"hdfc-remitnow-hong-kong.html",federalbank:"federal-bank-nri-remittance-hong-kong.html"};
   const card = (p, idx) => {
     const eff = effectiveINR(p);
     const isLive = eff && (eff.live_source === "api" || eff.live_source === "api_promo");
@@ -527,7 +528,7 @@ function render() {
     const promoOk = !!(lo && lo.source === "api" && lo.promo_fee_pct != null && lo.fetched_at && (Date.now() - new Date(lo.fetched_at).getTime()) < 36 * 3600 * 1000);
     const promoLine = promoOk ? '<span class="promo-note"><strong>New customers only, first transfer:</strong> ' + (lo.promo_fee_pct === 0 ? 'fee waived (normally ' + lo.fee_pct + '%)' : 'fee ' + lo.promo_fee_pct + '% instead of ' + lo.fee_pct + '%') + '. Rankings use the regular price.</span>' : '';
     const footBlock = promoBanner + promoLine + (isLive ? '<span class="live-marker">' + (isPromo ? 'Promo rate · new customers only · fetched ' : 'Live rate · fetched ') + (eff.live_at ? new Date(eff.live_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Hong_Kong" }) + " HKT" : "hourly") + '</span>' : '<span class="indic">' + (p.last_verified ? 'Checked manually' : 'Indicative · not ranked') + '</span>' + (verifiedText ? '<span class="show-methods">' + verifiedText + '</span>' : ''));
-    return '<article class="provider-card' + (isBest ? ' best' : '') + '" data-id="' + p.id + '">' + (isBest ? '<span class="best-badge">BEST VALUE</span>' : '') + '<div class="provider-row"><div class="provider-identity"><div class="avatar">' + p.avatar + '</div><div><p class="pname">' + p.name + '</p><p class="prating">' + p.host + '</p>' + statusPill + scoreChip + '</div></div><div><div class="col-label">Rate</div><div class="col-value rate">' + (eff ? fmtRate(eff.rate) : '—') + '</div></div><div><div class="col-label">Fee</div>' + feeDisplay + '</div><div><div class="col-label">Speed</div><div class="col-value"><span class="ic">◷</span>' + p.delivery_label + '</div></div><div><div class="col-label">Recipient Gets</div><div class="col-value get">' + (eff ? fmtINR(eff.net_inr) : '—') + '</div></div><div>' + ctaBlock + '</div></div><div class="badges-row">' + miniBadges + '</div><div class="provider-foot">' + footBlock + '</div>' + outageBanner + (((bdl && bdl.note) || p.fee_note) ? '<p class="prov-note">' + ((bdl && bdl.note) || p.fee_note) + '</p>' : '') + '</article>';
+    return '<article class="provider-card' + (isBest ? ' best' : '') + '" data-id="' + p.id + '">' + (isBest ? '<span class="best-badge">BEST VALUE</span>' : '') + '<div class="provider-row"><div class="provider-identity"><div class="avatar">' + p.avatar + '</div><div><p class="pname">' + (PROVIDER_PAGES[p.id] ? '<a href="' + PROVIDER_PAGES[p.id] + '" style="color:inherit;text-decoration:none">' + p.name + '</a>' : p.name) + '</p><p class="prating">' + p.host + '</p>' + statusPill + scoreChip + '</div></div><div><div class="col-label">Rate</div><div class="col-value rate">' + (eff ? fmtRate(eff.rate) : '—') + '</div></div><div><div class="col-label">Fee</div>' + feeDisplay + '</div><div><div class="col-label">Speed</div><div class="col-value"><span class="ic">◷</span>' + p.delivery_label + '</div></div><div><div class="col-label">Recipient Gets</div><div class="col-value get">' + (eff ? fmtINR(eff.net_inr) : '—') + '</div></div><div>' + ctaBlock + '</div></div><div class="badges-row">' + miniBadges + '</div><div class="provider-foot">' + footBlock + '</div>' + outageBanner + (((bdl && bdl.note) || p.fee_note) ? '<p class="prov-note">' + ((bdl && bdl.note) || p.fee_note) + '</p>' : '') + '</article>';
   };
   const mainList = list.filter(p => !p.group), bankList = list.filter(p => p.group);
   listEl.innerHTML = mainList.map(card).join("") + (bankList.length ? '<details class="bank-group"><summary>Bank NRI services for account holders (' + bankList.length + ') · indicative, not verified</summary>' + bankList.map(card).join("") + '</details>' : "");

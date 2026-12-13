@@ -81,9 +81,22 @@ def winners_line():
 def block(inner):
     return f"<!-- STATIC_RANK_START -->\n{inner}\n<!-- STATIC_RANK_END -->"
 
+AMT_PAGES = [5000, 10000, 25000, 50000, 100000]
+WIN_PAGE = {"wise": "rates-wise-hkd-inr-today.html", "mg": "moneygram-hkd-to-inr.html", "ofx": "ofx-hkd-to-inr.html", "wirebarley": "wirebarley-hkd-to-inr.html"}
+
+def pn_links(a):
+    if a not in AMT_PAGES: return ""
+    i = AMT_PAGES.index(a); parts = []
+    if i > 0: parts.append(f'<a href="rates-hkd-to-inr-{AMT_PAGES[i-1]}.html">Previous: {hk(AMT_PAGES[i-1])} to INR</a>')
+    if i < len(AMT_PAGES) - 1: parts.append(f'<a href="rates-hkd-to-inr-{AMT_PAGES[i+1]}.html">Next: {hk(AMT_PAGES[i+1])} to INR</a>')
+    cb = checked_best(a)
+    if cb and cb[0][0]["id"] in WIN_PAGE:
+        parts.append(f'<a href="{WIN_PAGE[cb[0][0]["id"]]}">Winner today: {e(cb[0][0]["name"])}</a>')
+    return "<p>" + " · ".join(parts) + "</p>"
+
 def amount_inner(a, flag=None, order=None, label=""):
     rows = sorted(eligible(a, flag), key=order or (lambda x: -x[1]["net_inr"]))
-    return summary(a, flag, label) + "\n" + table(rows, a) + "\n" + notes(a) + ("\n" + winners_line() if not flag else "")
+    return summary(a, flag, label) + "\n" + table(rows, a) + "\n" + notes(a) + ("\n" + winners_line() if not flag else "") + "\n" + (pn_links(a) if not flag and order is None else "")
 
 def wise_inner():
     w = next(p for p in PROV if p["id"] == "wise")
