@@ -1,0 +1,7 @@
+[compare] 1000 [('hsbc-sg', 'bank'), ('paypal', 'moneyTransferProvider'), ('ofx', 'moneyTransferProvider'), ('uob', 'bank'), ('wise', 'moneyTransferProvider'), ('ocbc', 'bank')]
+[compare] hsbc-sg stale 60h
+[compare] 5000 [('paypal', 'moneyTransferProvider'), ('hsbc-sg', 'bank'), ('ofx', 'moneyTransferProvider'), ('wise', 'moneyTransferProvider'), ('ocbc', 'bank'), ('uob', 'bank')]
+[compare] hsbc-sg stale 60h
+[wu] 1000 [('000', [('CC', 38.5, 70.9983941), ('GP', 38.5, 70.9983941), ('EB', 3, 70.9983941), ('PN', 3, 70.9983941), ('DC', 38.5, 70.9983941)]), ('500', [('CC', 38.5, 71.2253542), ('GP', 38.5, 71.2253542), ('EB', 3.5, 71.1541289), ('PN', 3.5, 71.2253542), ('DC', 38.5, 71.2253542)]), ('50A', [('CC', 38.5, 71.2120301), ('GP', 38.5, 71.2120301), ('EB', 3.5, 71.1408181), ('PN', 3.5, 71.2120301), ('DC', 38.5, 71.2120301)])]
+[wu] 5000 [('500', [('CC', 191.5, 71.2253542), ('GP', 191.5, 71.2253542), ('EB', 16.5, 71.1541289), ('PN', 16.5, 71.2253542), ('DC', 191.5, 71.2253542)]), ('50A', [('CC', 191.5, 71.2120301), ('GP', 191.5, 71.2120301), ('EB', 16.5, 71.1408181), ('PN', 16.5, 71.2120301), ('DC', 191.5, 71.2120301)])]
+[panda] [{'platformId': 1, 'platform': 'panda', 'publishDate': 1797179164289, 'rate': '70.666400', 'fee': '10.0000', 'unit': 1, 'sourceCurrency': 'SGD', 'targetCurrency': 'INR'}]
