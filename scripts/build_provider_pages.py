@@ -411,6 +411,10 @@ pages = {f["slug"]: provider_page(k) for k, f in facts.items()}
 pages.update({f["slug"]: bank_page(k) for k, f in banks.items()})
 pages.update({sl: vs_page(sl) for sl in VS_NEW})
 pages["banks-vs-fintechs-hkd-inr.html"] = banks_vs_fintechs()
+import sys; sys.path.insert(0, str(ROOT / "scripts"))
+import topics
+for t in topics.build(dict(inr=inr, hk=hk, P=P, AS_OF=AS_OF, MID=MID, fmt_date=fmt_date)):
+    pages[t["slug"]] = page(t["slug"], t["title"], t["desc"], t["eyebrow"], t["h1"], t["sub"], t["body"], t["faqs"], t["crumbs"], "2026-12-13", AS_OF)
 pages["providers.html"] = providers_hub()
 pages["compare.html"] = compare_hub()
 
