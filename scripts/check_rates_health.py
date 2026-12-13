@@ -20,7 +20,8 @@ dropped back to the curated figure.
 """
 import json, sys, datetime as dt
 
-LIVE = ["wise", "instarem", "ofx", "wu", "currencyfair"]
+PAUSED = ["instarem"]  # feed switched off on purpose (platform offline since 8 Dec 2026); re-add to LIVE to resume
+LIVE = ["wise", "ofx", "wu", "currencyfair"]
 LIVE_WARN = ["panda"]  # promo-only; warn if missing
 BOARD = ["icici", "axisremit", "hdfc", "kotak", "hsbc", "dbs"]  # daily bank board rates
 BOARD_WARN = ["federalbank", "bochk"]  # warn only: its site sometimes serves a bot-challenge page

@@ -67,6 +67,7 @@ def build(c):
 <li>These providers can carry a single transfer of HK$120,000 or more: {", ".join(p['name'] for p in big)}. Listed against a HK$100,000 benchmark below.</li>
 <li>These cannot, because their cap is lower: {capl}.</li></ul></div>
 <h2 id="table">Providers that can carry a large transfer (HK$100,000 benchmark)</h2>
+<p>Full ranking for this amount: <a href="rates-hkd-to-inr-100000.html">HK$100,000 to INR today</a>.</p>
 <table><tr><th>Provider</th><th>Recipient gets for HK$100,000</th><th>Per-transfer cap</th><th>Data</th></tr>{rows}</table>
 <p>Mid-market rate {MID} INR per HKD. Figures are indicative; bank figures are board rates and can be negotiated. See the <a href="remittance.html">live comparison</a> for your exact amount.</p>
 <h2 id="edd">What the extra check looks like</h2>
@@ -158,7 +159,7 @@ def build(c):
 <h2 id="how">How the money should travel</h2>
 <ol><li>Open or use an <a href="nre-from-hk.html">NRE account</a> and send your Hong Kong earnings to it.</li><li>Use a provider that can carry the amount in a single transfer; see <a href="high-value-transfers-hong-kong-india.html">large transfers</a> for caps and the extra checks.</li><li>Choose the right <a href="rbi-purpose-codes-hong-kong.html">purpose code</a>.</li><li>Ask for an eFIRC for the transfer (see the <a href="firc-hong-kong.html">FIRC guide</a>). The sub-registrar, your lawyer, or a lender can ask for evidence that the money came from abroad.</li><li>Pay the seller or builder from the Indian account by banking channels. Do not pay in cash.</li></ol>
 <h2 id="cost">What the transfer costs</h2>
-<p>On a HK$100,000 transfer today ({fd(AS_OF)}), Wise gives about {inr(P["wise"]["quotes"]["100000"]["net_inr"])} and the average of the bank routes we track gives about {inr(sum(P[i]["quotes"]["100000"]["net_inr"] for i in ("hdfc","icici","axisremit","kotak","federalbank","hsbc","dbs","bochk"))/8)}. On a property-sized amount that gap is large; compare before you send. Bank figures are indicative board rates.</p>
+<p>See the <a href="rates-hkd-to-inr-100000.html">HK$100,000 ranking</a>. On a HK$100,000 transfer today ({fd(AS_OF)}), Wise gives about {inr(P["wise"]["quotes"]["100000"]["net_inr"])} and the average of the bank routes we track gives about {inr(sum(P[i]["quotes"]["100000"]["net_inr"] for i in ("hdfc","icici","axisremit","kotak","federalbank","hsbc","dbs","bochk"))/8)}. On a property-sized amount that gap is large; compare before you send. Bank figures are indicative board rates.</p>
 <h2 id="selling">Selling later</h2>
 <p>The RBI allows NRIs to remit sale proceeds of property (other than agricultural land, farm houses or plantation property) subject to conditions, including that the property was acquired in line with the foreign exchange rules. Ask your bank about the current conditions and tax forms.</p>
 {DISC}{related("prop")}
