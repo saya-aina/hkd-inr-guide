@@ -1,0 +1,17 @@
+name: Check internal links
+
+# Fails a pull request if an indexable page has a missing canonical, a broken internal link,
+# is missing from sitemap.xml, or has fewer than 5 inbound internal links.
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/check_internal_links.py 5
