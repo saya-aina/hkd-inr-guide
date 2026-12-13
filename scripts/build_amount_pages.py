@@ -81,14 +81,15 @@ def winners_line():
 def block(inner):
     return f"<!-- STATIC_RANK_START -->\n{inner}\n<!-- STATIC_RANK_END -->"
 
-AMT_PAGES = [5000, 10000, 25000, 50000, 100000]
+AMT_PAGES = [10000, 50000, 100000]
+PAGE_LABEL = {10000: "HK$5,000–10,000", 50000: "HK$25,000–50,000", 100000: "HK$100,000"}
 WIN_PAGE = {"wise": "rates-wise-hkd-inr-today.html", "mg": "moneygram-hkd-to-inr.html", "ofx": "ofx-hkd-to-inr.html", "wirebarley": "wirebarley-hkd-to-inr.html"}
 
 def pn_links(a):
     if a not in AMT_PAGES: return ""
     i = AMT_PAGES.index(a); parts = []
-    if i > 0: parts.append(f'<a href="rates-hkd-to-inr-{AMT_PAGES[i-1]}.html">Previous: {hk(AMT_PAGES[i-1])} to INR</a>')
-    if i < len(AMT_PAGES) - 1: parts.append(f'<a href="rates-hkd-to-inr-{AMT_PAGES[i+1]}.html">Next: {hk(AMT_PAGES[i+1])} to INR</a>')
+    if i > 0: parts.append(f'<a href="rates-hkd-to-inr-{AMT_PAGES[i-1]}.html">Previous: {PAGE_LABEL[AMT_PAGES[i-1]]} to INR</a>')
+    if i < len(AMT_PAGES) - 1: parts.append(f'<a href="rates-hkd-to-inr-{AMT_PAGES[i+1]}.html">Next: {PAGE_LABEL[AMT_PAGES[i+1]]} to INR</a>')
     cb = checked_best(a)
     if cb and cb[0][0]["id"] in WIN_PAGE:
         parts.append(f'<a href="{WIN_PAGE[cb[0][0]["id"]]}">Winner today: {e(cb[0][0]["name"])}</a>')
@@ -97,6 +98,12 @@ def pn_links(a):
 def amount_inner(a, flag=None, order=None, label=""):
     rows = sorted(eligible(a, flag), key=order or (lambda x: -x[1]["net_inr"]))
     return summary(a, flag, label) + "\n" + table(rows, a) + "\n" + notes(a) + ("\n" + winners_line() if not flag else "") + "\n" + (pn_links(a) if not flag and order is None else "")
+
+def range_inner(amts):
+    out = ""
+    for a in amts:
+        out += f"<h3>{hk(a)}</h3>\n" + summary(a) + "\n" + table(sorted(eligible(a), key=lambda x: -x[1]["net_inr"]), a) + "\n" + notes(a) + "\n"
+    return out + winners_line() + "\n" + pn_links(amts[-1])
 
 def wise_inner():
     w = next(p for p in PROV if p["id"] == "wise")
@@ -116,7 +123,9 @@ def instarem_inner():
             '<a href="providers.html">provider reviews</a> or the <a href="remittance.html">live comparison</a>.</p>')
 
 PAGES = {
-    **{f"rates-hkd-to-inr-{a}.html": (lambda a=a: amount_inner(a)) for a in (5000, 10000, 25000, 50000, 100000)},
+    "rates-hkd-to-inr-10000.html": lambda: range_inner([5000, 10000]),
+    "rates-hkd-to-inr-50000.html": lambda: range_inner([25000, 50000]),
+    "rates-hkd-to-inr-100000.html": lambda: amount_inner(100000),
     "best-cheapest-hkd-to-inr-today.html": lambda: amount_inner(10000),
     "best-fastest-hkd-to-inr-today.html": lambda: amount_inner(10000, order=lambda x: (x[0]["delivery_minutes"], -x[1]["net_inr"])),
     "best-for-nre-today.html": lambda: amount_inner(10000, flag="nre", label=" that route to an NRE account"),

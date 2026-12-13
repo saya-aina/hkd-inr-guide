@@ -255,8 +255,8 @@ def compare_hub():
 <h2 id="providers">Single-provider pages</h2><ul>{prov}{"".join(f'<li><a href="{b["slug"]}">{e(b["name"])}: HKD to INR</a></li>' for b in banks.values())}<li><a href="providers.html">All provider reviews, ranked</a></li></ul>
 <h2 id="more">Other reviews</h2><ul>{rev}</ul>
 <h2 id="amounts">By amount</h2><ul>
-<li><a href="rates-hkd-to-inr-5000.html">HK$5,000 to INR</a></li><li><a href="rates-hkd-to-inr-10000.html">HK$10,000 to INR</a></li>
-<li><a href="rates-hkd-to-inr-25000.html">HK$25,000 to INR</a></li><li><a href="rates-hkd-to-inr-50000.html">HK$50,000 to INR</a></li>
+<li><a href="rates-hkd-to-inr-10000.html">HK$5,000–10,000 to INR</a></li>
+<li><a href="rates-hkd-to-inr-50000.html">HK$25,000–50,000 to INR</a></li>
 <li><a href="rates-hkd-to-inr-100000.html">HK$100,000 to INR</a></li></ul>'''
     return page("compare.html", "Compare HKD to INR Providers Head to Head", "Side-by-side comparisons of money-transfer providers for Hong Kong to India: Wise, OFX, Western Union, Instarem, MoneyGram, WireBarley and more.",
                 "Compare", "Head-to-head HKD to INR provider comparisons",

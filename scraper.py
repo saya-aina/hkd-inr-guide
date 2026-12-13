@@ -153,6 +153,7 @@ def fetch_wise_quote(mid: float) -> dict[str, Any] | None:
 # Instarem public retail API (shared by Instarem's partnerships team, 17 Nov 2026)
 # ---------------------------------------------------------------------------
 
+PAUSED_PROVIDERS = {"instarem"}  # feeds that are switched off on purpose (see main())
 INSTAREM_BASE = "https://www.instarem.com/api/v1/public"
 UA = {"User-Agent": "hkd-inr-comparison/1.0 (informational directory)"}
 
@@ -792,8 +793,14 @@ def main() -> int:
     # for days whenever the direct call is blocked.
     live_more = fetch_comparison_providers()
 
-    inst = fetch_instarem_quote(mid)
-    if inst:
+    # Instarem is paused (platform offline since 8 Dec 2026, no return date): do not call its API,
+    # and report it as unavailable. Remove "instarem" from PAUSED_PROVIDERS to resume the feed, and
+    # add it back to LIVE in scripts/check_rates_health.py.
+    inst = None if "instarem" in PAUSED_PROVIDERS else fetch_instarem_quote(mid)
+    if "instarem" in PAUSED_PROVIDERS:
+        print("[instarem] paused: skipping fetch", file=sys.stderr)
+        providers.append({"id": "instarem", "source": "unavailable", "paused": True, "fetched_at": iso_now()})
+    elif inst:
         providers.append({"id": "instarem", **inst})
     elif "instarem" in live_more:
         print("[instarem] direct API failed; using Wise-comparison fallback", file=sys.stderr)

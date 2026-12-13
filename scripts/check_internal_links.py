@@ -49,7 +49,10 @@ for name, p in pages.items():
         elif t and not (ROOT/t).exists() and not t.endswith("/"):
             errors.append(f"{name}: missing file -> {t}")
 
-indexable = [n for n,p in pages.items() if not p.noindex]
+def moved(n):
+    p = pages[n]
+    return len(p.canon) == 1 and (target(p.canon[0] or "") not in (n, None))
+indexable = [n for n,p in pages.items() if not p.noindex and not moved(n)]
 for n in indexable:
     p = pages[n]
     if len(p.canon) != 1: errors.append(f"{n}: {len(p.canon)} canonical tags")
@@ -64,6 +67,7 @@ for n in indexable:
 for s in sitemap:
     if s not in pages: errors.append(f"sitemap: {s} has no file")
     elif pages[s].noindex: errors.append(f"sitemap: {s} is noindex")
+    elif moved(s): errors.append(f"sitemap: {s} is canonicalised to another page")
 
 print(f"{len(pages)} pages, {len(indexable)} indexable, min inbound {MIN_INBOUND}")
 for e in errors: print("FAIL", e)
