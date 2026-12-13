@@ -26,6 +26,9 @@ LIVE_WARN = ["panda"]  # promo-only; warn if missing
 BOARD = ["icici", "axisremit", "hdfc", "kotak", "hsbc", "dbs"]  # daily bank board rates
 BOARD_WARN = ["federalbank", "bochk"]  # warn only: its site sometimes serves a bot-challenge page
 MAX_AGE_H = 6
+# HSBC and DBS are estimated from the HKAB reference rate, which is only published on banking days,
+# so allow a long weekend before calling it stale (the 5-day published_at check below still applies).
+MAX_AGE_H_BY_ID = {"hsbc": 72, "dbs": 72}
 MAX_QUOTE_AGE_H = 48  # for wise-comparison fallback providers: the underlying quote, not just our fetch
 ALERT_HOUR_UTC = 9  # the one run a day where staleness alone may fail the job
 
@@ -84,8 +87,9 @@ for pid in BOARD:
     except Exception:
         broken.append("%s has no valid fetched_at/published_at" % pid)
         continue
-    if age > MAX_AGE_H:
-        stale.append("%s board rate last fetched %.1f h ago (limit %d h)" % (pid, age, MAX_AGE_H))
+    limit = MAX_AGE_H_BY_ID.get(pid, MAX_AGE_H)
+    if age > limit:
+        stale.append("%s board rate last fetched %.1f h ago (limit %d h)" % (pid, age, limit))
     elif pub_days > 5:
         stale.append("%s published board rate is %.1f days old" % (pid, pub_days))
 
