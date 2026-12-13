@@ -76,7 +76,7 @@ jobs:
         run: |
           git config user.name  "rates-bot"
           git config user.email "rates-bot@users.noreply.github.com"
-          git add rates.json api/v1/rates.json remittance.html sitemap.xml providers.html compare.html "*-hkd-to-inr.html" "rates-hkd-to-inr-*.html" "best-*-today.html" rates-wise-hkd-inr-today.html rates-instarem-hkd-inr-today.html
+          git add rates.json api/v1/rates.json remittance.html sitemap.xml providers.html compare.html hsbc-hk-to-india-remittance.html hdfc-remitnow-hong-kong.html federal-bank-nri-remittance-hong-kong.html banks-vs-fintechs-hkd-inr.html wise-vs-moneygram-hkd-inr.html wise-vs-wirebarley-hkd-inr.html wise-vs-currencyfair-hkd-inr.html moneygram-vs-western-union-hkd-inr.html "*-hkd-to-inr.html" "rates-hkd-to-inr-*.html" "best-*-today.html" rates-wise-hkd-inr-today.html rates-instarem-hkd-inr-today.html
           if git diff --cached --quiet; then
             echo "No change in rates.json — nothing to commit."
             exit 0
