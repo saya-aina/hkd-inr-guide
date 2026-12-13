@@ -62,6 +62,11 @@ jobs:
         # remittance.html is rewritten every run, so its lastmod is today's date.
         run: python3 scripts/update_sitemap_lastmod.py
 
+      - name: Build amount and "best today" pages
+        # Static ranking tables for rates-hkd-to-inr-*.html, best-*-today.html and the Wise/Instarem rate
+        # pages, from the same api/v1/rates.json. Without this they are JS-only for crawlers.
+        run: python3 scripts/build_amount_pages.py
+
       - name: Build provider pages and hubs
         # Static provider pages (moneygram-, western-union-, ...) and the Providers/Compare hubs,
         # rebuilt from api/v1/rates.json + data/provider-facts.json so their numbers are never stale.
@@ -71,7 +76,7 @@ jobs:
         run: |
           git config user.name  "rates-bot"
           git config user.email "rates-bot@users.noreply.github.com"
-          git add rates.json api/v1/rates.json remittance.html sitemap.xml providers.html compare.html "*-hkd-to-inr.html"
+          git add rates.json api/v1/rates.json remittance.html sitemap.xml providers.html compare.html "*-hkd-to-inr.html" "rates-hkd-to-inr-*.html" "best-*-today.html" rates-wise-hkd-inr-today.html rates-instarem-hkd-inr-today.html
           if git diff --cached --quiet; then
             echo "No change in rates.json — nothing to commit."
             exit 0

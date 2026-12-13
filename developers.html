@@ -142,9 +142,9 @@
   <tr><td><code>schema_version</code></td><td>API contract version, currently <code>"v1"</code></td></tr>
   <tr><td><code>generated_at</code></td><td>When this file was generated (ISO 8601, UTC)</td></tr>
   <tr><td><code>mid_market_rate</code></td><td>Reference HKD→INR mid-market rate used for every provider's effective rate</td></tr>
-  <tr><td><code>reference_amounts_hkd</code></td><td>The HKD amounts each provider's <code>quotes</code> is computed at: 1,000 / 10,000 / 50,000</td></tr>
+  <tr><td><code>reference_amounts_hkd</code></td><td>The HKD amounts each provider's <code>quotes</code> is computed at: 1,000 / 5,000 / 10,000 / 25,000 / 50,000 / 100,000</td></tr>
   <tr><td><code>best_value_provider_id</code></td><td>The provider <code>id</code> with the highest INR received at HK$10,000 among checked, non-outage providers — same rule as the "Best Value" badge on nriremit.com</td></tr>
-  <tr><td><code>providers[].quotes["1000"|"10000"|"50000"]</code></td><td><code>net_inr</code> (what the recipient gets), <code>effective_rate_inr_per_hkd</code>, <code>fee_hkd</code>, <code>fx_margin_pct</code></td></tr>
+  <tr><td><code>providers[].quotes["1000"|"5000"|"10000"|"25000"|"50000"|"100000"]</code></td><td><code>net_inr</code> (what the recipient gets), <code>effective_rate_inr_per_hkd</code>, <code>fee_hkd</code>, <code>fx_margin_pct</code></td></tr>
   <tr><td><code>providers[].nriremit_score</code></td><td>0–10, or <code>null</code> for indicative/board-rate providers or ones with a reported service outage — see <a href="methodology.html#score">methodology</a></td></tr>
   <tr><td><code>providers[].checked</code> / <code>last_verified</code></td><td>Whether we've independently verified this provider's pricing, and when</td></tr>
   <tr><td><code>providers[].service_notice</code></td><td>Non-null when a provider has a reported outage or other issue affecting its figures right now</td></tr>

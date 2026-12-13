@@ -27,7 +27,7 @@ const RATES_JSON = path.join(ROOT, "rates.json");
 const OUT_DIR = path.join(ROOT, "api", "v1");
 const OUT_PATH = path.join(OUT_DIR, "rates.json");
 
-const REFERENCE_AMOUNTS_HKD = [1000, 10000, 50000];
+const REFERENCE_AMOUNTS_HKD = [1000, 5000, 10000, 25000, 50000, 100000];
 
 function loadSandbox(ratesData) {
   const providersSrc = fs.readFileSync(PROVIDERS_JS, "utf8");

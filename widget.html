@@ -99,7 +99,7 @@
   const fmtHKD = n => n.toLocaleString("en-IN", { maximumFractionDigits: 0 });
 
   function pickQuote(p) {
-    // The API only carries quotes at 1,000 / 10,000 / 50,000 HKD reference points
+    // The API carries quotes at fixed HKD reference points (1,000 to 100,000)
     // (see developers.html#api). Use the closest one to the requested amount so an
     // out-of-range ?amount= still renders something sensible rather than nothing.
     const amounts = Object.keys(p.quotes).map(Number).sort((a, b) => a - b);
