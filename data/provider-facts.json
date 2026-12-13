@@ -1,0 +1,63 @@
+{
+  "_note": "Facts used by scripts/build_provider_pages.py. Every entry cites where it came from on nriremit.com; numbers that move (rate, fee, margin) are NOT stored here, they come from api/v1/rates.json each hour.",
+  "mg": {
+    "slug": "moneygram-hkd-to-inr.html",
+    "name": "MoneyGram",
+    "kind": "Global money-transfer brand with digital transfers and an agent network",
+    "fee_model": "Flat fee charged on top of the amount sent; the full amount converts (checked against MoneyGram's stated fee model, 8 Dec 2026, see methodology).",
+    "licence": "We have not found a citable public source for MoneyGram's Hong Kong MSO registration yet. That is not a claim it is unlicensed; its nriremit Score leaves licensing out rather than guess.",
+    "data_note": "MoneyGram has no public rate feed we can read. Its figures are checked by hand against its own quote page and refreshed on the date shown, not live every hour.",
+    "suits": "A single large transfer (its HK$1.5 million per-transfer cap is the highest we track), an NRE-account transfer that needs an eFIRC, or a weekend transfer.",
+    "not_suits": "Anyone who wants the tightest exchange-rate margin: several fintechs show a lower margin on the same day.",
+    "related": ["instarem-vs-moneygram-hkd-inr.html", "wirebarley-vs-moneygram-hkd-inr.html"],
+    "source": "rates.json (curated), methodology.html, instarem-vs-moneygram-hkd-inr.html, wirebarley-vs-moneygram-hkd-inr.html"
+  },
+  "wu": {
+    "slug": "western-union-hkd-to-inr.html",
+    "name": "Western Union",
+    "kind": "Global money-transfer brand with online transfers and cash-pickup agents",
+    "fee_model": "Fee billed on top of the amount sent; the full amount converts (checked against Western Union's own fee model, 8 Dec 2026, see methodology).",
+    "licence": "Western Union Online Limited holds a Hong Kong C&ED MSO licence; the provider has not published the licence number, so we do not list one.",
+    "data_note": "Every Western Union quote we have captured on this corridor has been a new-customer promotional price, so treat the figures as indicative, not what a second transfer costs.",
+    "suits": "A small transfer under its HK$15,000 cap where the recipient wants cash pickup rather than a bank credit.",
+    "not_suits": "Anything above HK$15,000: the cap is the lowest we track, so it cannot carry the transfer.",
+    "related": ["wise-vs-western-union-hkd-inr.html", "instarem-vs-western-union-hkd-inr.html", "panda-remit-vs-western-union-hkd-inr.html"],
+    "source": "rates.json, wise-vs-western-union-hkd-inr.html, panda-remit-vs-western-union-hkd-inr.html, methodology.html"
+  },
+  "ofx": {
+    "slug": "ofx-hkd-to-inr.html",
+    "name": "OFX",
+    "kind": "Foreign-exchange specialist aimed at larger and business transfers",
+    "fee_model": "Flat HK$60 fee below HK$50,000, waived above that, billed on top of the amount sent (checked against OFX's own quote page, 8 Dec 2026).",
+    "licence": "OzForex (HK) Limited, Hong Kong C&ED MSO licence 12-08-00582.",
+    "data_note": "Rate and fee are read from our rates feed; OFX's own margin and fee were last checked by hand on 18 Nov 2026.",
+    "suits": "A large one-off transfer where you would speak to an account manager about a negotiated rate, which a self-serve comparison cannot capture.",
+    "not_suits": "A routine personal transfer: the published margin is among the widest we track, and OFX does not issue an eFIRC or process weekends.",
+    "related": ["wise-vs-ofx-hkd-inr.html"],
+    "source": "wise-vs-ofx-hkd-inr.html, rates.json"
+  },
+  "wirebarley": {
+    "slug": "wirebarley-hkd-to-inr.html",
+    "name": "WireBarley",
+    "kind": "Korean-founded digital remittance app",
+    "fee_model": "Flat fee billed on top of the amount sent, partly offset by a new-customer coupon (checked against WireBarley's quote page).",
+    "licence": "We have not found a citable public source for WireBarley's Hong Kong MSO registration yet. That is not a claim it is unlicensed; its nriremit Score leaves licensing out.",
+    "data_note": "WireBarley has no public rate feed. Its figures are checked by hand against its own quote page and refreshed on the date shown.",
+    "suits": "A regular transfer that sits comfortably under its HK$35,000 per-transfer cap, with no NRE or eFIRC requirement.",
+    "not_suits": "Anything above HK$35,000, or any transfer that needs NRE routing or an eFIRC: we have not been able to verify either.",
+    "related": ["wirebarley-vs-moneygram-hkd-inr.html"],
+    "source": "wirebarley-vs-moneygram-hkd-inr.html, rates.json (curated)"
+  },
+  "currencyfair": {
+    "slug": "currencyfair-hkd-to-inr.html",
+    "name": "CurrencyFair",
+    "kind": "Peer-to-peer style currency exchange for larger transfers",
+    "fee_model": "Fee model reviewed in our methodology check; the figures below are indicative.",
+    "licence": "We have not found a citable public source for CurrencyFair's Hong Kong MSO registration yet. That is not a claim it is unlicensed.",
+    "data_note": "CurrencyFair is not yet hand-verified by nriremit, so it carries no nriremit Score. Rate and fee come from the rates feed and may differ from its own quote.",
+    "suits": "A larger transfer, since its per-transfer cap is HK$1,000,000, if you are comfortable confirming the quote on its own site first.",
+    "not_suits": "Anyone who needs NRE routing, an eFIRC, same-day speed or weekend processing: we have not confirmed those for it.",
+    "related": [],
+    "source": "rates.json, methodology.html"
+  }
+}
