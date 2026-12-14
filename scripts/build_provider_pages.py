@@ -83,6 +83,7 @@ def page(slug, title, desc, eyebrow, h1, sub, body, faqs, crumbs, published, mod
 <body>
 
 {nav}
+<main id="main">
 <div class="wrap">
 
 <div class="page-head">
@@ -97,6 +98,7 @@ def page(slug, title, desc, eyebrow, h1, sub, body, faqs, crumbs, published, mod
 </div>
 </div>
 
+</main>
 {FOOT}
 
 </body>
