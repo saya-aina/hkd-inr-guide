@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T23:32:03Z",
+  "updated_at": "2026-12-14T00:00:44Z",
   "mid_market_rate": 11.7984,
   "mid_source": "wise",
   "reference_amount_hkd": 10000,
@@ -11,13 +11,13 @@
       "fx_margin_pct": 0.0,
       "reference_amount_hkd": 10000,
       "source": "api",
-      "fetched_at": "2026-12-13T23:31:50Z"
+      "fetched_at": "2026-12-14T00:00:33Z"
     },
     {
       "id": "instarem",
       "source": "unavailable",
       "paused": true,
-      "fetched_at": "2026-12-13T23:31:50Z"
+      "fetched_at": "2026-12-14T00:00:34Z"
     },
     {
       "id": "ofx",
@@ -39,7 +39,7 @@
       "source": "api",
       "via": "wise-comparison",
       "quote_collected_at": "2026-12-13T22:24:11.001106Z",
-      "fetched_at": "2026-12-13T23:31:50Z"
+      "fetched_at": "2026-12-14T00:00:34Z"
     },
     {
       "id": "wu",
@@ -65,7 +65,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "western-union-catalog",
-      "fetched_at": "2026-12-13T23:31:52Z"
+      "fetched_at": "2026-12-14T00:00:35Z"
     },
     {
       "id": "currencyfair",
@@ -94,7 +94,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "currencyfair-comparisonQuotes",
-      "fetched_at": "2026-12-13T23:31:53Z"
+      "fetched_at": "2026-12-14T00:00:37Z"
     },
     {
       "id": "panda",
@@ -103,8 +103,8 @@
       "reference_amount_hkd": 10000,
       "source": "api_promo",
       "promo_label": "new_customer_only",
-      "published_at": "2026-12-13T23:35:54Z",
-      "fetched_at": "2026-12-13T23:31:54Z"
+      "published_at": "2026-12-14T00:04:37Z",
+      "fetched_at": "2026-12-14T00:00:37Z"
     },
     {
       "id": "icici",
@@ -129,9 +129,9 @@
       "source": "board",
       "kind": "tt_buying",
       "rate_inr_per_hkd": 11.57,
-      "fx_margin_pct": 1.788,
+      "fx_margin_pct": 1.936,
       "published_at": "2026-12-11T07:45:47Z",
-      "fetched_at": "2026-12-13T05:00:46Z"
+      "fetched_at": "2026-12-14T00:00:41Z"
     },
     {
       "id": "hdfc",
