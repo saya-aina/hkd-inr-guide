@@ -424,8 +424,8 @@ section { margin-bottom: 72px; }
 .tabs-nav button[aria-selected="true"] { color: var(--dark); font-weight: 700; border-bottom-color: var(--brand); }
 .tabpanel { display: none; max-width: 760px; }
 .tabpanel[data-active] { display: block; }
-.tabpanel h3, .tabpanel h2 { font-size: 22px; font-weight: 700; margin: 0 0 14px; color: var(--dark); letter-spacing: -0.01em; }
-.tabpanel h4 { font-size: 15px; margin: 20px 0 8px; color: var(--dark); font-weight: 700; }
+.tabpanel h2 { font-size: 22px; font-weight: 700; margin: 0 0 14px; color: var(--dark); letter-spacing: -0.01em; }
+.tabpanel h3 { font-size: 15px; margin: 20px 0 8px; color: var(--dark); font-weight: 700; }
 .tabpanel p { color: var(--ink-soft); margin: 0 0 14px; line-height: 1.65; }
 .tabpanel ul { color: var(--ink-soft); margin: 0 0 14px; padding-left: 22px; line-height: 1.7; }
 .tabpanel li { margin-bottom: 6px; }
