@@ -127,7 +127,7 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         </div>
         <h3>Live, dated rates</h3>
-        <p>16 providers compared on this one corridor — Wise, Instarem, WireBarley, HK banks, Indian NRI bank services. Every figure is labelled live, verified with a date, or indicative.</p>
+        <p>16 providers compared on this one corridor — Wise, OFX, WireBarley, HK banks, Indian NRI bank services. Every figure is labelled live, verified with a date, or indicative.</p>
         <span class="feature-link">Compare HKD → INR →</span>
       </a>
 
@@ -180,7 +180,7 @@
   <div class="stat-item"><div class="big">16</div><div class="label">Providers compared</div></div>
   <div class="stat-item"><div class="big">Hourly</div><div class="label">Mid-market rate updates</div></div>
   <div class="stat-item"><div class="big">0 ₹</div><div class="label">Added to your fee for using us</div></div>
-  <div class="stat-item"><div class="big">HK</div><div class="label">Based, built, maintained</div></div>
+  <div class="stat-item"><div class="big">HK→IN</div><div class="label">One corridor, independent</div></div>
 </div>
 
 <section>
@@ -196,7 +196,7 @@
     <div class="news-body">
       <span class="news-meta">Published 10 Dec 2026 · HKMA · Newsonair (AIR)</span>
       <h3 class="news-title"><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261210-3/" target="_blank" rel="noopener">Fed Hikes to 4&ndash;4.25% and HKMA Lifts Base Rate to 4.5%, While the Rupee Firms: What It Means for HKD&ndash;INR</a></h3>
-      <p class="news-excerpt">The US Fed raised rates by 25 bps to 4&ndash;4.25% on 10 December and the HKMA followed, setting the Base Rate at 4.5%; banks set their own prime and deposit rates, so ask yours what changes. The rupee gained 34 paise to 92.43 per US dollar on 11 December, so each HK$ buys roughly 0.6% fewer rupees than a week ago (about &#8377;11.8&ndash;11.9, our estimate). Compare live quotes before you send.</p>
+      <p class="news-excerpt">The US Fed raised rates by 25 bps to 4&ndash;4.25% on 10 December and the HKMA followed, setting the Base Rate at 4.5%; banks set their own prime and deposit rates, so check with your own bank how your rates change. The rupee gained 34 paise to 92.43 per US dollar on 11 December, so each HK$ buys roughly 0.6% fewer rupees than a week ago (about &#8377;11.8&ndash;11.9, our estimate). Compare live quotes before you send.</p>
       <div class="news-footer"><span class="author">Sources: <a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261210-3/" target="_blank" rel="noopener">HKMA base rate</a> · <a href="https://newsonair.gov.in/us-federal-reserve-raises-interest-rates-by-0-25-percentage-points/" target="_blank" rel="noopener">Fed hike</a> · <a href="https://newsonair.gov.in/rupee-appreciates-by-34-paise-against-us-dollar/" target="_blank" rel="noopener">rupee close</a></span><a class="arrow" href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261210-3/" target="_blank" rel="noopener" aria-label="Read the original">→</a></div>
     </div>
   </article>
@@ -276,7 +276,7 @@
     const cta = document.getElementById("widgetCta");
     if (cta) cta.href = "remittance.html" + (hkd ? "?amount=" + hkd : "");
     if (!mid || !hkd) return;
-    const ranked = PROVIDERS.filter(p => p.last_verified && !p.group && (!p.max_single_transfer_hkd || hkd <= p.max_single_transfer_hkd))
+    const ranked = PROVIDERS.filter(p => p.last_verified && !p.service_notice && !p.group && (!p.max_single_transfer_hkd || hkd <= p.max_single_transfer_hkd))
       .map(p => ({ p: p, e: effectiveINR(p, hkd) })).filter(r => r.e).sort((a, b) => b.e.net_inr - a.e.net_inr);
     if (!ranked.length) return; // keep the mid-market view if nothing checked applies
     const best = ranked[0];
