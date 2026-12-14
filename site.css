@@ -3,7 +3,7 @@
    ============================================================ */
 :root {
   --bg: #f3f6fc; --bg-top: #e8eff9; --surface: #ffffff; --surface-soft: #f3f6fc;
-  --ink: #0b1220; --ink-soft: #475569; --ink-faint: #94a3b8;
+  --ink: #0b1220; --ink-soft: #475569; --ink-faint: #5b6b82;
   --line: #e2e8f3; --line-strong: #cbd5e5;
   --brand: #2563eb; --brand-strong: #1d4ed8; --brand-dark: #1e3a8a;
   --brand-soft: #dbeafe; --brand-highlight: #93c5fd;
@@ -378,14 +378,14 @@ section { margin-bottom: 72px; }
 .go-btn:hover { background: var(--brand); }
 .go-btn.ghost { background: var(--surface); color: var(--ink-faint); border: 1px solid var(--line); cursor: default; }
 .provider-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-faint); }
-.provider-foot .live-marker { display: inline-flex; align-items: center; gap: 6px; color: var(--good); }
+.provider-foot .live-marker { display: inline-flex; align-items: center; gap: 6px; color: #15803d; }
 .provider-foot .live-marker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--good); }
 .provider-foot .indic { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-soft); border: 1px solid var(--line); padding: 4px 10px; border-radius: var(--radius-pill); color: var(--ink-soft); }
 .provider-foot .indic::before { content: "ⓘ"; }
 .provider-foot .show-methods { color: var(--ink-soft); font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
 .badges-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .mini-badge { font-size: 11px; padding: 3px 8px; border-radius: var(--radius-pill); background: var(--brand-soft); color: var(--brand-dark); font-weight: 500; }
-.mini-badge.warn { background: #fef9c3; color: var(--warn); }
+.mini-badge.warn { background: #fef9c3; color: #854d0e; }
 .mini-badge.neutral { background: var(--surface-soft); color: var(--ink-soft); border: 1px solid var(--line); }
 @media (max-width: 760px) {
   .provider-row { grid-template-columns: 1fr; gap: 14px; }
@@ -424,7 +424,7 @@ section { margin-bottom: 72px; }
 .tabs-nav button[aria-selected="true"] { color: var(--dark); font-weight: 700; border-bottom-color: var(--brand); }
 .tabpanel { display: none; max-width: 760px; }
 .tabpanel[data-active] { display: block; }
-.tabpanel h3 { font-size: 22px; font-weight: 700; margin: 0 0 14px; color: var(--dark); letter-spacing: -0.01em; }
+.tabpanel h3, .tabpanel h2 { font-size: 22px; font-weight: 700; margin: 0 0 14px; color: var(--dark); letter-spacing: -0.01em; }
 .tabpanel h4 { font-size: 15px; margin: 20px 0 8px; color: var(--dark); font-weight: 700; }
 .tabpanel p { color: var(--ink-soft); margin: 0 0 14px; line-height: 1.65; }
 .tabpanel ul { color: var(--ink-soft); margin: 0 0 14px; padding-left: 22px; line-height: 1.7; }
@@ -512,7 +512,7 @@ section { margin-bottom: 72px; }
 }
 .citizen-strip svg { width: 100%; height: 100%; }
 .citizen-body h3 { font-size: 20px; font-weight: 700; margin: 0 0 8px; color: var(--dark); letter-spacing: -0.01em; }
-.citizen-body .episode { font-family: 'Caveat', cursive; font-size: 24px; color: var(--accent-orange); font-weight: 700; margin: 0 0 12px; }
+.citizen-body .episode { font-family: 'Caveat', cursive; font-size: 24px; color: #c2410c; font-weight: 700; margin: 0 0 12px; }
 .citizen-body p { color: var(--ink-soft); margin: 0 0 14px; line-height: 1.6; font-size: 15px; }
 .citizen-body p strong { color: var(--ink); font-weight: 600; }
 .citizen-recent { background: var(--surface-soft); border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 16px; }
@@ -574,7 +574,7 @@ footer.site .brand p { color: #94a3b8; font-size: 14px; line-height: 1.6; margin
 footer.site .brand .social { display: flex; gap: 10px; }
 footer.site .brand .social a { width: 36px; height: 36px; border-radius: 50%; background: #1a2340; display: inline-flex; align-items: center; justify-content: center; color: #94a3b8; transition: background .15s, color .15s; }
 footer.site .brand .social a:hover { background: var(--brand); color: #fff; }
-footer.site h5 { font-size: 15px; font-weight: 700; margin: 0 0 18px; color: #fff; }
+footer.site h5, footer.site h2 { font-size: 15px; font-weight: 700; line-height: 1.55; letter-spacing: 0; text-transform: none; margin: 0 0 18px; color: #fff; }
 footer.site ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
 footer.site ul a { color: #94a3b8; font-size: 14px; transition: color .15s; }
 footer.site ul a:hover { color: #fff; }

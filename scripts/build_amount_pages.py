@@ -102,7 +102,7 @@ def amount_inner(a, flag=None, order=None, label=""):
 def range_inner(amts):
     out = ""
     for a in amts:
-        out += f"<h3>{hk(a)}</h3>\n" + summary(a) + "\n" + table(sorted(eligible(a), key=lambda x: -x[1]["net_inr"]), a) + "\n" + notes(a) + "\n"
+        out += f"<h2>{hk(a)}</h2>\n" + summary(a) + "\n" + table(sorted(eligible(a), key=lambda x: -x[1]["net_inr"]), a) + "\n" + notes(a) + "\n"
     return out + winners_line() + "\n" + pn_links(amts[-1])
 
 def wise_inner():
