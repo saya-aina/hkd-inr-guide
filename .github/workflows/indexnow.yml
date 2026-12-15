@@ -1,0 +1,29 @@
+name: IndexNow ping
+
+# Tells Bing (and other IndexNow engines) which pages changed, once a day.
+# Run manually with all=true to submit every URL in the sitemap.
+
+on:
+  schedule:
+    - cron: "40 3 * * *"      # daily, 03:40 UTC
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every URL in the sitemap"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Submit changed URLs
+        run: python3 scripts/indexnow_ping.py ${{ inputs.all && '--all' || '' }}
