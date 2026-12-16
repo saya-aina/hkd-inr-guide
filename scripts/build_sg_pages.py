@@ -127,7 +127,7 @@ def table(amount, promo):
 
 def rates_page():
     stale = '<div class="callout"><strong>These figures are more than 48 hours old.</strong> Do not rely on them.</div>' if STALE else ""
-    body = f"""{stale}<p>Figures collected <strong>{STAMP}</strong>. Mid-market rate: <strong>1 SGD = ₹{DATA['mid_market_rate']:.2f}</strong>. Each row assumes you pay the stated amount in total, fee included.</p>
+    body = f"""{stale}<p>Rates updated hourly. Last updated: <strong>{STAMP}</strong>. Mid-market rate: <strong>1 SGD = ₹{DATA['mid_market_rate']:.2f}</strong>. Each row assumes you pay the stated amount in total, fee included.</p>
 <h2>If you send S$1,000</h2>
 {table(1000, False)}
 <h2>If you send S$5,000</h2>
