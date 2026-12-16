@@ -1,26 +1,7 @@
 {
- "updated_at": "2026-12-16T22:55:21Z",
+ "updated_at": "2026-12-16T23:00:49Z",
  "mid_market_rate": 70.6158,
  "providers": [
-  {
-   "id": "uob",
-   "name": "UOB",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 40.0,
-     "rate": 68.8111,
-     "received_inr": 66059
-    },
-    "5000": {
-     "fee_sgd": 40.0,
-     "rate": 68.8111,
-     "received_inr": 341303
-    }
-   },
-   "collected_at": "2026-12-16T22:50:22.460638Z"
-  },
   {
    "id": "paypal",
    "name": "PayPal",
@@ -60,23 +41,23 @@
    "collected_at": "2026-12-16T22:37:49.154404Z"
   },
   {
-   "id": "ocbc",
-   "name": "OCBC",
+   "id": "uob",
+   "name": "UOB",
    "type": "bank",
    "via": "wise-comparison",
    "quotes": {
     "1000": {
-     "fee_sgd": 0.0,
-     "rate": 68.3664,
-     "received_inr": 68366
+     "fee_sgd": 40.0,
+     "rate": 68.8111,
+     "received_inr": 66059
     },
     "5000": {
-     "fee_sgd": 0.0,
-     "rate": 68.3664,
-     "received_inr": 341832
+     "fee_sgd": 40.0,
+     "rate": 68.8111,
+     "received_inr": 341303
     }
    },
-   "collected_at": "2026-12-16T22:30:06.709994Z"
+   "collected_at": "2026-12-16T22:50:22.460638Z"
   },
   {
    "id": "wise",
@@ -114,6 +95,25 @@
     }
    },
    "collected_at": "2026-12-15T11:24:09Z"
+  },
+  {
+   "id": "ocbc",
+   "name": "OCBC",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 0.0,
+     "rate": 68.3664,
+     "received_inr": 68366
+    },
+    "5000": {
+     "fee_sgd": 0.0,
+     "rate": 68.3664,
+     "received_inr": 341832
+    }
+   },
+   "collected_at": "2026-12-16T22:30:06.709994Z"
   },
   {
    "id": "western-union",
@@ -157,13 +157,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 70.4879,
-     "received_inr": 69783
+     "rate": 70.4825,
+     "received_inr": 69778
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 70.4879,
-     "received_inr": 351735
+     "rate": 70.4825,
+     "received_inr": 351708
     }
    }
   }
