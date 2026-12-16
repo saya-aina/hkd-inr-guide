@@ -24,11 +24,11 @@ class P(HTMLParser):
             self.noindex = True
 
 pages = {}
-for f in sorted(ROOT.glob("*.html")):
-    p = P(); p.feed(f.read_text(encoding="utf-8")); pages[f.name] = p
+for f in sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("singapore/*.html")):
+    p = P(); p.feed(f.read_text(encoding="utf-8")); pages[f.relative_to(ROOT).as_posix()] = p
 
 sitemap = set(re.findall(r"<loc>https://nriremit\.com/?([^<]*)</loc>", (ROOT/"sitemap.xml").read_text()))
-sitemap = {s or "index.html" for s in sitemap}
+sitemap = {s + "index.html" if not s or s.endswith("/") else s for s in sitemap}
 
 def target(href):
     href = href.split("#")[0].split("?")[0]
@@ -36,7 +36,7 @@ def target(href):
     if href.startswith(SITE): href = href[len(SITE):]
     elif re.match(r"^[a-z]+://", href) or href.startswith("//"): return None
     href = href.lstrip("/")
-    return href or "index.html"
+    return href + "index.html" if not href or href.endswith("/") else href
 
 errors, inbound = [], {n: set() for n in pages}
 for name, p in pages.items():
