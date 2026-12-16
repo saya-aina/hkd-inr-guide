@@ -41,7 +41,7 @@ HEAD_ASSETS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 
 def ld(obj): return '<script type="application/ld+json">\n' + json.dumps(obj, indent=2, ensure_ascii=False) + "\n</script>"
 
-def page(slug, title, desc, eyebrow, h1, sub, body, faqs, crumbs, published, modified):
+def page(slug, title, desc, eyebrow, h1, sub, body, faqs, crumbs, published, modified, extra_schema=None):
     url = SITE + slug
     nav = NAV.replace('<a href="providers.html" class="nav-prov">', '<a href="providers.html" class="nav-prov active">') if slug != "compare.html" else NAV
     schema = [ld({"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc,
@@ -53,6 +53,8 @@ def page(slug, title, desc, eyebrow, h1, sub, body, faqs, crumbs, published, mod
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in faqs]}))
     schema.append(ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]}))
+    if extra_schema:
+        schema.append(ld(extra_schema))
     faq_html = ""
     if faqs:
         faq_html = '<h2 id="faq">Frequently asked questions</h2>\n' + "\n".join(f"<p><strong>{e(q)}</strong><br>{a}</p>" for q, a in faqs)
@@ -83,6 +85,7 @@ def page(slug, title, desc, eyebrow, h1, sub, body, faqs, crumbs, published, mod
 <body>
 
 {nav}
+<main id="main">
 <div class="wrap">
 
 <div class="page-head">
@@ -97,6 +100,7 @@ def page(slug, title, desc, eyebrow, h1, sub, body, faqs, crumbs, published, mod
 </div>
 </div>
 
+</main>
 {FOOT}
 
 </body>
@@ -106,6 +110,17 @@ def page(slug, title, desc, eyebrow, h1, sub, body, faqs, crumbs, published, mod
 def ranked():
     r = [p for p in rates["providers"] if p.get("checked") and not p.get("service_notice") and "10000" in p["quotes"]]
     return sorted(r, key=lambda p: -p["quotes"]["10000"]["net_inr"])
+
+def product_schema(f, p, q10):
+    """FinancialProduct JSON-LD. No offers, ratings or links: the page carries no affiliate link."""
+    return {"@context": "https://schema.org", "@type": "FinancialProduct",
+            "name": f"{f['name']} money transfer, Hong Kong to India",
+            "description": f"{f['name']} HKD to INR transfer. HK$10,000 sends about {inr(q10['net_inr'])} on {fmt_date(AS_OF)} (indicative).",
+            "url": SITE + f["slug"],
+            "category": "International money transfer",
+            "provider": {"@type": "Organization", "name": f["name"]},
+            "areaServed": [{"@type": "Country", "name": "Hong Kong"}, {"@type": "Country", "name": "India"}],
+            "feesAndCommissionsSpecification": f"Fee HK${q10['fee_hkd']:g} plus exchange-rate margin {q10['fx_margin_pct']:g}% at HK$10,000 (indicative, not a quote). {f['fee_model']}"}
 
 def provider_page(pid):
     f, p = facts[pid], P[pid]
@@ -198,7 +213,7 @@ def provider_page(pid):
     return page(f["slug"], title, desc, "Provider review", f"{e(name)} HKD to INR: what your recipient gets today",
                 f"Dated rate, fee and limit for sending money from Hong Kong to India with {e(name)}, and who it actually suits.",
                 body, faqs, [("Home", ""), ("Provider reviews", "providers.html"), (f"{name}: HKD to INR", f["slug"])],
-                "2026-12-13", AS_OF)
+                "2026-12-13", AS_OF, extra_schema=product_schema(f, p, q10))
 
 VS = [
     ("wise-vs-ofx-hkd-inr.html", "Wise vs OFX"), ("wise-vs-western-union-hkd-inr.html", "Wise vs Western Union"),
