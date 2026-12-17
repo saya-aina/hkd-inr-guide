@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-17T09:00:50Z",
- "mid_market_rate": 70.8079,
+ "updated_at": "2026-12-17T10:00:58Z",
+ "mid_market_rate": 70.831,
  "providers": [
   {
    "id": "hsbc-sg",
@@ -10,13 +10,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 0.0,
-     "rate": 70.2251,
-     "received_inr": 70225
+     "rate": 70.2685,
+     "received_inr": 70269
     },
     "5000": {
      "fee_sgd": 0.0,
-     "rate": 70.2251,
-     "received_inr": 351125
+     "rate": 70.2685,
+     "received_inr": 351343
     }
    },
    "collected_at": "2026-12-15T11:24:09Z"
@@ -29,53 +29,15 @@
    "quotes": {
     "1000": {
      "fee_sgd": 4.03,
-     "rate": 70.8079,
-     "received_inr": 70523
+     "rate": 70.831,
+     "received_inr": 70546
     },
     "5000": {
      "fee_sgd": 17.18,
-     "rate": 70.8079,
-     "received_inr": 352823
+     "rate": 70.831,
+     "received_inr": 352938
     }
    }
-  },
-  {
-   "id": "ocbc",
-   "name": "OCBC",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 0.0,
-     "rate": 68.6611,
-     "received_inr": 68661
-    },
-    "5000": {
-     "fee_sgd": 0.0,
-     "rate": 68.6611,
-     "received_inr": 343306
-    }
-   },
-   "collected_at": "2026-12-17T08:30:07.190Z"
-  },
-  {
-   "id": "uob",
-   "name": "UOB",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 40.0,
-     "rate": 69.046,
-     "received_inr": 66284
-    },
-    "5000": {
-     "fee_sgd": 40.0,
-     "rate": 69.046,
-     "received_inr": 342468
-    }
-   },
-   "collected_at": "2026-12-17T08:50:14.869078Z"
   },
   {
    "id": "paypal",
@@ -85,16 +47,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 6.5,
-     "rate": 67.6342,
-     "received_inr": 67194
+     "rate": 67.6064,
+     "received_inr": 67167
     },
     "5000": {
      "fee_sgd": 6.5,
-     "rate": 67.6342,
-     "received_inr": 337731
+     "rate": 67.6064,
+     "received_inr": 337592
     }
    },
-   "collected_at": "2026-12-17T08:38:02.115464Z"
+   "collected_at": "2026-12-17T09:38:44.155049Z"
   },
   {
    "id": "ofx",
@@ -104,16 +66,54 @@
    "quotes": {
     "1000": {
      "fee_sgd": 15.0,
-     "rate": 68.5145,
-     "received_inr": 67487
+     "rate": 68.5568,
+     "received_inr": 67528
     },
     "5000": {
      "fee_sgd": 15.0,
-     "rate": 68.5145,
-     "received_inr": 341545
+     "rate": 68.5568,
+     "received_inr": 341756
     }
    },
    "collected_at": "2026-12-17T00:37:35.831443Z"
+  },
+  {
+   "id": "ocbc",
+   "name": "OCBC",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 0.0,
+     "rate": 68.7393,
+     "received_inr": 68739
+    },
+    "5000": {
+     "fee_sgd": 0.0,
+     "rate": 68.7393,
+     "received_inr": 343696
+    }
+   },
+   "collected_at": "2026-12-17T09:30:09.081288Z"
+  },
+  {
+   "id": "uob",
+   "name": "UOB",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 40.0,
+     "rate": 69.0259,
+     "received_inr": 66265
+    },
+    "5000": {
+     "fee_sgd": 40.0,
+     "rate": 69.0259,
+     "received_inr": 342368
+    }
+   },
+   "collected_at": "2026-12-17T09:50:21.151410Z"
   },
   {
    "id": "western-union",
@@ -122,13 +122,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 3.5,
-     "rate": 70.7089,
-     "received_inr": 70461
+     "rate": 70.6821,
+     "received_inr": 70435
     },
     "5000": {
      "fee_sgd": 16.5,
-     "rate": 70.7089,
-     "received_inr": 352378
+     "rate": 70.6821,
+     "received_inr": 352244
     }
    }
   },
@@ -139,13 +139,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 1.71,
-     "rate": 70.3065,
-     "received_inr": 70186
+     "rate": 70.3465,
+     "received_inr": 70226
     },
     "5000": {
      "fee_sgd": 1.71,
-     "rate": 70.3065,
-     "received_inr": 351412
+     "rate": 70.3465,
+     "received_inr": 351613
     }
    }
   },
@@ -157,13 +157,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 70.6738,
-     "received_inr": 69967
+     "rate": 70.7016,
+     "received_inr": 69995
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 70.6738,
-     "received_inr": 352662
+     "rate": 70.7016,
+     "received_inr": 352801
     }
    }
   }
