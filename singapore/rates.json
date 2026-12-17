@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-17T00:01:14Z",
- "mid_market_rate": 70.7384,
+ "updated_at": "2026-12-17T01:00:58Z",
+ "mid_market_rate": 70.7856,
  "providers": [
   {
    "id": "hsbc-sg",
@@ -10,13 +10,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 0.0,
-     "rate": 70.0046,
-     "received_inr": 70005
+     "rate": 70.1233,
+     "received_inr": 70123
     },
     "5000": {
      "fee_sgd": 0.0,
-     "rate": 70.0046,
-     "received_inr": 350023
+     "rate": 70.1233,
+     "received_inr": 350616
     }
    },
    "collected_at": "2026-12-15T11:24:09Z"
@@ -28,54 +28,16 @@
    "via": "provider",
    "quotes": {
     "1000": {
-     "fee_sgd": 4.04,
-     "rate": 70.6146,
-     "received_inr": 70329
+     "fee_sgd": 4.03,
+     "rate": 70.7856,
+     "received_inr": 70500
     },
     "5000": {
-     "fee_sgd": 17.19,
-     "rate": 70.7384,
-     "received_inr": 352476
+     "fee_sgd": 17.18,
+     "rate": 70.7856,
+     "received_inr": 352712
     }
    }
-  },
-  {
-   "id": "ocbc",
-   "name": "OCBC",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 0.0,
-     "rate": 68.3606,
-     "received_inr": 68361
-    },
-    "5000": {
-     "fee_sgd": 0.0,
-     "rate": 68.3606,
-     "received_inr": 341803
-    }
-   },
-   "collected_at": "2026-12-16T23:30:12.814264Z"
-  },
-  {
-   "id": "uob",
-   "name": "UOB",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 40.0,
-     "rate": 68.8054,
-     "received_inr": 66053
-    },
-    "5000": {
-     "fee_sgd": 40.0,
-     "rate": 68.8054,
-     "received_inr": 341275
-    }
-   },
-   "collected_at": "2026-12-16T23:50:13.563588Z"
   },
   {
    "id": "paypal",
@@ -85,16 +47,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 6.51,
-     "rate": 67.573,
-     "received_inr": 67133
+     "rate": 67.5808,
+     "received_inr": 67141
     },
     "5000": {
      "fee_sgd": 6.51,
-     "rate": 67.573,
-     "received_inr": 337425
+     "rate": 67.5808,
+     "received_inr": 337464
     }
    },
-   "collected_at": "2026-12-16T23:38:35.115803Z"
+   "collected_at": "2026-12-17T00:45:52.835004Z"
   },
   {
    "id": "ofx",
@@ -104,16 +66,54 @@
    "quotes": {
     "1000": {
      "fee_sgd": 15.0,
-     "rate": 68.2926,
-     "received_inr": 67268
+     "rate": 68.4151,
+     "received_inr": 67389
     },
     "5000": {
      "fee_sgd": 15.0,
-     "rate": 68.2926,
-     "received_inr": 340438
+     "rate": 68.4151,
+     "received_inr": 341049
     }
    },
-   "collected_at": "2026-12-16T22:37:49.154404Z"
+   "collected_at": "2026-12-17T00:37:35.831443Z"
+  },
+  {
+   "id": "ocbc",
+   "name": "OCBC",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 0.0,
+     "rate": 68.4765,
+     "received_inr": 68477
+    },
+    "5000": {
+     "fee_sgd": 0.0,
+     "rate": 68.4765,
+     "received_inr": 342383
+    }
+   },
+   "collected_at": "2026-12-17T00:30:05.982027Z"
+  },
+  {
+   "id": "uob",
+   "name": "UOB",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 40.0,
+     "rate": 68.8174,
+     "received_inr": 66065
+    },
+    "5000": {
+     "fee_sgd": 40.0,
+     "rate": 68.8174,
+     "received_inr": 341334
+    }
+   },
+   "collected_at": "2026-12-17T00:50:13.483613Z"
   },
   {
    "id": "western-union",
@@ -139,13 +139,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 1.71,
-     "rate": 70.1185,
-     "received_inr": 69998
+     "rate": 70.138,
+     "received_inr": 70018
     },
     "5000": {
      "fee_sgd": 1.71,
-     "rate": 70.1185,
-     "received_inr": 350472
+     "rate": 70.138,
+     "received_inr": 350570
     }
    }
   },
@@ -157,13 +157,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 70.4933,
-     "received_inr": 69788
+     "rate": 70.5041,
+     "received_inr": 69799
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 70.4933,
-     "received_inr": 351762
+     "rate": 70.5041,
+     "received_inr": 351815
     }
    }
   }
