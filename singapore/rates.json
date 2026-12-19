@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T02:00:53Z",
+ "updated_at": "2026-12-19T03:01:07Z",
  "mid_market_rate": 70.937,
  "providers": [
   {
@@ -19,45 +19,7 @@
      "received_inr": 342791
     }
    },
-   "collected_at": "2026-12-19T01:50:19.469838Z"
-  },
-  {
-   "id": "ocbc",
-   "name": "OCBC",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 0.0,
-     "rate": 68.7717,
-     "received_inr": 68772
-    },
-    "5000": {
-     "fee_sgd": 0.0,
-     "rate": 68.7717,
-     "received_inr": 343858
-    }
-   },
-   "collected_at": "2026-12-19T01:30:09.183366Z"
-  },
-  {
-   "id": "hsbc-sg",
-   "name": "HSBC Singapore",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 0.0,
-     "rate": 70.32,
-     "received_inr": 70320
-    },
-    "5000": {
-     "fee_sgd": 0.0,
-     "rate": 70.32,
-     "received_inr": 351600
-    }
-   },
-   "collected_at": "2026-12-18T05:39:38Z"
+   "collected_at": "2026-12-19T02:50:13.349418Z"
   },
   {
    "id": "paypal",
@@ -76,7 +38,7 @@
      "received_inr": 338604
     }
    },
-   "collected_at": "2026-12-19T01:34:51.395978Z"
+   "collected_at": "2026-12-19T02:35:14.844784Z"
   },
   {
    "id": "ofx",
@@ -98,6 +60,25 @@
    "collected_at": "2026-12-17T20:38:21.491924Z"
   },
   {
+   "id": "hsbc-sg",
+   "name": "HSBC Singapore",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 0.0,
+     "rate": 70.32,
+     "received_inr": 70320
+    },
+    "5000": {
+     "fee_sgd": 0.0,
+     "rate": 70.32,
+     "received_inr": 351600
+    }
+   },
+   "collected_at": "2026-12-18T05:39:38Z"
+  },
+  {
    "id": "wise",
    "name": "Wise",
    "type": "moneyTransferProvider",
@@ -114,6 +95,25 @@
      "received_inr": 353466
     }
    }
+  },
+  {
+   "id": "ocbc",
+   "name": "OCBC",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 0.0,
+     "rate": 68.7717,
+     "received_inr": 68772
+    },
+    "5000": {
+     "fee_sgd": 0.0,
+     "rate": 68.7717,
+     "received_inr": 343858
+    }
+   },
+   "collected_at": "2026-12-19T02:30:04.193153Z"
   },
   {
    "id": "western-union",
