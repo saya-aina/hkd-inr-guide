@@ -1,7 +1,45 @@
 {
- "updated_at": "2026-12-19T21:01:04Z",
+ "updated_at": "2026-12-19T22:00:56Z",
  "mid_market_rate": 70.937,
  "providers": [
+  {
+   "id": "uob",
+   "name": "UOB",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 40.0,
+     "rate": 69.1111,
+     "received_inr": 66347
+    },
+    "5000": {
+     "fee_sgd": 40.0,
+     "rate": 69.1111,
+     "received_inr": 342791
+    }
+   },
+   "collected_at": "2026-12-19T21:50:17.306372Z"
+  },
+  {
+   "id": "ocbc",
+   "name": "OCBC",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 0.0,
+     "rate": 68.7717,
+     "received_inr": 68772
+    },
+    "5000": {
+     "fee_sgd": 0.0,
+     "rate": 68.7717,
+     "received_inr": 343858
+    }
+   },
+   "collected_at": "2026-12-19T21:30:06.195140Z"
+  },
   {
    "id": "hsbc-sg",
    "name": "HSBC Singapore",
@@ -22,25 +60,6 @@
    "collected_at": "2026-12-18T05:39:38Z"
   },
   {
-   "id": "ocbc",
-   "name": "OCBC",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 0.0,
-     "rate": 68.7717,
-     "received_inr": 68772
-    },
-    "5000": {
-     "fee_sgd": 0.0,
-     "rate": 68.7717,
-     "received_inr": 343858
-    }
-   },
-   "collected_at": "2026-12-19T20:30:05.356093Z"
-  },
-  {
    "id": "paypal",
    "name": "PayPal",
    "type": "moneyTransferProvider",
@@ -57,7 +76,7 @@
      "received_inr": 338604
     }
    },
-   "collected_at": "2026-12-19T20:36:04.721080Z"
+   "collected_at": "2026-12-19T21:41:36.940649Z"
   },
   {
    "id": "wise",
@@ -76,25 +95,6 @@
      "received_inr": 353466
     }
    }
-  },
-  {
-   "id": "uob",
-   "name": "UOB",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 40.0,
-     "rate": 69.1111,
-     "received_inr": 66347
-    },
-    "5000": {
-     "fee_sgd": 40.0,
-     "rate": 69.1111,
-     "received_inr": 342791
-    }
-   },
-   "collected_at": "2026-12-19T20:50:14.042789Z"
   },
   {
    "id": "western-union",
