@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T01:01:05Z",
+ "updated_at": "2026-12-19T02:00:53Z",
  "mid_market_rate": 70.937,
  "providers": [
   {
@@ -19,7 +19,7 @@
      "received_inr": 342791
     }
    },
-   "collected_at": "2026-12-19T00:50:13.197452Z"
+   "collected_at": "2026-12-19T01:50:19.469838Z"
   },
   {
    "id": "ocbc",
@@ -38,45 +38,7 @@
      "received_inr": 343858
     }
    },
-   "collected_at": "2026-12-19T00:30:07.193297Z"
-  },
-  {
-   "id": "paypal",
-   "name": "PayPal",
-   "type": "moneyTransferProvider",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 6.5,
-     "rate": 67.8089,
-     "received_inr": 67368
-    },
-    "5000": {
-     "fee_sgd": 6.5,
-     "rate": 67.8089,
-     "received_inr": 338604
-    }
-   },
-   "collected_at": "2026-12-19T00:44:15.273180Z"
-  },
-  {
-   "id": "ofx",
-   "name": "OFX",
-   "type": "moneyTransferProvider",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 15.0,
-     "rate": 68.6931,
-     "received_inr": 67663
-    },
-    "5000": {
-     "fee_sgd": 15.0,
-     "rate": 68.6931,
-     "received_inr": 342435
-    }
-   },
-   "collected_at": "2026-12-17T20:38:21.491924Z"
+   "collected_at": "2026-12-19T01:30:09.183366Z"
   },
   {
    "id": "hsbc-sg",
@@ -96,6 +58,44 @@
     }
    },
    "collected_at": "2026-12-18T05:39:38Z"
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "type": "moneyTransferProvider",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 6.5,
+     "rate": 67.8089,
+     "received_inr": 67368
+    },
+    "5000": {
+     "fee_sgd": 6.5,
+     "rate": 67.8089,
+     "received_inr": 338604
+    }
+   },
+   "collected_at": "2026-12-19T01:34:51.395978Z"
+  },
+  {
+   "id": "ofx",
+   "name": "OFX",
+   "type": "moneyTransferProvider",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 15.0,
+     "rate": 68.6931,
+     "received_inr": 67663
+    },
+    "5000": {
+     "fee_sgd": 15.0,
+     "rate": 68.6931,
+     "received_inr": 342435
+    }
+   },
+   "collected_at": "2026-12-17T20:38:21.491924Z"
   },
   {
    "id": "wise",
