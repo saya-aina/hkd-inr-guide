@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T15:00:52Z",
+  "updated_at": "2026-12-20T16:00:47Z",
   "mid_market_rate": 11.7945,
   "mid_source": "wise",
   "reference_amount_hkd": 10000,
@@ -11,13 +11,13 @@
       "fx_margin_pct": 0.0,
       "reference_amount_hkd": 10000,
       "source": "api",
-      "fetched_at": "2026-12-20T15:00:39Z"
+      "fetched_at": "2026-12-20T16:00:35Z"
     },
     {
       "id": "instarem",
       "source": "unavailable",
       "paused": true,
-      "fetched_at": "2026-12-20T15:00:39Z"
+      "fetched_at": "2026-12-20T16:00:35Z"
     },
     {
       "id": "ofx",
@@ -65,7 +65,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "western-union-catalog",
-      "fetched_at": "2026-12-20T15:00:40Z"
+      "fetched_at": "2026-12-20T16:00:36Z"
     },
     {
       "id": "currencyfair",
@@ -94,17 +94,17 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "currencyfair-comparisonQuotes",
-      "fetched_at": "2026-12-20T15:00:42Z"
+      "fetched_at": "2026-12-20T16:00:38Z"
     },
     {
       "id": "panda",
       "fee_flat_hkd": 30.0,
-      "fx_margin_pct": 0.969,
+      "fx_margin_pct": 1.167,
       "reference_amount_hkd": 10000,
       "source": "api_promo",
       "promo_label": "new_customer_only",
-      "published_at": "2026-12-20T15:04:43Z",
-      "fetched_at": "2026-12-20T15:00:43Z"
+      "published_at": "2026-12-20T16:04:39Z",
+      "fetched_at": "2026-12-20T16:00:39Z"
     },
     {
       "id": "icici",
@@ -158,7 +158,7 @@
       "rate_inr_per_hkd": 10.929,
       "fx_margin_pct": 7.338,
       "published_at": "2026-12-18T21:04:43Z",
-      "fetched_at": "2026-12-19T13:01:07Z",
+      "fetched_at": "2026-12-20T16:00:45Z",
       "hkab_selling_hkd_per_100_inr": 9.15
     },
     {
@@ -168,7 +168,7 @@
       "rate_inr_per_hkd": 10.929,
       "fx_margin_pct": 7.338,
       "published_at": "2026-12-18T21:04:43Z",
-      "fetched_at": "2026-12-19T13:01:07Z",
+      "fetched_at": "2026-12-20T16:00:45Z",
       "hkab_selling_hkd_per_100_inr": 9.15
     },
     {

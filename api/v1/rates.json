@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
-  "generated_at": "2026-12-20T15:00:56Z",
-  "source_updated_at": "2026-12-20T15:00:52Z",
+  "generated_at": "2026-12-20T16:00:52Z",
+  "source_updated_at": "2026-12-20T16:00:47Z",
   "mid_market_rate": 11.7945,
   "mid_source": "wise",
   "reference_amounts_hkd": [
@@ -200,40 +200,40 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11680.21,
-          "effective_rate_inr_per_hkd": 11.6802,
+          "net_inr": 11656.86,
+          "effective_rate_inr_per_hkd": 11.6569,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.97
+          "fx_margin_pct": 1.17
         },
         "5000": {
-          "net_inr": 58401.06,
-          "effective_rate_inr_per_hkd": 11.6802,
+          "net_inr": 58284.29,
+          "effective_rate_inr_per_hkd": 11.6569,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.97
+          "fx_margin_pct": 1.17
         },
         "10000": {
-          "net_inr": 116802.11,
-          "effective_rate_inr_per_hkd": 11.6802,
+          "net_inr": 116568.58,
+          "effective_rate_inr_per_hkd": 11.6569,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.97
+          "fx_margin_pct": 1.17
         },
         "25000": {
-          "net_inr": 292005.28,
-          "effective_rate_inr_per_hkd": 11.6802,
+          "net_inr": 291421.45,
+          "effective_rate_inr_per_hkd": 11.6569,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.97
+          "fx_margin_pct": 1.17
         },
         "50000": {
-          "net_inr": 584010.56,
-          "effective_rate_inr_per_hkd": 11.6802,
+          "net_inr": 582842.91,
+          "effective_rate_inr_per_hkd": 11.6569,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.97
+          "fx_margin_pct": 1.17
         },
         "100000": {
-          "net_inr": 1168021.13,
-          "effective_rate_inr_per_hkd": 11.6802,
+          "net_inr": 1165685.82,
+          "effective_rate_inr_per_hkd": 11.6569,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.97
+          "fx_margin_pct": 1.17
         }
       },
       "delivery_label": "2 Hrs",

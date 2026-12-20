@@ -1,26 +1,7 @@
 {
- "updated_at": "2026-12-20T15:00:59Z",
+ "updated_at": "2026-12-20T16:00:55Z",
  "mid_market_rate": 70.937,
  "providers": [
-  {
-   "id": "uob",
-   "name": "UOB",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 40.0,
-     "rate": 69.1111,
-     "received_inr": 66347
-    },
-    "5000": {
-     "fee_sgd": 40.0,
-     "rate": 69.1111,
-     "received_inr": 342791
-    }
-   },
-   "collected_at": "2026-12-20T14:50:14.037707Z"
-  },
   {
    "id": "wise",
    "name": "Wise",
@@ -38,6 +19,25 @@
      "received_inr": 353466
     }
    }
+  },
+  {
+   "id": "ocbc",
+   "name": "OCBC",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 0.0,
+     "rate": 68.7717,
+     "received_inr": 68772
+    },
+    "5000": {
+     "fee_sgd": 0.0,
+     "rate": 68.7717,
+     "received_inr": 343858
+    }
+   },
+   "collected_at": "2026-12-20T14:30:04.367499Z"
   },
   {
    "id": "paypal",
@@ -59,23 +59,23 @@
    "collected_at": "2026-12-20T14:34:20.557069Z"
   },
   {
-   "id": "ocbc",
-   "name": "OCBC",
+   "id": "uob",
+   "name": "UOB",
    "type": "bank",
    "via": "wise-comparison",
    "quotes": {
     "1000": {
-     "fee_sgd": 0.0,
-     "rate": 68.7717,
-     "received_inr": 68772
+     "fee_sgd": 40.0,
+     "rate": 69.1111,
+     "received_inr": 66347
     },
     "5000": {
-     "fee_sgd": 0.0,
-     "rate": 68.7717,
-     "received_inr": 343858
+     "fee_sgd": 40.0,
+     "rate": 69.1111,
+     "received_inr": 342791
     }
    },
-   "collected_at": "2026-12-20T14:30:04.367499Z"
+   "collected_at": "2026-12-20T15:50:14.482757Z"
   },
   {
    "id": "western-union",
@@ -119,13 +119,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 70.3598,
-     "received_inr": 69656
+     "rate": 70.2825,
+     "received_inr": 69580
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 70.3598,
-     "received_inr": 351095
+     "rate": 70.2825,
+     "received_inr": 350710
     }
    }
   }
