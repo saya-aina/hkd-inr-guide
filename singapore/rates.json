@@ -1,25 +1,24 @@
 {
- "updated_at": "2026-12-20T19:06:40Z",
- "mid_market_rate": 70.9502,
+ "updated_at": "2026-12-20T20:01:09Z",
+ "mid_market_rate": 70.9162,
  "providers": [
   {
-   "id": "uob",
-   "name": "UOB",
-   "type": "bank",
-   "via": "wise-comparison",
+   "id": "wise",
+   "name": "Wise",
+   "type": "moneyTransferProvider",
+   "via": "provider",
    "quotes": {
     "1000": {
-     "fee_sgd": 40.0,
-     "rate": 69.1111,
-     "received_inr": 66347
+     "fee_sgd": 4.03,
+     "rate": 70.91,
+     "received_inr": 70624
     },
     "5000": {
-     "fee_sgd": 40.0,
-     "rate": 69.1111,
-     "received_inr": 342791
+     "fee_sgd": 17.18,
+     "rate": 70.9162,
+     "received_inr": 353363
     }
-   },
-   "collected_at": "2026-12-20T18:50:14.900712Z"
+   }
   },
   {
    "id": "ocbc",
@@ -29,16 +28,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 0.0,
-     "rate": 68.7717,
-     "received_inr": 68772
+     "rate": 68.7536,
+     "received_inr": 68754
     },
     "5000": {
      "fee_sgd": 0.0,
-     "rate": 68.7717,
-     "received_inr": 343858
+     "rate": 68.7536,
+     "received_inr": 343768
     }
    },
-   "collected_at": "2026-12-20T18:30:11.875210Z"
+   "collected_at": "2026-12-20T19:30:09.495336Z"
   },
   {
    "id": "paypal",
@@ -47,35 +46,36 @@
    "via": "wise-comparison",
    "quotes": {
     "1000": {
-     "fee_sgd": 6.5,
-     "rate": 67.8089,
-     "received_inr": 67368
+     "fee_sgd": 6.49,
+     "rate": 67.7783,
+     "received_inr": 67338
     },
     "5000": {
-     "fee_sgd": 6.5,
-     "rate": 67.8089,
-     "received_inr": 338604
+     "fee_sgd": 6.49,
+     "rate": 67.7783,
+     "received_inr": 338451
     }
    },
-   "collected_at": "2026-12-20T18:33:34.602648Z"
+   "collected_at": "2026-12-20T19:33:20.982861Z"
   },
   {
-   "id": "wise",
-   "name": "Wise",
-   "type": "moneyTransferProvider",
-   "via": "provider",
+   "id": "uob",
+   "name": "UOB",
+   "type": "bank",
+   "via": "wise-comparison",
    "quotes": {
     "1000": {
-     "fee_sgd": 4.03,
-     "rate": 70.9502,
-     "received_inr": 70664
+     "fee_sgd": 40.0,
+     "rate": 69.0929,
+     "received_inr": 66329
     },
     "5000": {
-     "fee_sgd": 17.18,
-     "rate": 70.9502,
-     "received_inr": 353532
+     "fee_sgd": 40.0,
+     "rate": 69.0929,
+     "received_inr": 342701
     }
-   }
+   },
+   "collected_at": "2026-12-20T19:50:12.695662Z"
   },
   {
    "id": "western-union",
