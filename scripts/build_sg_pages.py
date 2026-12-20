@@ -16,6 +16,7 @@ OUT = ROOT / "singapore"
 SITE = "https://nriremit.com/"
 DATA = json.loads((OUT / "rates.json").read_text(encoding="utf-8"))
 PANDA = "https://pandaremit.sjv.io/yZ1YQB"
+PANDA += ("&" if "?" in PANDA else "?") + "subId1=sg"  # Impact corridor tag; casing matters
 ABS = "https://abs.org.sg/docs/library/paynow-upi-faq-updated---24-nov-2026-v1.pdf?sfvrsn=558bd86f_1"
 DBS = "https://www.dbs.com.sg/personal/digital-banking/paynow/upi"
 MAS = "https://www.mas.gov.sg/regulation/payments/licensing-for-payment-service-providers/types-of-payment-services"
