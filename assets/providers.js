@@ -140,7 +140,7 @@ function effectiveINR(p, hkdIn) {
   if (wOk) { const ref = feeFor(p, wLive.reference_amount_hkd || 10000); const r = ref ? wLive.fee_flat_hkd / ref : 1; if (r >= 0.5 && r <= 2) wScale = r; }
   const flat = iOk ? +(hkd * iLive.fee_pct / 100).toFixed(2) : (scaled ? +(feeFor(p, hkd) * wScale).toFixed(2) : (live.fee_flat_hkd != null ? live.fee_flat_hkd : p.fee_flat_hkd));
   const margin = iOk ? iLive.fx_margin_pct : (p.margin_curve ? marginFor(p, hkd) : (live.fx_margin_pct != null ? live.fx_margin_pct : p.fx_margin_pct));
-  return { net_inr: principalFor(p, hkd, flat) * midRate * (1 - margin / 100), rate: midRate * (1 - margin / 100), flat, margin, live_source: (iOk || wOk) ? "api" : live.source, live_at: iOk ? iLive.fetched_at : (wOk ? wLive.fetched_at : null) };
+  return { net_inr: principalFor(p, hkd, flat) * midRate * (1 - margin / 100), rate: midRate * (1 - margin / 100), flat, margin, live_source: (iOk || wOk) ? "api" : (live.source || "curated"), live_at: iOk ? iLive.fetched_at : (wOk ? wLive.fetched_at : null) };
 }
 
 /* ===== nriremit Score (see methodology.html#score for the published formula) =====

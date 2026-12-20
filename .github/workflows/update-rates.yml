@@ -80,6 +80,9 @@ jobs:
           python3 scripts/build_sg_pages.py
 
       - name: Commit if changed
+        # Runs even when a page-building step above failed, so a bug in a derived page can never again
+        # freeze rates.json for hours. The job still ends red (the failed step), so GitHub still emails.
+        if: ${{ !cancelled() }}
         run: |
           git config user.name  "rates-bot"
           git config user.email "rates-bot@users.noreply.github.com"
@@ -93,4 +96,5 @@ jobs:
 
       - name: Check feed health
         # Runs after the commit so rates.json still updates. A failure here emails the repo owner.
+        if: ${{ !cancelled() }}
         run: python3 scripts/check_rates_health.py
