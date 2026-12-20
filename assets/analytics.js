@@ -20,6 +20,6 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href^='http']");
     if (!a || a.hostname === location.hostname) return;
-    gtag("event", "outbound_click", { link_domain: a.hostname, link_text: (a.textContent || "").trim().slice(0, 60) });
+    gtag("event", "outbound_click", { link_domain: a.hostname, link_text: (a.textContent || "").trim().slice(0, 60), corridor: location.pathname.indexOf("/singapore/") === 0 ? "sg" : "hk" });
   });
 })();
