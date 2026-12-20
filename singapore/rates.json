@@ -1,25 +1,24 @@
 {
- "updated_at": "2026-12-19T22:00:56Z",
+ "updated_at": "2026-12-20T06:34:59Z",
  "mid_market_rate": 70.937,
  "providers": [
   {
-   "id": "uob",
-   "name": "UOB",
-   "type": "bank",
-   "via": "wise-comparison",
+   "id": "wise",
+   "name": "Wise",
+   "type": "moneyTransferProvider",
+   "via": "provider",
    "quotes": {
     "1000": {
-     "fee_sgd": 40.0,
-     "rate": 69.1111,
-     "received_inr": 66347
+     "fee_sgd": 4.03,
+     "rate": 70.937,
+     "received_inr": 70651
     },
     "5000": {
-     "fee_sgd": 40.0,
-     "rate": 69.1111,
-     "received_inr": 342791
+     "fee_sgd": 17.18,
+     "rate": 70.937,
+     "received_inr": 353466
     }
-   },
-   "collected_at": "2026-12-19T21:50:17.306372Z"
+   }
   },
   {
    "id": "ocbc",
@@ -38,26 +37,7 @@
      "received_inr": 343858
     }
    },
-   "collected_at": "2026-12-19T21:30:06.195140Z"
-  },
-  {
-   "id": "hsbc-sg",
-   "name": "HSBC Singapore",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 0.0,
-     "rate": 70.32,
-     "received_inr": 70320
-    },
-    "5000": {
-     "fee_sgd": 0.0,
-     "rate": 70.32,
-     "received_inr": 351600
-    }
-   },
-   "collected_at": "2026-12-18T05:39:38Z"
+   "collected_at": "2026-12-20T06:30:09.754126Z"
   },
   {
    "id": "paypal",
@@ -76,25 +56,26 @@
      "received_inr": 338604
     }
    },
-   "collected_at": "2026-12-19T21:41:36.940649Z"
+   "collected_at": "2026-12-20T06:34:08.820995Z"
   },
   {
-   "id": "wise",
-   "name": "Wise",
-   "type": "moneyTransferProvider",
-   "via": "provider",
+   "id": "uob",
+   "name": "UOB",
+   "type": "bank",
+   "via": "wise-comparison",
    "quotes": {
     "1000": {
-     "fee_sgd": 4.03,
-     "rate": 70.937,
-     "received_inr": 70651
+     "fee_sgd": 40.0,
+     "rate": 69.1111,
+     "received_inr": 66347
     },
     "5000": {
-     "fee_sgd": 17.18,
-     "rate": 70.937,
-     "received_inr": 353466
+     "fee_sgd": 40.0,
+     "rate": 69.1111,
+     "received_inr": 342791
     }
-   }
+   },
+   "collected_at": "2026-12-20T05:50:12.707747Z"
   },
   {
    "id": "western-union",

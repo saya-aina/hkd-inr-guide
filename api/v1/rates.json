@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
-  "generated_at": "2026-12-19T22:00:53Z",
-  "source_updated_at": "2026-12-19T22:00:49Z",
+  "generated_at": "2026-12-20T06:34:54Z",
+  "source_updated_at": "2026-12-20T06:34:50Z",
   "mid_market_rate": 11.7945,
   "mid_source": "wise",
   "reference_amounts_hkd": [
@@ -266,40 +266,40 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11415.07,
-          "effective_rate_inr_per_hkd": 11.4151,
+          "net_inr": 11286.16,
+          "effective_rate_inr_per_hkd": 11.2862,
           "fee_hkd": 60,
-          "fx_margin_pct": 3.22
+          "fx_margin_pct": 4.31
         },
         "5000": {
-          "net_inr": 57075.35,
-          "effective_rate_inr_per_hkd": 11.4151,
+          "net_inr": 56601.81,
+          "effective_rate_inr_per_hkd": 11.3204,
           "fee_hkd": 60,
-          "fx_margin_pct": 3.22
+          "fx_margin_pct": 4.02
         },
         "10000": {
-          "net_inr": 114150.71,
-          "effective_rate_inr_per_hkd": 11.4151,
+          "net_inr": 113640.01,
+          "effective_rate_inr_per_hkd": 11.364,
           "fee_hkd": 60,
-          "fx_margin_pct": 3.22
+          "fx_margin_pct": 3.65
         },
         "25000": {
-          "net_inr": 286225.98,
-          "effective_rate_inr_per_hkd": 11.449,
+          "net_inr": 284630.77,
+          "effective_rate_inr_per_hkd": 11.3852,
           "fee_hkd": 60,
-          "fx_margin_pct": 2.93
+          "fx_margin_pct": 3.47
         },
         "50000": {
-          "net_inr": 575282.63,
-          "effective_rate_inr_per_hkd": 11.5057,
+          "net_inr": 571089.69,
+          "effective_rate_inr_per_hkd": 11.4218,
           "fee_hkd": 0,
-          "fx_margin_pct": 2.45
+          "fx_margin_pct": 3.16
         },
         "100000": {
-          "net_inr": 1150565.27,
-          "effective_rate_inr_per_hkd": 11.5057,
+          "net_inr": 1142179.38,
+          "effective_rate_inr_per_hkd": 11.4218,
           "fee_hkd": 0,
-          "fx_margin_pct": 2.45
+          "fx_margin_pct": 3.16
         }
       },
       "delivery_label": "1–2 Days",
@@ -319,11 +319,11 @@
         "licence_no": "12-08-00582",
         "regulator": "C&ED MSO"
       },
-      "nriremit_score": 4.8,
+      "nriremit_score": 4.5,
       "checked": true,
       "last_verified": "2026-11-18",
       "service_notice": null,
-      "live_source": "api",
+      "live_source": "curated",
       "profile_url": "https://nriremit.com/remittance.html?provider=ofx"
     },
     {
