@@ -1,25 +1,7 @@
 {
- "updated_at": "2026-12-20T06:34:59Z",
+ "updated_at": "2026-12-20T07:00:57Z",
  "mid_market_rate": 70.937,
  "providers": [
-  {
-   "id": "wise",
-   "name": "Wise",
-   "type": "moneyTransferProvider",
-   "via": "provider",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 4.03,
-     "rate": 70.937,
-     "received_inr": 70651
-    },
-    "5000": {
-     "fee_sgd": 17.18,
-     "rate": 70.937,
-     "received_inr": 353466
-    }
-   }
-  },
   {
    "id": "ocbc",
    "name": "OCBC",
@@ -59,6 +41,24 @@
    "collected_at": "2026-12-20T06:34:08.820995Z"
   },
   {
+   "id": "wise",
+   "name": "Wise",
+   "type": "moneyTransferProvider",
+   "via": "provider",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 4.03,
+     "rate": 70.937,
+     "received_inr": 70651
+    },
+    "5000": {
+     "fee_sgd": 17.18,
+     "rate": 70.937,
+     "received_inr": 353466
+    }
+   }
+  },
+  {
    "id": "uob",
    "name": "UOB",
    "type": "bank",
@@ -75,7 +75,7 @@
      "received_inr": 342791
     }
    },
-   "collected_at": "2026-12-20T05:50:12.707747Z"
+   "collected_at": "2026-12-20T06:50:16.237126Z"
   },
   {
    "id": "western-union",
