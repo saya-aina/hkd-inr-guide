@@ -9,8 +9,8 @@
     "data_note": "MoneyGram has no public rate feed we can read. Its figures are checked by hand against its own quote page and refreshed on the date shown, not live every hour.",
     "suits": "A single large transfer (its HK$1.5 million per-transfer cap is the highest we track), an NRE-account transfer that needs an eFIRC, or a weekend transfer.",
     "not_suits": "Anyone who wants the tightest exchange-rate margin: several fintechs show a lower margin on the same day.",
-    "related": ["instarem-vs-moneygram-hkd-inr.html", "wirebarley-vs-moneygram-hkd-inr.html"],
-    "source": "rates.json (curated), methodology.html, instarem-vs-moneygram-hkd-inr.html, wirebarley-vs-moneygram-hkd-inr.html"
+    "related": ["wirebarley-vs-moneygram-hkd-inr.html"],
+    "source": "rates.json (curated), methodology.html, wirebarley-vs-moneygram-hkd-inr.html"
   },
   "wu": {
     "slug": "western-union-hkd-to-inr.html",
@@ -21,7 +21,7 @@
     "data_note": "Every Western Union quote we have captured on this corridor has been a new-customer promotional price, so treat the figures as indicative, not what a second transfer costs.",
     "suits": "A small transfer under its HK$15,000 cap where the recipient wants cash pickup rather than a bank credit.",
     "not_suits": "Anything above HK$15,000: the cap is the lowest we track, so it cannot carry the transfer.",
-    "related": ["wise-vs-western-union-hkd-inr.html", "instarem-vs-western-union-hkd-inr.html", "panda-remit-vs-western-union-hkd-inr.html"],
+    "related": ["wise-vs-western-union-hkd-inr.html", "panda-remit-vs-western-union-hkd-inr.html"],
     "source": "rates.json, wise-vs-western-union-hkd-inr.html, panda-remit-vs-western-union-hkd-inr.html, methodology.html"
   },
   "ofx": {

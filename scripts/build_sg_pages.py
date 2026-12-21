@@ -143,7 +143,6 @@ def rates_page():
   <li>This is a new page. We have not hand-checked these figures, so we do not name a winner.</li>
   <li>Not every provider is listed. DBS, Remitly and MoneyGram are among those missing.</li>
   <li>We have not confirmed that each provider listed accepts every Singapore resident.</li>
-  <li>Instarem is left out while its <a href="/rates-instarem-hkd-inr-today.html">service is down</a>.</li>
   <li>Payment method can change the price. Card payments usually cost more than bank transfer or PayNow.</li>
 </ul>
 <p>Sending S$1,000 or less? Read about <a href="/singapore/upi-paynow.html">sending directly to a UPI ID with PayNow</a>.</p>"""

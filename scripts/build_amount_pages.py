@@ -114,14 +114,6 @@ def wise_inner():
             f"<table><tr><th>You send</th><th>Recipient gets</th><th>Fee</th><th>FX margin</th></tr>\n{rows}</table>"
             f'<p><a href="providers.html">All provider reviews</a> · <a href="compare.html">Head-to-head comparisons</a></p>')
 
-def instarem_inner():
-    i = next(p for p in PROV if p["id"] == "instarem")
-    q = i["quotes"]["10000"]
-    return (f"<p><strong>Service notice ({when(AS_OF)}):</strong> {e(i['service_notice'])}</p>"
-            f"<p>Before the outage, the figures we last tracked for HK$10,000 were about {inr(q['net_inr'])} received, fee HK${q['fee_hkd']:g}, margin {q['fx_margin_pct']:g}%. "
-            "These are historical and not a current quote: do not rely on them to plan a transfer. See other options on the "
-            '<a href="providers.html">provider reviews</a> or the <a href="remittance.html">live comparison</a>.</p>')
-
 PAGES = {
     "rates-hkd-to-inr-10000.html": lambda: range_inner([5000, 10000]),
     "rates-hkd-to-inr-50000.html": lambda: range_inner([25000, 50000]),
@@ -130,7 +122,6 @@ PAGES = {
     "best-fastest-hkd-to-inr-today.html": lambda: amount_inner(10000, order=lambda x: (x[0]["delivery_minutes"], -x[1]["net_inr"])),
     "best-for-nre-today.html": lambda: amount_inner(10000, flag="nre", label=" that route to an NRE account"),
     "rates-wise-hkd-inr-today.html": wise_inner,
-    "rates-instarem-hkd-inr-today.html": instarem_inner,
 }
 CONT = re.compile(r'(<div id="(?:rankTable|provTable)">)(?:Loading live rates…|<!-- STATIC_RANK_START -->.*?<!-- STATIC_RANK_END -->)(</div>)', re.S)
 TS = re.compile(r'(<p class="updated" id="tsLine">)[^<]*(</p>)')

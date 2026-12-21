@@ -169,7 +169,7 @@ def provider_page(pid):
   <tr><td>Hong Kong licence</td><td>{lic_cell}</td></tr>
   <tr><td>Data status</td><td>{e(f['data_note'])}</td></tr>
 </table>
-<p style="font-size:.92em;color:var(--muted)">Want a different amount? <a href="remittance.html?amount=10000&provider={pid}">See {e(f['name'])} against all 16 providers live</a>.</p>
+<p style="font-size:.92em;color:var(--muted)">Want a different amount? <a href="remittance.html?amount=10000&provider={pid}">See {e(f['name'])} against all 15 providers live</a>.</p>
 
 <h2 id="who-for">Who {e(f['name'])} suits</h2>
 <p>{e(f['suits'])}</p>
@@ -195,7 +195,7 @@ def provider_page(pid):
 {other_links}
 <li><a href="providers.html">All provider reviews</a></li>
 <li><a href="compare.html">All head-to-head comparisons</a></li>
-<li><a href="remittance.html">Compare all 16 providers live</a></li>
+<li><a href="remittance.html">Compare all 15 providers live</a></li>
 </ul>'''
     name = f["name"]
     faqs = [
@@ -217,16 +217,16 @@ def provider_page(pid):
 
 VS = [
     ("wise-vs-ofx-hkd-inr.html", "Wise vs OFX"), ("wise-vs-western-union-hkd-inr.html", "Wise vs Western Union"),
-    ("wise-vs-instarem-hkd-inr.html", "Wise vs Instarem"), ("wise-vs-hsbc-hk-hkd-inr.html", "Wise vs HSBC Hong Kong"),
-    ("wise-vs-hdfc-bank-hkd-inr.html", "Wise vs HDFC Bank"), ("instarem-vs-western-union-hkd-inr.html", "Instarem vs Western Union"),
-    ("instarem-vs-moneygram-hkd-inr.html", "Instarem vs MoneyGram"), ("wirebarley-vs-moneygram-hkd-inr.html", "WireBarley vs MoneyGram"),
+    ("wise-vs-hsbc-hk-hkd-inr.html", "Wise vs HSBC Hong Kong"),
+    ("wise-vs-hdfc-bank-hkd-inr.html", "Wise vs HDFC Bank"),
+    ("wirebarley-vs-moneygram-hkd-inr.html", "WireBarley vs MoneyGram"),
     ("panda-remit-vs-western-union-hkd-inr.html", "Panda Remit vs Western Union"),
     ("wise-vs-moneygram-hkd-inr.html", "Wise vs MoneyGram"), ("wise-vs-wirebarley-hkd-inr.html", "Wise vs WireBarley"),
     ("wise-vs-currencyfair-hkd-inr.html", "Wise vs CurrencyFair"), ("moneygram-vs-western-union-hkd-inr.html", "MoneyGram vs Western Union"),
     ("banks-vs-fintechs-hkd-inr.html", "Banks vs fintechs"),
 ]
 OTHER_REVIEWS = [
-    ("rates-wise-hkd-inr-today.html", "Wise: HKD to INR today"), ("rates-instarem-hkd-inr-today.html", "Instarem: HKD to INR today (service outage)"),
+    ("rates-wise-hkd-inr-today.html", "Wise: HKD to INR today"),
     ("panda-remit-review.html", "Panda Remit review"), ("idfc-first-remitfirst2india.html", "IDFC FIRST RemitFirst2India (bank route)"),
 ]
 
@@ -251,7 +251,7 @@ def providers_hub():
 <ul>{"".join(f'<li><a href="{b["slug"]}">{e(b["name"])}</a>: {e(b["kind"])}</li>' for b in banks.values())}<li><a href="banks-vs-fintechs-hkd-inr.html">All bank routes vs fintechs</a></li></ul>
 <h2 id="more">More provider reviews and routes</h2>
 <ul>{rev}
-<li><a href="remittance.html">Compare all 16 providers live</a></li>
+<li><a href="remittance.html">Compare all 15 providers live</a></li>
 <li><a href="compare.html">Head-to-head comparisons</a></li>
 <li><a href="nre-from-hk.html">Sending to an NRE account from Hong Kong</a></li></ul>'''
     return page("providers.html", "HKD to INR Provider Reviews: Fees, Limits & Rates", f"Independent reviews of money-transfer providers for Hong Kong to India: dated rates, fees, limits, NRE and eFIRC support, ranked on {fmt_date(AS_OF)}.",
@@ -273,7 +273,7 @@ def compare_hub():
 <li><a href="rates-hkd-to-inr-10000.html">HK$5,000–10,000 to INR</a></li>
 <li><a href="rates-hkd-to-inr-50000.html">HK$25,000–50,000 to INR</a></li>
 <li><a href="rates-hkd-to-inr-100000.html">HK$100,000 to INR</a></li></ul>'''
-    return page("compare.html", "Compare HKD to INR Providers Head to Head", "Side-by-side comparisons of money-transfer providers for Hong Kong to India: Wise, OFX, Western Union, Instarem, MoneyGram, WireBarley and more.",
+    return page("compare.html", "Compare HKD to INR Providers Head to Head", "Side-by-side comparisons of money-transfer providers for Hong Kong to India: Wise, OFX, Western Union, MoneyGram, WireBarley and more.",
                 "Compare", "Head-to-head HKD to INR provider comparisons",
                 "Pick two providers and see fee, margin, limit and speed side by side, dated.", body, [],
                 [("Home", ""), ("Compare", "compare.html")], "2026-12-13", AS_OF)
@@ -324,7 +324,7 @@ def bank_page(pid):
 {"".join(f'<li><a href="{banks[k]["slug"]}">{e(banks[k]["name"])}</a></li>' for k in others)}
 <li><a href="banks-vs-fintechs-hkd-inr.html">Banks vs fintechs: HKD to INR</a></li>
 <li><a href="providers.html">All provider reviews</a></li><li><a href="compare.html">Head-to-head comparisons</a></li>
-<li><a href="remittance.html">Compare all 16 providers live</a></li>
+<li><a href="remittance.html">Compare all 15 providers live</a></li>
 </ul>'''
     n = f["name"]
     faqs = [
@@ -383,7 +383,7 @@ def vs_page(slug):
 <h2>More comparisons</h2>
 <ul><li><a href="{fb['slug']}">{e(nb)}: HKD to INR review</a></li>
 {f'<li><a href="{fa["slug"]}">{e(na)}: HKD to INR review</a></li>' if fa else '<li><a href="rates-wise-hkd-inr-today.html">Wise: HKD to INR today</a></li>'}
-<li><a href="compare.html">All head-to-head comparisons</a></li><li><a href="providers.html">All provider reviews</a></li><li><a href="remittance.html">Compare all 16 providers live</a></li></ul>'''
+<li><a href="compare.html">All head-to-head comparisons</a></li><li><a href="providers.html">All provider reviews</a></li><li><a href="remittance.html">Compare all 15 providers live</a></li></ul>'''
     hi10, d10, p10 = gap_text(a_id, b_id, 10000)
     faqs = [
         (f"Is {na} or {nb} cheaper for HK$10,000 to India?", f"On {fmt_date(AS_OF)}, {P[hi10]['name']} gives about {inr(d10)} more rupees ({p10:.1f}%) on our indicative figures. Confirm on each provider's own quote page."),
@@ -415,7 +415,7 @@ def banks_vs_fintechs():
 <p>HSBC and DBS are estimated from the Hong Kong Association of Banks reference rate, so they share one figure. Treat them as a ballpark.</p>
 <h2 id="when">When a bank still makes sense</h2>
 <p>A very large single transfer, an existing relationship where you can ask a relationship manager for a better rate, or iAM Smart onboarding with a bank you already use. For a routine transfer the fintech route usually leaves more rupees in the account. See the <a href="corridor-cost-report.html">corridor cost report</a> for the measured gap.</p>
-<h2>Related</h2><ul><li><a href="providers.html">All provider reviews</a></li><li><a href="compare.html">Head-to-head comparisons</a></li><li><a href="remittance.html">Compare all 16 providers live</a></li><li><a href="nre-from-hk.html">NRE account from Hong Kong</a></li><li><a href="firc-hong-kong.html">FIRC guide</a></li></ul>
+<h2>Related</h2><ul><li><a href="providers.html">All provider reviews</a></li><li><a href="compare.html">Head-to-head comparisons</a></li><li><a href="remittance.html">Compare all 15 providers live</a></li><li><a href="nre-from-hk.html">NRE account from Hong Kong</a></li><li><a href="firc-hong-kong.html">FIRC guide</a></li></ul>
 <div class="callout"><strong>Disclosure:</strong> nriremit is independent and does not accept payment to change a ranking. Figures are indicative and not financial advice.</div>'''
     return page("banks-vs-fintechs-hkd-inr.html", "Banks vs Fintechs: HKD to INR Remittance Compared", f"Bank routes vs Wise and other fintechs for Hong Kong to India: HK$10,000 gap about {inr(wq - avg)} on {fmt_date(AS_OF)}.",
                 "Banks vs fintechs", "Banks vs fintechs: who gives more rupees from Hong Kong?", "Every bank route we track against Wise, on one dated table.",

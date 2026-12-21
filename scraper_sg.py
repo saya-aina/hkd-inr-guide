@@ -3,7 +3,7 @@
 
 Same public endpoints as scraper.py, asked for SGD. Every figure is put on one basis:
 the sender pays S$X in total, so received = (X - fee) * rate.
-Instarem (service outage) and MoneyGram (affiliate content approval pending) are left out.
+Instarem (closing its consumer business on 31 Jan 2027) and MoneyGram (affiliate content approval pending) are left out.
 """
 import datetime as dt
 import json

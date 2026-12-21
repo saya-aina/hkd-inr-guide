@@ -26,7 +26,7 @@ OUT_PATH = Path("rates.json")
 # A wise-comparison fallback quote older than this is treated as not live,
 # regardless of how recently we fetched it (fetched_at tracks when WE asked,
 # not when the underlying quote last changed). Added 8 Dec 2026 after
-# Instarem's fallback quote was found silently stuck at 2 Dec for 6+ days
+# a fallback quote (Instarem's, since removed) was found silently stuck at 2 Dec for 6+ days
 # while fetched_at kept refreshing hourly — see check_rates_health.py.
 MAX_QUOTE_AGE_H = 48
 
@@ -149,92 +149,7 @@ def fetch_wise_quote(mid: float) -> dict[str, Any] | None:
         return None
 
 
-# ---------------------------------------------------------------------------
-# Instarem public retail API (shared by Instarem's partnerships team, 17 Nov 2026)
-# ---------------------------------------------------------------------------
-
-PAUSED_PROVIDERS = {"instarem"}  # feeds that are switched off on purpose (see main())
-INSTAREM_BASE = "https://www.instarem.com/api/v1/public"
 UA = {"User-Agent": "hkd-inr-comparison/1.0 (informational directory)"}
-
-
-def fetch_instarem_quote(mid: float) -> dict[str, Any] | None:
-    """
-    Two calls: payment-method (to find the bank-transfer key), then
-    computed-value for HKD 10,000. Uses the REGULAR (non-promo) fee percent, and
-    derives the FX margin against the mid-market rate. Returns None on any
-    surprise so the site falls back to its curated figures.
-    """
-    try:
-        r = requests.get(
-            f"{INSTAREM_BASE}/payment-method/fee",
-            params={
-                "source_currency": "HKD",
-                "source_amount": AMOUNT_HKD,
-                "destination_currency": "INR",
-            },
-            timeout=TIMEOUT, headers=UA,
-        )
-        r.raise_for_status()
-        methods = (r.json() or {}).get("data") or []
-        bank = next(
-            (m for m in methods
-             if not m.get("is_pg") and "bank" in (m.get("text") or "").lower()),
-            None,
-        ) or next((m for m in methods if not m.get("is_pg")), None)
-        if not bank or bank.get("key") is None:
-            print("[instarem] no bank-transfer payment method found", file=sys.stderr)
-            return None
-
-        r = requests.get(
-            f"{INSTAREM_BASE}/transaction/computed-value",
-            params={
-                "device": "web",
-                "source_currency": "HKD",
-                "destination_currency": "INR",
-                "instarem_bank_account_id": bank["key"],
-                "source_amount": AMOUNT_HKD,
-            },
-            timeout=TIMEOUT, headers=UA,
-        )
-        r.raise_for_status()
-        data = (r.json() or {}).get("data") or {}
-        cfg = data.get("transaction_config") or {}
-        fx = data.get("instarem_fx_rate") or data.get("fx_rate") or cfg.get("fx_rate")
-        fee_pct = cfg.get("regular_total_fee_percent")
-        if fee_pct is None:
-            fee_pct = cfg.get("total_fee_percent")
-        if not fx or fee_pct is None:
-            print("[instarem] fx_rate or fee percent missing", file=sys.stderr)
-            return None
-        fx, fee_pct = float(fx), float(fee_pct)
-        margin = (1 - fx / mid) * 100
-        # Sanity bounds: a bad parse should never reach the site.
-        if not (0 <= fee_pct <= 3) or not (-0.5 <= margin <= 3):
-            print(f"[instarem] implausible fee {fee_pct}% or margin {margin:.2f}%", file=sys.stderr)
-            return None
-        out = {
-            "fee_pct": round(fee_pct, 3),
-            "fx_margin_pct": round(max(margin, 0.0), 3),
-            "reference_amount_hkd": AMOUNT_HKD,
-            "source": "api",
-            "fetched_at": iso_now(),
-        }
-        # First-transfer offer: shown beside the regular price, never as the ranked figure
-        # (agreed with Instarem, 24-25 Nov 2026).
-        promo = cfg.get("total_fee_percent")
-        print(f"[instarem] regular fee {fee_pct}% / current total_fee_percent {promo}", file=sys.stderr)
-        try:
-            promo = float(promo) if promo is not None else None
-        except (TypeError, ValueError):
-            promo = None
-        if promo is not None and 0 <= promo < fee_pct - 0.001:
-            out["promo_fee_pct"] = round(promo, 3)
-        return out
-    except Exception as e:
-        print(f"[instarem] failed: {e}", file=sys.stderr)
-        return None
-
 
 
 # ---------------------------------------------------------------------------
@@ -244,13 +159,10 @@ def fetch_instarem_quote(mid: float) -> dict[str, Any] | None:
 COMPARE_AMOUNTS = (1_000, 10_000, 50_000)
 
 # site provider id -> aliases the comparison endpoint uses. For HKD to INR the
-# endpoint lists only Wise, Instarem and OFX (checked 27 Nov 2026).
-# Instarem is included as a fallback source (see main()): Instarem's own public
-# API started 403-ing bot/CI traffic around 5 Dec 2026, so this comparison
-# endpoint is what keeps its quote from going stale when the direct call fails.
+# endpoint lists only Wise and OFX (checked 27 Nov 2026; Instarem was removed
+# in Dec 2026 when it announced it would close its consumer business).
 COMPARE_ALIASES = {
     "ofx": ("ofx",),
-    "instarem": ("instarem",),
 }
 
 
@@ -747,7 +659,7 @@ def board_cached_or_fetch(key: str, fn, mid: float, prev: dict[str, dict[str, An
 CURATED_ONLY = [
     "mg",
     "wirebarley",  # no public rate feed (its rate call only answers its own app); checked by hand
-]  # must match PROVIDERS in assets/providers.js (16 in total with the four live ones)
+]  # must match PROVIDERS in assets/providers.js (15 in total)
 
 
 # ---------------------------------------------------------------------------
@@ -787,30 +699,9 @@ def main() -> int:
             {"id": "wise", "source": "unavailable", "fetched_at": iso_now()}
         )
 
-    # Instarem's own public API has started 403-ing (bot/CI blocking on their
-    # end, not a bug here); fall back to its row in Wise's public comparison
-    # endpoint before giving up, so the site isn't left serving a stale quote
-    # for days whenever the direct call is blocked.
     live_more = fetch_comparison_providers()
 
-    # Instarem is paused (platform offline since 8 Dec 2026, no return date): do not call its API,
-    # and report it as unavailable. Remove "instarem" from PAUSED_PROVIDERS to resume the feed, and
-    # add it back to LIVE in scripts/check_rates_health.py.
-    inst = None if "instarem" in PAUSED_PROVIDERS else fetch_instarem_quote(mid)
-    if "instarem" in PAUSED_PROVIDERS:
-        print("[instarem] paused: skipping fetch", file=sys.stderr)
-        providers.append({"id": "instarem", "source": "unavailable", "paused": True, "fetched_at": iso_now()})
-    elif inst:
-        providers.append({"id": "instarem", **inst})
-    elif "instarem" in live_more:
-        print("[instarem] direct API failed; using Wise-comparison fallback", file=sys.stderr)
-        providers.append({"id": "instarem", **live_more["instarem"]})
-    else:
-        providers.append({"id": "instarem", "source": "unavailable", "fetched_at": iso_now()})
-
     for pid in COMPARE_ALIASES:
-        if pid == "instarem":
-            continue  # handled above, with the direct-API attempt first
         providers.append(
             {"id": pid, **live_more[pid]} if pid in live_more
             else {"id": pid, "source": "unavailable", "fetched_at": iso_now()}
@@ -888,7 +779,7 @@ def main() -> int:
     }
 
     OUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {OUT_PATH} - mid={mid:.4f} - wise={'ok' if wise else 'failed'} - instarem={'ok' if inst else 'failed'} - more={sorted(live_more)}")
+    print(f"Wrote {OUT_PATH} - mid={mid:.4f} - wise={'ok' if wise else 'failed'} - more={sorted(live_more)}")
     return 0
 
 
