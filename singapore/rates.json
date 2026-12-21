@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-21T14:00:54Z",
- "mid_market_rate": 70.9964,
+ "updated_at": "2026-12-21T15:01:11Z",
+ "mid_market_rate": 71.014,
  "providers": [
   {
    "id": "uob",
@@ -10,72 +10,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 40.0,
-     "rate": 69.1206,
-     "received_inr": 66356
+     "rate": 69.1767,
+     "received_inr": 66410
     },
     "5000": {
      "fee_sgd": 40.0,
-     "rate": 69.1206,
-     "received_inr": 342838
+     "rate": 69.1767,
+     "received_inr": 343116
     }
    },
-   "collected_at": "2026-12-21T13:50:14.466367Z"
-  },
-  {
-   "id": "paypal",
-   "name": "PayPal",
-   "type": "moneyTransferProvider",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 6.5,
-     "rate": 67.7972,
-     "received_inr": 67357
-    },
-    "5000": {
-     "fee_sgd": 6.5,
-     "rate": 67.7972,
-     "received_inr": 338546
-    }
-   },
-   "collected_at": "2026-12-21T13:44:35.090095Z"
-  },
-  {
-   "id": "ofx",
-   "name": "OFX",
-   "type": "moneyTransferProvider",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 15.0,
-     "rate": 68.7748,
-     "received_inr": 67743
-    },
-    "5000": {
-     "fee_sgd": 15.0,
-     "rate": 68.7748,
-     "received_inr": 342842
-    }
-   },
-   "collected_at": "2026-12-21T08:38:04.923707Z"
-  },
-  {
-   "id": "wise",
-   "name": "Wise",
-   "type": "moneyTransferProvider",
-   "via": "provider",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 4.03,
-     "rate": 70.9964,
-     "received_inr": 70710
-    },
-    "5000": {
-     "fee_sgd": 17.18,
-     "rate": 70.9964,
-     "received_inr": 353762
-    }
-   }
+   "collected_at": "2026-12-21T14:50:14.712160Z"
   },
   {
    "id": "western-union",
@@ -95,6 +39,44 @@
    }
   },
   {
+   "id": "paypal",
+   "name": "PayPal",
+   "type": "moneyTransferProvider",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 6.49,
+     "rate": 67.793,
+     "received_inr": 67353
+    },
+    "5000": {
+     "fee_sgd": 6.49,
+     "rate": 67.793,
+     "received_inr": 338525
+    }
+   },
+   "collected_at": "2026-12-21T14:30:46.540443Z"
+  },
+  {
+   "id": "ofx",
+   "name": "OFX",
+   "type": "moneyTransferProvider",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 15.0,
+     "rate": 68.8306,
+     "received_inr": 67798
+    },
+    "5000": {
+     "fee_sgd": 15.0,
+     "rate": 68.8306,
+     "received_inr": 343121
+    }
+   },
+   "collected_at": "2026-12-21T08:38:04.923707Z"
+  },
+  {
    "id": "ocbc",
    "name": "OCBC",
    "type": "bank",
@@ -102,16 +84,34 @@
    "quotes": {
     "1000": {
      "fee_sgd": 0.0,
-     "rate": 68.9542,
-     "received_inr": 68954
+     "rate": 69.0102,
+     "received_inr": 69010
     },
     "5000": {
      "fee_sgd": 0.0,
-     "rate": 68.9542,
-     "received_inr": 344771
+     "rate": 69.0102,
+     "received_inr": 345051
     }
    },
-   "collected_at": "2026-12-21T13:30:05.983664Z"
+   "collected_at": "2026-12-21T14:30:03.359214Z"
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "type": "moneyTransferProvider",
+   "via": "provider",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 4.03,
+     "rate": 71.014,
+     "received_inr": 70728
+    },
+    "5000": {
+     "fee_sgd": 17.18,
+     "rate": 71.014,
+     "received_inr": 353850
+    }
+   }
   },
   {
    "id": "currencyfair",
@@ -120,13 +120,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 1.7,
-     "rate": 70.506,
-     "received_inr": 70386
+     "rate": 70.516,
+     "received_inr": 70396
     },
     "5000": {
      "fee_sgd": 1.7,
-     "rate": 70.506,
-     "received_inr": 352410
+     "rate": 70.516,
+     "received_inr": 352460
     }
    }
   },
@@ -138,13 +138,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 70.8437,
-     "received_inr": 70135
+     "rate": 70.8764,
+     "received_inr": 70168
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 70.8437,
-     "received_inr": 353510
+     "rate": 70.8764,
+     "received_inr": 353673
     }
    }
   }
