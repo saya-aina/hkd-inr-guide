@@ -1,25 +1,7 @@
 {
- "updated_at": "2026-12-21T10:01:11Z",
- "mid_market_rate": 70.9588,
+ "updated_at": "2026-12-21T11:00:58Z",
+ "mid_market_rate": 70.9803,
  "providers": [
-  {
-   "id": "wise",
-   "name": "Wise",
-   "type": "moneyTransferProvider",
-   "via": "provider",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 4.03,
-     "rate": 70.9542,
-     "received_inr": 70668
-    },
-    "5000": {
-     "fee_sgd": 17.18,
-     "rate": 70.9588,
-     "received_inr": 353575
-    }
-   }
-  },
   {
    "id": "ocbc",
    "name": "OCBC",
@@ -28,54 +10,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 0.0,
-     "rate": 68.853,
-     "received_inr": 68853
+     "rate": 68.8747,
+     "received_inr": 68875
     },
     "5000": {
      "fee_sgd": 0.0,
-     "rate": 68.853,
-     "received_inr": 344265
+     "rate": 68.8747,
+     "received_inr": 344373
     }
    },
-   "collected_at": "2026-12-21T09:30:07.352116Z"
-  },
-  {
-   "id": "paypal",
-   "name": "PayPal",
-   "type": "moneyTransferProvider",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 6.5,
-     "rate": 67.8294,
-     "received_inr": 67389
-    },
-    "5000": {
-     "fee_sgd": 6.5,
-     "rate": 67.8294,
-     "received_inr": 338706
-    }
-   },
-   "collected_at": "2026-12-21T09:33:50.801253Z"
-  },
-  {
-   "id": "ofx",
-   "name": "OFX",
-   "type": "moneyTransferProvider",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 15.0,
-     "rate": 68.7901,
-     "received_inr": 67758
-    },
-    "5000": {
-     "fee_sgd": 15.0,
-     "rate": 68.7901,
-     "received_inr": 342919
-    }
-   },
-   "collected_at": "2026-12-21T08:38:04.923707Z"
+   "collected_at": "2026-12-21T10:30:05.465422Z"
   },
   {
    "id": "western-union",
@@ -95,6 +39,62 @@
    }
   },
   {
+   "id": "paypal",
+   "name": "PayPal",
+   "type": "moneyTransferProvider",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 6.5,
+     "rate": 67.8025,
+     "received_inr": 67362
+    },
+    "5000": {
+     "fee_sgd": 6.5,
+     "rate": 67.8025,
+     "received_inr": 338572
+    }
+   },
+   "collected_at": "2026-12-21T10:36:49.165090Z"
+  },
+  {
+   "id": "ofx",
+   "name": "OFX",
+   "type": "moneyTransferProvider",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 15.0,
+     "rate": 68.7752,
+     "received_inr": 67744
+    },
+    "5000": {
+     "fee_sgd": 15.0,
+     "rate": 68.7752,
+     "received_inr": 342844
+    }
+   },
+   "collected_at": "2026-12-21T08:38:04.923707Z"
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "type": "moneyTransferProvider",
+   "via": "provider",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 4.03,
+     "rate": 70.981,
+     "received_inr": 70695
+    },
+    "5000": {
+     "fee_sgd": 17.18,
+     "rate": 70.9803,
+     "received_inr": 353682
+    }
+   }
+  },
+  {
    "id": "uob",
    "name": "UOB",
    "type": "bank",
@@ -102,16 +102,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 40.0,
-     "rate": 69.136,
-     "received_inr": 66371
+     "rate": 69.121,
+     "received_inr": 66356
     },
     "5000": {
      "fee_sgd": 40.0,
-     "rate": 69.136,
-     "received_inr": 342914
+     "rate": 69.121,
+     "received_inr": 342840
     }
    },
-   "collected_at": "2026-12-21T09:50:16.869600Z"
+   "collected_at": "2026-12-21T10:50:15.107058Z"
   },
   {
    "id": "currencyfair",
@@ -120,13 +120,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 1.7,
-     "rate": 70.486,
-     "received_inr": 70366
+     "rate": 70.496,
+     "received_inr": 70376
     },
     "5000": {
      "fee_sgd": 1.7,
-     "rate": 70.486,
-     "received_inr": 352310
+     "rate": 70.496,
+     "received_inr": 352360
     }
    }
   },
@@ -138,13 +138,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 70.8165,
-     "received_inr": 70108
+     "rate": 70.8546,
+     "received_inr": 70146
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 70.8165,
-     "received_inr": 353374
+     "rate": 70.8546,
+     "received_inr": 353564
     }
    }
   }
