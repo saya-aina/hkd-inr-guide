@@ -20,7 +20,7 @@ dropped back to the curated figure.
 """
 import json, sys, datetime as dt
 
-PAUSED = ["instarem"]  # feed switched off on purpose (platform offline since 8 Dec 2026); re-add to LIVE to resume
+PAUSED = []  # feeds switched off on purpose
 LIVE = ["wise", "ofx", "wu", "currencyfair"]
 LIVE_WARN = ["panda"]  # promo-only; warn if missing
 BOARD = ["icici", "axisremit", "hdfc", "kotak", "hsbc", "dbs"]  # daily bank board rates
@@ -65,7 +65,7 @@ for pid in LIVE:
         stale.append("%s live quote is %.1f h old (limit %d h)" % (pid, age, MAX_AGE_H))
     # A provider sourced via Wise's comparison endpoint (not its own API) can have
     # a fresh fetched_at every hour while the underlying quote itself is frozen —
-    # that's exactly what let Instarem's 2 Dec quote pass as "live" for 6+ days
+    # that's exactly what let a provider's stale 2 Dec quote pass as "live" for 6+ days
     # (caught 8 Dec, see scraper.py MAX_QUOTE_AGE_H). Check the quote's own age too.
     if p.get("via") == "wise-comparison" and p.get("quote_collected_at"):
         try:

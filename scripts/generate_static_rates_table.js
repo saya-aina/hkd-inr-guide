@@ -27,7 +27,7 @@ const TARGET = path.join(ROOT, "remittance.html");
 const START = "<!-- STATIC_RATES_TABLE_START -->";
 const END = "<!-- STATIC_RATES_TABLE_END -->";
 const REFERENCE_HKD = 10000;
-const PROVIDER_PAGES = {wise:"rates-wise-hkd-inr-today.html",instarem:"rates-instarem-hkd-inr-today.html",wu:"western-union-hkd-to-inr.html",ofx:"ofx-hkd-to-inr.html",mg:"moneygram-hkd-to-inr.html",wirebarley:"wirebarley-hkd-to-inr.html",currencyfair:"currencyfair-hkd-to-inr.html",panda:"panda-remit-review.html",hsbc:"hsbc-hk-to-india-remittance.html",hdfc:"hdfc-remitnow-hong-kong.html",federalbank:"federal-bank-nri-remittance-hong-kong.html"};
+const PROVIDER_PAGES = {wise:"rates-wise-hkd-inr-today.html",wu:"western-union-hkd-to-inr.html",ofx:"ofx-hkd-to-inr.html",mg:"moneygram-hkd-to-inr.html",wirebarley:"wirebarley-hkd-to-inr.html",currencyfair:"currencyfair-hkd-to-inr.html",panda:"panda-remit-review.html",hsbc:"hsbc-hk-to-india-remittance.html",hdfc:"hdfc-remitnow-hong-kong.html",federalbank:"federal-bank-nri-remittance-hong-kong.html"};
 
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
