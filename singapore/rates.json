@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-22T00:01:06Z",
- "mid_market_rate": 71.0155,
+ "updated_at": "2026-12-22T01:00:56Z",
+ "mid_market_rate": 71.0024,
  "providers": [
   {
    "id": "uob",
@@ -10,16 +10,72 @@
    "quotes": {
     "1000": {
      "fee_sgd": 40.0,
-     "rate": 69.145,
-     "received_inr": 66379
+     "rate": 69.1827,
+     "received_inr": 66415
     },
     "5000": {
      "fee_sgd": 40.0,
-     "rate": 69.145,
-     "received_inr": 342959
+     "rate": 69.1827,
+     "received_inr": 343146
     }
    },
-   "collected_at": "2026-12-21T23:50:15.453074Z"
+   "collected_at": "2026-12-22T00:50:12.391471Z"
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "type": "moneyTransferProvider",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 6.49,
+     "rate": 67.8503,
+     "received_inr": 67410
+    },
+    "5000": {
+     "fee_sgd": 6.49,
+     "rate": 67.8503,
+     "received_inr": 338811
+    }
+   },
+   "collected_at": "2026-12-22T00:50:15.656216Z"
+  },
+  {
+   "id": "ofx",
+   "name": "OFX",
+   "type": "moneyTransferProvider",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 15.0,
+     "rate": 68.8134,
+     "received_inr": 67781
+    },
+    "5000": {
+     "fee_sgd": 15.0,
+     "rate": 68.8134,
+     "received_inr": 343035
+    }
+   },
+   "collected_at": "2026-12-22T00:37:54.961263Z"
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "type": "moneyTransferProvider",
+   "via": "provider",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 4.03,
+     "rate": 71.0024,
+     "received_inr": 70716
+    },
+    "5000": {
+     "fee_sgd": 17.18,
+     "rate": 71.0024,
+     "received_inr": 353792
+    }
+   }
   },
   {
    "id": "western-union",
@@ -39,44 +95,6 @@
    }
   },
   {
-   "id": "paypal",
-   "name": "PayPal",
-   "type": "moneyTransferProvider",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 6.49,
-     "rate": 67.8519,
-     "received_inr": 67411
-    },
-    "5000": {
-     "fee_sgd": 6.49,
-     "rate": 67.8519,
-     "received_inr": 338819
-    }
-   },
-   "collected_at": "2026-12-21T23:48:37.390407Z"
-  },
-  {
-   "id": "ofx",
-   "name": "OFX",
-   "type": "moneyTransferProvider",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 15.0,
-     "rate": 68.7656,
-     "received_inr": 67734
-    },
-    "5000": {
-     "fee_sgd": 15.0,
-     "rate": 68.7656,
-     "received_inr": 342796
-    }
-   },
-   "collected_at": "2026-12-21T22:37:34.154713Z"
-  },
-  {
    "id": "ocbc",
    "name": "OCBC",
    "type": "bank",
@@ -84,34 +102,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 0.0,
-     "rate": 68.9786,
-     "received_inr": 68979
+     "rate": 68.9657,
+     "received_inr": 68966
     },
     "5000": {
      "fee_sgd": 0.0,
-     "rate": 68.9786,
-     "received_inr": 344893
+     "rate": 68.9657,
+     "received_inr": 344829
     }
    },
-   "collected_at": "2026-12-21T23:30:11.050954Z"
-  },
-  {
-   "id": "wise",
-   "name": "Wise",
-   "type": "moneyTransferProvider",
-   "via": "provider",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 4.03,
-     "rate": 71.015,
-     "received_inr": 70729
-    },
-    "5000": {
-     "fee_sgd": 17.18,
-     "rate": 71.0155,
-     "received_inr": 353857
-    }
-   }
+   "collected_at": "2026-12-22T00:30:05.211972Z"
   },
   {
    "id": "currencyfair",
@@ -120,13 +120,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 1.7,
-     "rate": 70.506,
-     "received_inr": 70386
+     "rate": 70.486,
+     "received_inr": 70366
     },
     "5000": {
      "fee_sgd": 1.7,
-     "rate": 70.506,
-     "received_inr": 352410
+     "rate": 70.486,
+     "received_inr": 352310
     }
    }
   },
@@ -138,13 +138,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 70.8873,
-     "received_inr": 70178
+     "rate": 70.8764,
+     "received_inr": 70168
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 70.8873,
-     "received_inr": 353728
+     "rate": 70.8764,
+     "received_inr": 353673
     }
    }
   }
