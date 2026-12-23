@@ -1,8 +1,8 @@
 {
   "schema_version": "v1",
-  "generated_at": "2026-12-23T09:00:58Z",
-  "source_updated_at": "2026-12-23T09:00:54Z",
-  "mid_market_rate": 11.8489,
+  "generated_at": "2026-12-23T10:01:10Z",
+  "source_updated_at": "2026-12-23T10:01:07Z",
+  "mid_market_rate": 11.8494,
   "mid_source": "wise",
   "reference_amounts_hkd": [
     1000,
@@ -20,38 +20,38 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11692.73,
-          "effective_rate_inr_per_hkd": 11.8489,
+          "net_inr": 11693.22,
+          "effective_rate_inr_per_hkd": 11.8494,
           "fee_hkd": 13.18,
           "fx_margin_pct": 0
         },
         "5000": {
-          "net_inr": 58838.32,
-          "effective_rate_inr_per_hkd": 11.8489,
+          "net_inr": 58840.8,
+          "effective_rate_inr_per_hkd": 11.8494,
           "fee_hkd": 34.28,
           "fx_margin_pct": 0
         },
         "10000": {
-          "net_inr": 117770.48,
-          "effective_rate_inr_per_hkd": 11.8489,
+          "net_inr": 117775.45,
+          "effective_rate_inr_per_hkd": 11.8494,
           "fee_hkd": 60.64,
           "fx_margin_pct": 0
         },
         "25000": {
-          "net_inr": 294566.85,
-          "effective_rate_inr_per_hkd": 11.8489,
+          "net_inr": 294579.28,
+          "effective_rate_inr_per_hkd": 11.8494,
           "fee_hkd": 139.73,
           "fx_margin_pct": 0
         },
         "50000": {
-          "net_inr": 589227.43,
-          "effective_rate_inr_per_hkd": 11.8489,
+          "net_inr": 589252.3,
+          "effective_rate_inr_per_hkd": 11.8494,
           "fee_hkd": 271.55,
           "fx_margin_pct": 0
         },
         "100000": {
-          "net_inr": 1178548.47,
-          "effective_rate_inr_per_hkd": 11.8489,
+          "net_inr": 1178598.2,
+          "effective_rate_inr_per_hkd": 11.8494,
           "fee_hkd": 535.2,
           "fx_margin_pct": 0
         }
@@ -86,22 +86,22 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11815.6,
-          "effective_rate_inr_per_hkd": 11.8156,
+          "net_inr": 11798.45,
+          "effective_rate_inr_per_hkd": 11.7984,
           "fee_hkd": 5,
-          "fx_margin_pct": 0.28
+          "fx_margin_pct": 0.43
         },
         "5000": {
-          "net_inr": 59078.02,
-          "effective_rate_inr_per_hkd": 11.8156,
+          "net_inr": 58992.24,
+          "effective_rate_inr_per_hkd": 11.7984,
           "fee_hkd": 5,
-          "fx_margin_pct": 0.28
+          "fx_margin_pct": 0.43
         },
         "10000": {
-          "net_inr": 118156.05,
-          "effective_rate_inr_per_hkd": 11.8156,
+          "net_inr": 117984.48,
+          "effective_rate_inr_per_hkd": 11.7984,
           "fee_hkd": 5,
-          "fx_margin_pct": 0.28
+          "fx_margin_pct": 0.43
         }
       },
       "delivery_label": "Real-time",
@@ -134,40 +134,40 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11805.3,
-          "effective_rate_inr_per_hkd": 11.8053,
+          "net_inr": 11804.37,
+          "effective_rate_inr_per_hkd": 11.8044,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.37
+          "fx_margin_pct": 0.38
         },
         "5000": {
-          "net_inr": 59026.48,
-          "effective_rate_inr_per_hkd": 11.8053,
+          "net_inr": 59021.86,
+          "effective_rate_inr_per_hkd": 11.8044,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.37
+          "fx_margin_pct": 0.38
         },
         "10000": {
-          "net_inr": 118052.96,
-          "effective_rate_inr_per_hkd": 11.8053,
+          "net_inr": 118043.72,
+          "effective_rate_inr_per_hkd": 11.8044,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.37
+          "fx_margin_pct": 0.38
         },
         "25000": {
-          "net_inr": 295132.4,
-          "effective_rate_inr_per_hkd": 11.8053,
+          "net_inr": 295109.31,
+          "effective_rate_inr_per_hkd": 11.8044,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.37
+          "fx_margin_pct": 0.38
         },
         "50000": {
-          "net_inr": 590264.8,
-          "effective_rate_inr_per_hkd": 11.8053,
+          "net_inr": 590218.61,
+          "effective_rate_inr_per_hkd": 11.8044,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.37
+          "fx_margin_pct": 0.38
         },
         "100000": {
-          "net_inr": 1180529.6,
-          "effective_rate_inr_per_hkd": 11.8053,
+          "net_inr": 1180437.23,
+          "effective_rate_inr_per_hkd": 11.8044,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.37
+          "fx_margin_pct": 0.38
         }
       },
       "delivery_label": "2 Hrs",
@@ -200,40 +200,40 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11479.81,
-          "effective_rate_inr_per_hkd": 11.4798,
+          "net_inr": 11475.67,
+          "effective_rate_inr_per_hkd": 11.4757,
           "fee_hkd": 60,
-          "fx_margin_pct": 3.12
+          "fx_margin_pct": 3.15
         },
         "5000": {
-          "net_inr": 57399.03,
-          "effective_rate_inr_per_hkd": 11.4798,
+          "net_inr": 57378.35,
+          "effective_rate_inr_per_hkd": 11.4757,
           "fee_hkd": 60,
-          "fx_margin_pct": 3.12
+          "fx_margin_pct": 3.15
         },
         "10000": {
-          "net_inr": 114798.07,
-          "effective_rate_inr_per_hkd": 11.4798,
+          "net_inr": 114756.7,
+          "effective_rate_inr_per_hkd": 11.4757,
           "fee_hkd": 60,
-          "fx_margin_pct": 3.12
+          "fx_margin_pct": 3.15
         },
         "25000": {
-          "net_inr": 287848.29,
-          "effective_rate_inr_per_hkd": 11.5139,
+          "net_inr": 287744.9,
+          "effective_rate_inr_per_hkd": 11.5098,
           "fee_hkd": 60,
-          "fx_margin_pct": 2.83
+          "fx_margin_pct": 2.87
         },
         "50000": {
-          "net_inr": 578540.32,
-          "effective_rate_inr_per_hkd": 11.5708,
+          "net_inr": 578333.67,
+          "effective_rate_inr_per_hkd": 11.5667,
           "fee_hkd": 0,
-          "fx_margin_pct": 2.35
+          "fx_margin_pct": 2.39
         },
         "100000": {
-          "net_inr": 1157080.63,
-          "effective_rate_inr_per_hkd": 11.5708,
+          "net_inr": 1156667.33,
+          "effective_rate_inr_per_hkd": 11.5667,
           "fee_hkd": 0,
-          "fx_margin_pct": 2.35
+          "fx_margin_pct": 2.39
         }
       },
       "delivery_label": "1–2 Days",
@@ -266,38 +266,38 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11711.45,
-          "effective_rate_inr_per_hkd": 11.7115,
+          "net_inr": 11711.95,
+          "effective_rate_inr_per_hkd": 11.7119,
           "fee_hkd": 8,
           "fx_margin_pct": 1.16
         },
         "5000": {
-          "net_inr": 58557.26,
-          "effective_rate_inr_per_hkd": 11.7115,
+          "net_inr": 58559.73,
+          "effective_rate_inr_per_hkd": 11.7119,
           "fee_hkd": 8,
           "fx_margin_pct": 1.16
         },
         "10000": {
-          "net_inr": 117114.53,
-          "effective_rate_inr_per_hkd": 11.7115,
+          "net_inr": 117119.47,
+          "effective_rate_inr_per_hkd": 11.7119,
           "fee_hkd": 8,
           "fx_margin_pct": 1.16
         },
         "25000": {
-          "net_inr": 292786.32,
-          "effective_rate_inr_per_hkd": 11.7115,
+          "net_inr": 292798.67,
+          "effective_rate_inr_per_hkd": 11.7119,
           "fee_hkd": 8,
           "fx_margin_pct": 1.16
         },
         "50000": {
-          "net_inr": 585572.64,
-          "effective_rate_inr_per_hkd": 11.7115,
+          "net_inr": 585597.35,
+          "effective_rate_inr_per_hkd": 11.7119,
           "fee_hkd": 8,
           "fx_margin_pct": 1.16
         },
         "100000": {
-          "net_inr": 1171145.28,
-          "effective_rate_inr_per_hkd": 11.7115,
+          "net_inr": 1171194.7,
+          "effective_rate_inr_per_hkd": 11.7119,
           "fee_hkd": 8,
           "fx_margin_pct": 1.16
         }
@@ -328,26 +328,26 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11707.9,
-          "effective_rate_inr_per_hkd": 11.7079,
+          "net_inr": 11708.39,
+          "effective_rate_inr_per_hkd": 11.7084,
           "fee_hkd": 20,
           "fx_margin_pct": 1.19
         },
         "5000": {
-          "net_inr": 58687.6,
-          "effective_rate_inr_per_hkd": 11.7375,
+          "net_inr": 58690.08,
+          "effective_rate_inr_per_hkd": 11.738,
           "fee_hkd": 20,
           "fx_margin_pct": 0.94
         },
         "10000": {
-          "net_inr": 117446.3,
-          "effective_rate_inr_per_hkd": 11.7446,
+          "net_inr": 117451.25,
+          "effective_rate_inr_per_hkd": 11.7451,
           "fee_hkd": 20,
           "fx_margin_pct": 0.88
         },
         "25000": {
-          "net_inr": 293615.74,
-          "effective_rate_inr_per_hkd": 11.7446,
+          "net_inr": 293628.13,
+          "effective_rate_inr_per_hkd": 11.7451,
           "fee_hkd": 20,
           "fx_margin_pct": 0.88
         }
@@ -378,40 +378,40 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11636.91,
-          "effective_rate_inr_per_hkd": 11.757,
+          "net_inr": 11632.01,
+          "effective_rate_inr_per_hkd": 11.752,
           "fee_hkd": 10.21,
-          "fx_margin_pct": 0.78
+          "fx_margin_pct": 0.82
         },
         "5000": {
-          "net_inr": 58664.72,
-          "effective_rate_inr_per_hkd": 11.757,
+          "net_inr": 58640,
+          "effective_rate_inr_per_hkd": 11.752,
           "fee_hkd": 10.21,
-          "fx_margin_pct": 0.78
+          "fx_margin_pct": 0.82
         },
         "10000": {
-          "net_inr": 117449.49,
-          "effective_rate_inr_per_hkd": 11.757,
+          "net_inr": 117399.99,
+          "effective_rate_inr_per_hkd": 11.752,
           "fee_hkd": 10.21,
-          "fx_margin_pct": 0.78
+          "fx_margin_pct": 0.82
         },
         "25000": {
-          "net_inr": 293803.77,
-          "effective_rate_inr_per_hkd": 11.757,
+          "net_inr": 293755.47,
+          "effective_rate_inr_per_hkd": 11.755,
           "fee_hkd": 10.21,
-          "fx_margin_pct": 0.78
+          "fx_margin_pct": 0.8
         },
         "50000": {
-          "net_inr": 587727.59,
-          "effective_rate_inr_per_hkd": 11.757,
-          "fee_hkd": 10.21,
-          "fx_margin_pct": 0.78
+          "net_inr": 587882.82,
+          "effective_rate_inr_per_hkd": 11.7601,
+          "fee_hkd": 10.2,
+          "fx_margin_pct": 0.75
         },
         "100000": {
-          "net_inr": 1175575.22,
-          "effective_rate_inr_per_hkd": 11.757,
-          "fee_hkd": 10.21,
-          "fx_margin_pct": 0.78
+          "net_inr": 1175885.6,
+          "effective_rate_inr_per_hkd": 11.7601,
+          "fee_hkd": 10.2,
+          "fx_margin_pct": 0.75
         }
       },
       "delivery_label": "1–2 Days",
@@ -440,40 +440,40 @@
       "type": "bank",
       "quotes": {
         "1000": {
-          "net_inr": 11449.95,
-          "effective_rate_inr_per_hkd": 11.4499,
+          "net_inr": 11510.03,
+          "effective_rate_inr_per_hkd": 11.51,
           "fee_hkd": 0,
-          "fx_margin_pct": 3.37
+          "fx_margin_pct": 2.86
         },
         "5000": {
-          "net_inr": 57249.74,
-          "effective_rate_inr_per_hkd": 11.4499,
+          "net_inr": 57550.17,
+          "effective_rate_inr_per_hkd": 11.51,
           "fee_hkd": 0,
-          "fx_margin_pct": 3.37
+          "fx_margin_pct": 2.86
         },
         "10000": {
-          "net_inr": 114499.48,
-          "effective_rate_inr_per_hkd": 11.4499,
+          "net_inr": 115100.33,
+          "effective_rate_inr_per_hkd": 11.51,
           "fee_hkd": 0,
-          "fx_margin_pct": 3.37
+          "fx_margin_pct": 2.86
         },
         "25000": {
-          "net_inr": 286248.69,
-          "effective_rate_inr_per_hkd": 11.4499,
+          "net_inr": 287750.83,
+          "effective_rate_inr_per_hkd": 11.51,
           "fee_hkd": 0,
-          "fx_margin_pct": 3.37
+          "fx_margin_pct": 2.86
         },
         "50000": {
-          "net_inr": 572497.38,
-          "effective_rate_inr_per_hkd": 11.4499,
+          "net_inr": 575501.66,
+          "effective_rate_inr_per_hkd": 11.51,
           "fee_hkd": 0,
-          "fx_margin_pct": 3.37
+          "fx_margin_pct": 2.86
         },
         "100000": {
-          "net_inr": 1144994.75,
-          "effective_rate_inr_per_hkd": 11.4499,
+          "net_inr": 1151003.32,
+          "effective_rate_inr_per_hkd": 11.51,
           "fee_hkd": 0,
-          "fx_margin_pct": 3.37
+          "fx_margin_pct": 2.86
         }
       },
       "delivery_label": "1 Day",
@@ -502,37 +502,37 @@
       "type": "bank",
       "quotes": {
         "1000": {
-          "net_inr": 11490,
+          "net_inr": 11490.01,
           "effective_rate_inr_per_hkd": 11.49,
           "fee_hkd": 0,
           "fx_margin_pct": 3.03
         },
         "5000": {
-          "net_inr": 57449.98,
+          "net_inr": 57450.04,
           "effective_rate_inr_per_hkd": 11.49,
           "fee_hkd": 0,
           "fx_margin_pct": 3.03
         },
         "10000": {
-          "net_inr": 114899.97,
+          "net_inr": 114900.08,
           "effective_rate_inr_per_hkd": 11.49,
           "fee_hkd": 0,
           "fx_margin_pct": 3.03
         },
         "25000": {
-          "net_inr": 287249.92,
+          "net_inr": 287250.19,
           "effective_rate_inr_per_hkd": 11.49,
           "fee_hkd": 0,
           "fx_margin_pct": 3.03
         },
         "50000": {
-          "net_inr": 574499.84,
+          "net_inr": 574500.38,
           "effective_rate_inr_per_hkd": 11.49,
           "fee_hkd": 0,
           "fx_margin_pct": 3.03
         },
         "100000": {
-          "net_inr": 1148999.68,
+          "net_inr": 1149000.77,
           "effective_rate_inr_per_hkd": 11.49,
           "fee_hkd": 0,
           "fx_margin_pct": 3.03
@@ -564,37 +564,37 @@
       "type": "bank",
       "quotes": {
         "1000": {
-          "net_inr": 11510.02,
+          "net_inr": 11510.03,
           "effective_rate_inr_per_hkd": 11.51,
           "fee_hkd": 0,
           "fx_margin_pct": 2.86
         },
         "5000": {
-          "net_inr": 57550.11,
+          "net_inr": 57550.17,
           "effective_rate_inr_per_hkd": 11.51,
           "fee_hkd": 0,
           "fx_margin_pct": 2.86
         },
         "10000": {
-          "net_inr": 115100.21,
+          "net_inr": 115100.33,
           "effective_rate_inr_per_hkd": 11.51,
           "fee_hkd": 0,
           "fx_margin_pct": 2.86
         },
         "25000": {
-          "net_inr": 287750.54,
+          "net_inr": 287750.83,
           "effective_rate_inr_per_hkd": 11.51,
           "fee_hkd": 0,
           "fx_margin_pct": 2.86
         },
         "50000": {
-          "net_inr": 575501.07,
+          "net_inr": 575501.66,
           "effective_rate_inr_per_hkd": 11.51,
           "fee_hkd": 0,
           "fx_margin_pct": 2.86
         },
         "100000": {
-          "net_inr": 1151002.15,
+          "net_inr": 1151003.32,
           "effective_rate_inr_per_hkd": 11.51,
           "fee_hkd": 0,
           "fx_margin_pct": 2.86
@@ -626,37 +626,37 @@
       "type": "bank",
       "quotes": {
         "1000": {
-          "net_inr": 11519.97,
+          "net_inr": 11519.99,
           "effective_rate_inr_per_hkd": 11.52,
           "fee_hkd": 0,
           "fx_margin_pct": 2.78
         },
         "5000": {
-          "net_inr": 57599.87,
+          "net_inr": 57599.93,
           "effective_rate_inr_per_hkd": 11.52,
           "fee_hkd": 0,
           "fx_margin_pct": 2.78
         },
         "10000": {
-          "net_inr": 115199.75,
+          "net_inr": 115199.87,
           "effective_rate_inr_per_hkd": 11.52,
           "fee_hkd": 0,
           "fx_margin_pct": 2.78
         },
         "25000": {
-          "net_inr": 287999.36,
+          "net_inr": 287999.67,
           "effective_rate_inr_per_hkd": 11.52,
           "fee_hkd": 0,
           "fx_margin_pct": 2.78
         },
         "50000": {
-          "net_inr": 575998.73,
+          "net_inr": 575999.33,
           "effective_rate_inr_per_hkd": 11.52,
           "fee_hkd": 0,
           "fx_margin_pct": 2.78
         },
         "100000": {
-          "net_inr": 1151997.45,
+          "net_inr": 1151998.67,
           "effective_rate_inr_per_hkd": 11.52,
           "fee_hkd": 0,
           "fx_margin_pct": 2.78
@@ -688,38 +688,38 @@
       "type": "bank",
       "quotes": {
         "1000": {
-          "net_inr": 11613.34,
-          "effective_rate_inr_per_hkd": 11.6133,
+          "net_inr": 11613.83,
+          "effective_rate_inr_per_hkd": 11.6138,
           "fee_hkd": 0,
           "fx_margin_pct": 1.99
         },
         "5000": {
-          "net_inr": 58066.72,
-          "effective_rate_inr_per_hkd": 11.6133,
+          "net_inr": 58069.17,
+          "effective_rate_inr_per_hkd": 11.6138,
           "fee_hkd": 0,
           "fx_margin_pct": 1.99
         },
         "10000": {
-          "net_inr": 116133.44,
-          "effective_rate_inr_per_hkd": 11.6133,
+          "net_inr": 116138.34,
+          "effective_rate_inr_per_hkd": 11.6138,
           "fee_hkd": 0,
           "fx_margin_pct": 1.99
         },
         "25000": {
-          "net_inr": 290333.6,
-          "effective_rate_inr_per_hkd": 11.6133,
+          "net_inr": 290345.85,
+          "effective_rate_inr_per_hkd": 11.6138,
           "fee_hkd": 0,
           "fx_margin_pct": 1.99
         },
         "50000": {
-          "net_inr": 580667.19,
-          "effective_rate_inr_per_hkd": 11.6133,
+          "net_inr": 580691.7,
+          "effective_rate_inr_per_hkd": 11.6138,
           "fee_hkd": 0,
           "fx_margin_pct": 1.99
         },
         "100000": {
-          "net_inr": 1161334.39,
-          "effective_rate_inr_per_hkd": 11.6133,
+          "net_inr": 1161383.39,
+          "effective_rate_inr_per_hkd": 11.6138,
           "fee_hkd": 0,
           "fx_margin_pct": 1.99
         }
@@ -750,37 +750,37 @@
       "type": "bank",
       "quotes": {
         "1000": {
-          "net_inr": 10989.03,
+          "net_inr": 10989.02,
           "effective_rate_inr_per_hkd": 10.989,
           "fee_hkd": 0,
           "fx_margin_pct": 7.26
         },
         "5000": {
-          "net_inr": 54945.13,
+          "net_inr": 54945.08,
           "effective_rate_inr_per_hkd": 10.989,
           "fee_hkd": 0,
           "fx_margin_pct": 7.26
         },
         "10000": {
-          "net_inr": 109890.25,
+          "net_inr": 109890.15,
           "effective_rate_inr_per_hkd": 10.989,
           "fee_hkd": 0,
           "fx_margin_pct": 7.26
         },
         "25000": {
-          "net_inr": 274725.63,
+          "net_inr": 274725.38,
           "effective_rate_inr_per_hkd": 10.989,
           "fee_hkd": 0,
           "fx_margin_pct": 7.26
         },
         "50000": {
-          "net_inr": 549451.27,
+          "net_inr": 549450.75,
           "effective_rate_inr_per_hkd": 10.989,
           "fee_hkd": 0,
           "fx_margin_pct": 7.26
         },
         "100000": {
-          "net_inr": 1098902.53,
+          "net_inr": 1098901.51,
           "effective_rate_inr_per_hkd": 10.989,
           "fee_hkd": 0,
           "fx_margin_pct": 7.26
@@ -812,37 +812,37 @@
       "type": "bank",
       "quotes": {
         "1000": {
-          "net_inr": 10989.03,
+          "net_inr": 10989.02,
           "effective_rate_inr_per_hkd": 10.989,
           "fee_hkd": 0,
           "fx_margin_pct": 7.26
         },
         "5000": {
-          "net_inr": 54945.13,
+          "net_inr": 54945.08,
           "effective_rate_inr_per_hkd": 10.989,
           "fee_hkd": 0,
           "fx_margin_pct": 7.26
         },
         "10000": {
-          "net_inr": 109890.25,
+          "net_inr": 109890.15,
           "effective_rate_inr_per_hkd": 10.989,
           "fee_hkd": 0,
           "fx_margin_pct": 7.26
         },
         "25000": {
-          "net_inr": 274725.63,
+          "net_inr": 274725.38,
           "effective_rate_inr_per_hkd": 10.989,
           "fee_hkd": 0,
           "fx_margin_pct": 7.26
         },
         "50000": {
-          "net_inr": 549451.27,
+          "net_inr": 549450.75,
           "effective_rate_inr_per_hkd": 10.989,
           "fee_hkd": 0,
           "fx_margin_pct": 7.26
         },
         "100000": {
-          "net_inr": 1098902.53,
+          "net_inr": 1098901.51,
           "effective_rate_inr_per_hkd": 10.989,
           "fee_hkd": 0,
           "fx_margin_pct": 7.26
@@ -874,37 +874,37 @@
       "type": "bank",
       "quotes": {
         "1000": {
-          "net_inr": 10994.18,
+          "net_inr": 10994.19,
           "effective_rate_inr_per_hkd": 11.5728,
           "fee_hkd": 50,
           "fx_margin_pct": 2.33
         },
         "5000": {
-          "net_inr": 57285.46,
+          "net_inr": 57285.53,
           "effective_rate_inr_per_hkd": 11.5728,
           "fee_hkd": 50,
           "fx_margin_pct": 2.33
         },
         "10000": {
-          "net_inr": 115149.57,
+          "net_inr": 115149.71,
           "effective_rate_inr_per_hkd": 11.5728,
           "fee_hkd": 50,
           "fx_margin_pct": 2.33
         },
         "25000": {
-          "net_inr": 288741.87,
+          "net_inr": 288742.23,
           "effective_rate_inr_per_hkd": 11.5728,
           "fee_hkd": 50,
           "fx_margin_pct": 2.33
         },
         "50000": {
-          "net_inr": 578062.39,
+          "net_inr": 578063.11,
           "effective_rate_inr_per_hkd": 11.5728,
           "fee_hkd": 50,
           "fx_margin_pct": 2.33
         },
         "100000": {
-          "net_inr": 1156703.42,
+          "net_inr": 1156704.86,
           "effective_rate_inr_per_hkd": 11.5728,
           "fee_hkd": 50,
           "fx_margin_pct": 2.33
