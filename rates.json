@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T15:00:51Z",
+  "updated_at": "2026-12-25T16:00:56Z",
   "mid_market_rate": 11.8428,
   "mid_source": "wise",
   "reference_amount_hkd": 10000,
@@ -11,29 +11,29 @@
       "fx_margin_pct": 0.0,
       "reference_amount_hkd": 10000,
       "source": "api",
-      "fetched_at": "2026-12-25T15:00:37Z"
+      "fetched_at": "2026-12-25T16:00:42Z"
     },
     {
       "id": "ofx",
       "fee_flat_hkd": 60.0,
-      "fx_margin_pct": 3.23,
+      "fx_margin_pct": 3.231,
       "points": [
         {
           "amount_hkd": 10000,
           "fee_hkd": 60.0,
-          "fx_margin_pct": 3.23
+          "fx_margin_pct": 3.231
         },
         {
           "amount_hkd": 50000,
           "fee_hkd": 0.0,
-          "fx_margin_pct": 2.463
+          "fx_margin_pct": 2.464
         }
       ],
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "wise-comparison",
       "quote_collected_at": "2026-12-25T14:25:05.427681Z",
-      "fetched_at": "2026-12-25T15:00:38Z"
+      "fetched_at": "2026-12-25T16:00:43Z"
     },
     {
       "id": "wu",
@@ -59,7 +59,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "western-union-catalog",
-      "fetched_at": "2026-12-25T15:00:40Z"
+      "fetched_at": "2026-12-25T16:00:45Z"
     },
     {
       "id": "currencyfair",
@@ -88,17 +88,17 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "currencyfair-comparisonQuotes",
-      "fetched_at": "2026-12-25T15:00:42Z"
+      "fetched_at": "2026-12-25T16:00:47Z"
     },
     {
       "id": "panda",
       "fee_flat_hkd": 30.0,
-      "fx_margin_pct": 0.261,
+      "fx_margin_pct": 0.392,
       "reference_amount_hkd": 10000,
       "source": "api_promo",
       "promo_label": "new_customer_only",
-      "published_at": "2026-12-25T15:04:43Z",
-      "fetched_at": "2026-12-25T15:00:43Z"
+      "published_at": "2026-12-25T16:04:47Z",
+      "fetched_at": "2026-12-25T16:00:48Z"
     },
     {
       "id": "icici",
