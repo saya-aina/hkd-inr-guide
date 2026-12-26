@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T14:00:49Z",
+  "updated_at": "2026-12-26T15:00:55Z",
   "mid_market_rate": 11.8456,
   "mid_source": "wise",
   "reference_amount_hkd": 10000,
@@ -11,7 +11,7 @@
       "fx_margin_pct": 0.0,
       "reference_amount_hkd": 10000,
       "source": "api",
-      "fetched_at": "2026-12-26T14:00:36Z"
+      "fetched_at": "2026-12-26T15:00:38Z"
     },
     {
       "id": "ofx",
@@ -32,8 +32,8 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "wise-comparison",
-      "quote_collected_at": "2026-12-26T12:25:28.289281Z",
-      "fetched_at": "2026-12-26T14:00:37Z"
+      "quote_collected_at": "2026-12-26T14:24:15.674975Z",
+      "fetched_at": "2026-12-26T15:00:39Z"
     },
     {
       "id": "wu",
@@ -59,7 +59,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "western-union-catalog",
-      "fetched_at": "2026-12-26T14:00:39Z"
+      "fetched_at": "2026-12-26T15:00:41Z"
     },
     {
       "id": "currencyfair",
@@ -88,7 +88,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "currencyfair-comparisonQuotes",
-      "fetched_at": "2026-12-26T14:00:41Z"
+      "fetched_at": "2026-12-26T15:00:44Z"
     },
     {
       "id": "panda",
@@ -97,8 +97,8 @@
       "reference_amount_hkd": 10000,
       "source": "api_promo",
       "promo_label": "new_customer_only",
-      "published_at": "2026-12-26T14:04:42Z",
-      "fetched_at": "2026-12-26T14:00:42Z"
+      "published_at": "2026-12-26T15:04:44Z",
+      "fetched_at": "2026-12-26T15:00:45Z"
     },
     {
       "id": "icici",
@@ -107,7 +107,7 @@
       "rate_inr_per_hkd": 11.49,
       "fx_margin_pct": 3.002,
       "published_at": "2026-12-24T03:43:01Z",
-      "fetched_at": "2026-12-26T11:00:47Z"
+      "fetched_at": "2026-12-26T15:00:48Z"
     },
     {
       "id": "axisremit",
@@ -134,7 +134,7 @@
       "rate_inr_per_hkd": 11.48,
       "fx_margin_pct": 3.086,
       "published_at": "2026-12-24T03:52:59Z",
-      "fetched_at": "2026-12-26T12:00:49Z"
+      "fetched_at": "2026-12-26T15:00:52Z"
     },
     {
       "id": "kotak",
