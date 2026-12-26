@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
-  "generated_at": "2026-12-26T06:01:12Z",
-  "source_updated_at": "2026-12-26T06:01:06Z",
+  "generated_at": "2026-12-26T07:00:53Z",
+  "source_updated_at": "2026-12-26T07:00:49Z",
   "mid_market_rate": 11.8456,
   "mid_source": "wise",
   "reference_amounts_hkd": [
@@ -266,40 +266,40 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11708.19,
-          "effective_rate_inr_per_hkd": 11.7082,
+          "net_inr": 11729.51,
+          "effective_rate_inr_per_hkd": 11.7295,
           "fee_hkd": 8,
-          "fx_margin_pct": 1.16
+          "fx_margin_pct": 0.98
         },
         "5000": {
-          "net_inr": 58540.96,
-          "effective_rate_inr_per_hkd": 11.7082,
+          "net_inr": 58647.57,
+          "effective_rate_inr_per_hkd": 11.7295,
           "fee_hkd": 8,
-          "fx_margin_pct": 1.16
+          "fx_margin_pct": 0.98
         },
         "10000": {
-          "net_inr": 117081.91,
-          "effective_rate_inr_per_hkd": 11.7082,
+          "net_inr": 117295.13,
+          "effective_rate_inr_per_hkd": 11.7295,
           "fee_hkd": 8,
-          "fx_margin_pct": 1.16
+          "fx_margin_pct": 0.98
         },
         "25000": {
-          "net_inr": 292704.78,
-          "effective_rate_inr_per_hkd": 11.7082,
+          "net_inr": 293237.83,
+          "effective_rate_inr_per_hkd": 11.7295,
           "fee_hkd": 8,
-          "fx_margin_pct": 1.16
+          "fx_margin_pct": 0.98
         },
         "50000": {
-          "net_inr": 585409.55,
-          "effective_rate_inr_per_hkd": 11.7082,
+          "net_inr": 586475.66,
+          "effective_rate_inr_per_hkd": 11.7295,
           "fee_hkd": 8,
-          "fx_margin_pct": 1.16
+          "fx_margin_pct": 0.98
         },
         "100000": {
-          "net_inr": 1170819.1,
-          "effective_rate_inr_per_hkd": 11.7082,
+          "net_inr": 1172951.31,
+          "effective_rate_inr_per_hkd": 11.7295,
           "fee_hkd": 8,
-          "fx_margin_pct": 1.16
+          "fx_margin_pct": 0.98
         }
       },
       "delivery_label": "1 Day",
@@ -315,9 +315,9 @@
         "high_value_friendly": true
       },
       "hk_license": null,
-      "nriremit_score": 8.3,
+      "nriremit_score": 8.5,
       "checked": true,
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-26",
       "service_notice": null,
       "live_source": "curated",
       "profile_url": "https://nriremit.com/remittance.html?provider=mg"
@@ -340,16 +340,16 @@
           "fx_margin_pct": 0.94
         },
         "10000": {
-          "net_inr": 117413.59,
-          "effective_rate_inr_per_hkd": 11.7414,
+          "net_inr": 117389.9,
+          "effective_rate_inr_per_hkd": 11.739,
           "fee_hkd": 20,
-          "fx_margin_pct": 0.88
+          "fx_margin_pct": 0.9
         },
         "25000": {
-          "net_inr": 293533.97,
-          "effective_rate_inr_per_hkd": 11.7414,
+          "net_inr": 293474.74,
+          "effective_rate_inr_per_hkd": 11.739,
           "fee_hkd": 20,
-          "fx_margin_pct": 0.88
+          "fx_margin_pct": 0.9
         }
       },
       "delivery_label": "1–2 Days",
@@ -365,9 +365,9 @@
         "high_value_friendly": false
       },
       "hk_license": null,
-      "nriremit_score": 4.7,
+      "nriremit_score": 4.6,
       "checked": true,
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-26",
       "service_notice": null,
       "live_source": "curated",
       "profile_url": "https://nriremit.com/remittance.html?provider=wirebarley"
