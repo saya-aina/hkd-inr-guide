@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T08:00:52Z",
+  "updated_at": "2026-12-26T09:00:50Z",
   "mid_market_rate": 11.8456,
   "mid_source": "wise",
   "reference_amount_hkd": 10000,
@@ -11,7 +11,7 @@
       "fx_margin_pct": 0.0,
       "reference_amount_hkd": 10000,
       "source": "api",
-      "fetched_at": "2026-12-26T08:00:34Z"
+      "fetched_at": "2026-12-26T09:00:35Z"
     },
     {
       "id": "ofx",
@@ -32,8 +32,8 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "wise-comparison",
-      "quote_collected_at": "2026-12-26T06:23:41.636494Z",
-      "fetched_at": "2026-12-26T08:00:35Z"
+      "quote_collected_at": "2026-12-26T08:23:35.196827Z",
+      "fetched_at": "2026-12-26T09:00:35Z"
     },
     {
       "id": "wu",
@@ -59,7 +59,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "western-union-catalog",
-      "fetched_at": "2026-12-26T08:00:36Z"
+      "fetched_at": "2026-12-26T09:00:38Z"
     },
     {
       "id": "currencyfair",
@@ -88,7 +88,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "currencyfair-comparisonQuotes",
-      "fetched_at": "2026-12-26T08:00:38Z"
+      "fetched_at": "2026-12-26T09:00:40Z"
     },
     {
       "id": "panda",
@@ -97,8 +97,8 @@
       "reference_amount_hkd": 10000,
       "source": "api_promo",
       "promo_label": "new_customer_only",
-      "published_at": "2026-12-26T08:04:39Z",
-      "fetched_at": "2026-12-26T08:00:39Z"
+      "published_at": "2026-12-26T09:04:40Z",
+      "fetched_at": "2026-12-26T09:00:41Z"
     },
     {
       "id": "icici",
@@ -134,7 +134,7 @@
       "rate_inr_per_hkd": 11.48,
       "fx_margin_pct": 3.086,
       "published_at": "2026-12-24T03:52:59Z",
-      "fetched_at": "2026-12-26T05:00:55Z"
+      "fetched_at": "2026-12-26T09:00:45Z"
     },
     {
       "id": "kotak",
