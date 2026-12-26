@@ -18,7 +18,7 @@ Staleness is still worth knowing about: the site keeps using a live quote for up
 to 36 h (see assets/providers.js), so anything older than that has already
 dropped back to the curated figure.
 """
-import json, sys, datetime as dt
+import json, os, sys, datetime as dt
 
 PAUSED = []  # feeds switched off on purpose
 LIVE = ["wise", "ofx", "wu", "currencyfair"]
@@ -32,8 +32,25 @@ MAX_AGE_H_BY_ID = {"hsbc": 72, "dbs": 72}
 MAX_QUOTE_AGE_H = 48  # for wise-comparison fallback providers: the underlying quote, not just our fetch
 ALERT_HOUR_UTC = 9  # the one run a day where staleness alone may fail the job
 
+# Bank board rates do not update on weekends or bank holidays, so stale board rates on those days are expected
+# and must not fail the job. Weekends are automatic. Holidays are listed by hand (UTC dates when HK and/or India
+# banks are closed); extend this list each year. The relaxation lasts until BOARD_GRACE_UNTIL_UTC_HOUR on the first
+# working day afterwards, so the banks have time to publish. It only relaxes the board providers: the hourly job
+# (updated_at), mid_source and the live API providers keep their normal limits every day.
+BANK_HOLIDAYS_UTC = {
+    "2026-12-25",  # Christmas Day (HK and India)
+    "2026-12-26",  # Boxing Day (HK)
+    "2027-01-01",  # New Year's Day (HK)
+    "2027-01-26",  # Republic Day (India)
+    "2027-03-26",  # Good Friday (HK and India)
+    "2027-03-29",  # Easter Monday (HK)
+}
+BOARD_GRACE_UNTIL_UTC_HOUR = 8
+
 d = json.load(open("rates.json"))
-now = dt.datetime.now(dt.timezone.utc)
+# HEALTH_NOW (ISO, e.g. 2026-12-28T09:00:00Z) lets tests pretend it is another time; never set in CI.
+_now_override = os.environ.get("HEALTH_NOW")
+now = dt.datetime.fromisoformat(_now_override.replace("Z", "+00:00")) if _now_override else dt.datetime.now(dt.timezone.utc)
 broken, stale = [], []
 
 
@@ -45,6 +62,20 @@ def age_h(ts):
         t = t.replace(tzinfo=dt.timezone.utc)
     return (now - t).total_seconds() / 3600
 
+
+def is_off_day(day):
+    return day.weekday() >= 5 or day.isoformat() in BANK_HOLIDAYS_UTC
+
+
+def board_rates_expected_quiet(t):
+    """True while bank board rates are not expected to refresh (weekend or bank holiday, plus the grace window)."""
+    today = t.date()
+    if is_off_day(today):
+        return True
+    return is_off_day(today - dt.timedelta(days=1)) and t.hour < BOARD_GRACE_UNTIL_UTC_HOUR
+
+
+board_quiet = board_rates_expected_quiet(now)
 
 if d.get("mid_source") != "wise":
     broken.append("mid_source is %r (expected 'wise'): Wise feed fell back" % d.get("mid_source"))
@@ -88,7 +119,9 @@ for pid in BOARD:
         broken.append("%s has no valid fetched_at/published_at" % pid)
         continue
     limit = MAX_AGE_H_BY_ID.get(pid, MAX_AGE_H)
-    if age > limit:
+    if age > limit and board_quiet:
+        print("NOTE: %s board rate is %.1f h old; not counted as stale (weekend, bank holiday or its grace window)" % (pid, age))
+    elif age > limit:
         stale.append("%s board rate last fetched %.1f h ago (limit %d h)" % (pid, age, limit))
     elif pub_days > 5:
         stale.append("%s published board rate is %.1f days old" % (pid, pub_days))
