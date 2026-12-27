@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T14:00:59Z",
+ "updated_at": "2026-12-27T15:01:14Z",
  "mid_market_rate": 71.4907,
  "providers": [
   {
@@ -19,7 +19,7 @@
      "received_inr": 346585
     }
    },
-   "collected_at": "2026-12-27T13:30:08.539603Z"
+   "collected_at": "2026-12-27T14:30:06.191199Z"
   },
   {
    "id": "paypal",
@@ -38,7 +38,26 @@
      "received_inr": 340737
     }
    },
-   "collected_at": "2026-12-27T13:39:49.687231Z"
+   "collected_at": "2026-12-27T14:40:27.579701Z"
+  },
+  {
+   "id": "ofx",
+   "name": "OFX",
+   "type": "moneyTransferProvider",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 15.0,
+     "rate": 69.1975,
+     "received_inr": 68160
+    },
+    "5000": {
+     "fee_sgd": 15.0,
+     "rate": 69.1975,
+     "received_inr": 344950
+    }
+   },
+   "collected_at": "2026-12-27T14:37:32.627Z"
   },
   {
    "id": "wise",
@@ -74,25 +93,6 @@
      "received_inr": 354948
     }
    }
-  },
-  {
-   "id": "ofx",
-   "name": "OFX",
-   "type": "moneyTransferProvider",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 15.0,
-     "rate": 69.1975,
-     "received_inr": 68160
-    },
-    "5000": {
-     "fee_sgd": 15.0,
-     "rate": 69.1975,
-     "received_inr": 344950
-    }
-   },
-   "collected_at": "2026-12-27T12:36:50.557832Z"
   },
   {
    "id": "currencyfair",
