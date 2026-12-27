@@ -17,8 +17,21 @@ Two severities, so a provider-side outage stops emailing once an hour for days:
 Staleness is still worth knowing about: the site keeps using a live quote for up
 to 36 h (see assets/providers.js), so anything older than that has already
 dropped back to the curated figure.
+
+FEE CONFIRMATION AGE (added 27 Dec 2026): everything above tracks the FX *rate*
+feed. It says nothing about whether a provider's *fee* (fee_flat_hkd, fee_curve,
+fee_steps, margin_curve) is still correct — for the 5 live-API providers the fee
+comes from the same quote as the rate, so it's covered, but the 8 bank/board
+providers hardcode an assumed fee in assets/providers.js that nothing re-checks,
+and the 2 curated-only providers (MoneyGram, WireBarley) only get their fee
+re-confirmed when the weekly manual-rate-check task runs and Vinod replies. This
+section reads every provider's `last_verified` date straight out of
+assets/providers.js (never recomputes it) and warns — it never fails the job —
+when a fee has gone unconfirmed for FEE_STALE_DAYS or has no confirmation date
+at all. This is advisory, not a hard SLA: a provider can sit in the warning list
+for a long time while it waits for its turn in the weekly/monthly review.
 """
-import json, os, sys, datetime as dt
+import json, os, re, sys, datetime as dt
 
 PAUSED = []  # feeds switched off on purpose
 LIVE = ["wise", "ofx", "wu", "currencyfair"]
@@ -132,6 +145,58 @@ for pid in LIVE_WARN:
 for pid in BOARD_WARN:
     if by_id.get(pid, {}).get("source") != "board":
         print("WARNING: %s board rate unavailable (source=%r); site falls back to its checked figure" % (pid, by_id.get(pid, {}).get("source")))
+
+# ---------------------------------------------------------------------------
+# Fee confirmation age (advisory only — never fails the job)
+# ---------------------------------------------------------------------------
+FEE_STALE_DAYS = 45
+# Providers whose fee is re-confirmed every hour as part of their own live
+# quote (see LIVE above) don't need a separate fee-age check; a rate-feed
+# problem for these already shows up in `stale`/`broken`.
+FEE_LIVE_COVERED = set(LIVE)
+
+try:
+    providers_src = open("assets/providers.js", encoding="utf-8").read()
+except OSError:
+    providers_src = None
+
+fee_never_confirmed, fee_stale = [], []
+if providers_src is None:
+    print("WARNING: could not read assets/providers.js; skipping fee-confirmation-age check")
+else:
+    # providers.js is one PROVIDERS array of flat object literals, one per line, each
+    # with exactly one `id: "..."` and one `last_verified: ...` — but a few entries
+    # (wise, wu, panda, ofx) also nest an `hk_license: {...}` object before those
+    # fields, which breaks a brace-balanced "one object per match" regex. Instead,
+    # pull every `id:` and every `last_verified:` from the whole file in the order
+    # they appear and zip them positionally — valid as long as every provider has
+    # exactly one of each (checked below) and the array has no other `id:`/
+    # `last_verified:` keys, true today for assets/providers.js.
+    ids = re.findall(r'id:\s*"([^"]+)"', providers_src)
+    lvs = re.findall(r'last_verified:\s*(?:null|"([^"]+)")', providers_src)
+    if len(ids) != len(lvs):
+        print("WARNING: found %d provider ids but %d last_verified fields in assets/providers.js; "
+              "skipping fee-confirmation-age check (regex assumption broke — a provider entry's shape changed)"
+              % (len(ids), len(lvs)))
+    else:
+        for pid, date_str in zip(ids, lvs):
+            if pid in FEE_LIVE_COVERED:
+                continue
+            if not date_str:
+                fee_never_confirmed.append(pid)
+                continue
+            try:
+                age_days = (now.date() - dt.date.fromisoformat(date_str)).days
+            except ValueError:
+                print("WARNING: %s has an unparseable last_verified %r" % (pid, date_str))
+                continue
+            if age_days > FEE_STALE_DAYS:
+                fee_stale.append("%s fee last confirmed %d days ago (%s, limit %d days)" % (pid, age_days, date_str, FEE_STALE_DAYS))
+
+if fee_never_confirmed:
+    print("FEE NEVER CONFIRMED (no last_verified date; indicative only): " + ", ".join(sorted(fee_never_confirmed)))
+if fee_stale:
+    print("FEE CONFIRMATION OVERDUE (advisory, does not fail the job):\n- " + "\n- ".join(fee_stale))
 
 if stale:
     print("STALE FEEDS (provider side):\n- " + "\n- ".join(stale))
