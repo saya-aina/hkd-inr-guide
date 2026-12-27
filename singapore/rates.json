@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-27T22:00:58Z",
- "mid_market_rate": 71.4505,
+ "updated_at": "2026-12-27T23:01:00Z",
+ "mid_market_rate": 71.453,
  "providers": [
   {
    "id": "ocbc",
@@ -10,16 +10,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 0.0,
-     "rate": 69.2825,
-     "received_inr": 69283
+     "rate": 69.2804,
+     "received_inr": 69280
     },
     "5000": {
      "fee_sgd": 0.0,
-     "rate": 69.2825,
-     "received_inr": 346413
+     "rate": 69.2804,
+     "received_inr": 346402
     }
    },
-   "collected_at": "2026-12-27T21:30:07.059753Z"
+   "collected_at": "2026-12-27T22:30:08.725986Z"
   },
   {
    "id": "paypal",
@@ -28,17 +28,17 @@
    "via": "wise-comparison",
    "quotes": {
     "1000": {
-     "fee_sgd": 6.49,
-     "rate": 68.256,
-     "received_inr": 67813
+     "fee_sgd": 6.48,
+     "rate": 68.223,
+     "received_inr": 67781
     },
     "5000": {
-     "fee_sgd": 6.49,
-     "rate": 68.256,
-     "received_inr": 340837
+     "fee_sgd": 6.48,
+     "rate": 68.223,
+     "received_inr": 340672
     }
    },
-   "collected_at": "2026-12-27T21:41:34.446090Z"
+   "collected_at": "2026-12-27T22:30:26.730951Z"
   },
   {
    "id": "ofx",
@@ -48,16 +48,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 15.0,
-     "rate": 69.2279,
-     "received_inr": 68190
+     "rate": 69.1988,
+     "received_inr": 68161
     },
     "5000": {
      "fee_sgd": 15.0,
-     "rate": 69.2279,
-     "received_inr": 345101
+     "rate": 69.1988,
+     "received_inr": 344956
     }
    },
-   "collected_at": "2026-12-27T20:36:47.577301Z"
+   "collected_at": "2026-12-27T22:36:28.699466Z"
   },
   {
    "id": "wise",
@@ -67,13 +67,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 4.03,
-     "rate": 71.4505,
-     "received_inr": 71163
+     "rate": 71.453,
+     "received_inr": 71165
     },
     "5000": {
      "fee_sgd": 17.18,
-     "rate": 71.4505,
-     "received_inr": 356025
+     "rate": 71.453,
+     "received_inr": 356037
     }
    }
   },
@@ -119,13 +119,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 70.862,
-     "received_inr": 70153
+     "rate": 71.3644,
+     "received_inr": 70651
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 70.862,
-     "received_inr": 353601
+     "rate": 71.3644,
+     "received_inr": 356108
     }
    }
   }
