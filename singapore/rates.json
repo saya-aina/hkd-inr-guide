@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T12:01:04Z",
+ "updated_at": "2026-12-27T13:00:57Z",
  "mid_market_rate": 71.4907,
  "providers": [
   {
@@ -19,25 +19,7 @@
      "received_inr": 340737
     }
    },
-   "collected_at": "2026-12-27T11:37:10.582751Z"
-  },
-  {
-   "id": "wise",
-   "name": "Wise",
-   "type": "moneyTransferProvider",
-   "via": "provider",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 4.03,
-     "rate": 71.4907,
-     "received_inr": 71203
-    },
-    "5000": {
-     "fee_sgd": 17.18,
-     "rate": 71.4907,
-     "received_inr": 356225
-    }
-   }
+   "collected_at": "2026-12-27T12:40:27.799337Z"
   },
   {
    "id": "ofx",
@@ -56,7 +38,25 @@
      "received_inr": 344950
     }
    },
-   "collected_at": "2026-12-27T10:37:41.040675Z"
+   "collected_at": "2026-12-27T12:36:50.557832Z"
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "type": "moneyTransferProvider",
+   "via": "provider",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 4.03,
+     "rate": 71.4907,
+     "received_inr": 71203
+    },
+    "5000": {
+     "fee_sgd": 17.18,
+     "rate": 71.4907,
+     "received_inr": 356225
+    }
+   }
   },
   {
    "id": "western-union",
@@ -92,7 +92,7 @@
      "received_inr": 346585
     }
    },
-   "collected_at": "2026-12-27T11:30:07.766665Z"
+   "collected_at": "2026-12-27T12:30:04.850320Z"
   },
   {
    "id": "currencyfair",
