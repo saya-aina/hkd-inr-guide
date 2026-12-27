@@ -1,25 +1,25 @@
 {
- "updated_at": "2026-12-27T01:00:51Z",
+ "updated_at": "2026-12-27T01:14:25Z",
  "mid_market_rate": 71.4907,
  "providers": [
   {
-   "id": "hsbc-sg",
-   "name": "HSBC Singapore",
+   "id": "ocbc",
+   "name": "OCBC",
    "type": "bank",
    "via": "wise-comparison",
    "quotes": {
     "1000": {
      "fee_sgd": 0.0,
-     "rate": 70.7104,
-     "received_inr": 70710
+     "rate": 69.3169,
+     "received_inr": 69317
     },
     "5000": {
      "fee_sgd": 0.0,
-     "rate": 70.7104,
-     "received_inr": 353552
+     "rate": 69.3169,
+     "received_inr": 346585
     }
    },
-   "collected_at": "2026-12-25T01:03:30Z"
+   "collected_at": "2026-12-27T00:30:04.534708Z"
   },
   {
    "id": "paypal",
@@ -93,25 +93,6 @@
      "received_inr": 354948
     }
    }
-  },
-  {
-   "id": "ocbc",
-   "name": "OCBC",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 0.0,
-     "rate": 69.3169,
-     "received_inr": 69317
-    },
-    "5000": {
-     "fee_sgd": 0.0,
-     "rate": 69.3169,
-     "received_inr": 346585
-    }
-   },
-   "collected_at": "2026-12-27T00:30:04.534708Z"
   },
   {
    "id": "currencyfair",
