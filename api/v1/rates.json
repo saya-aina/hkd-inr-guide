@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "generated_at": "2026-12-28T09:00:50Z",
+  "generated_at": "2026-12-28T09:01:58Z",
   "source_updated_at": "2026-12-28T09:00:46Z",
   "mid_market_rate": 11.9214,
   "mid_source": "wise",
@@ -688,39 +688,39 @@
       "type": "bank",
       "quotes": {
         "1000": {
-          "net_inr": 11692.75,
+          "net_inr": 11447.2,
           "effective_rate_inr_per_hkd": 11.6927,
-          "fee_hkd": 0,
+          "fee_hkd": 21,
           "fx_margin_pct": 1.92
         },
         "5000": {
-          "net_inr": 58463.74,
+          "net_inr": 58218.19,
           "effective_rate_inr_per_hkd": 11.6927,
-          "fee_hkd": 0,
+          "fee_hkd": 21,
           "fx_margin_pct": 1.92
         },
         "10000": {
-          "net_inr": 116927.48,
+          "net_inr": 116681.93,
           "effective_rate_inr_per_hkd": 11.6927,
-          "fee_hkd": 0,
+          "fee_hkd": 21,
           "fx_margin_pct": 1.92
         },
         "25000": {
-          "net_inr": 292318.69,
+          "net_inr": 292073.14,
           "effective_rate_inr_per_hkd": 11.6927,
-          "fee_hkd": 0,
+          "fee_hkd": 21,
           "fx_margin_pct": 1.92
         },
         "50000": {
-          "net_inr": 584637.38,
+          "net_inr": 584391.83,
           "effective_rate_inr_per_hkd": 11.6927,
-          "fee_hkd": 0,
+          "fee_hkd": 21,
           "fx_margin_pct": 1.92
         },
         "100000": {
-          "net_inr": 1169274.75,
+          "net_inr": 1169029.21,
           "effective_rate_inr_per_hkd": 11.6927,
-          "fee_hkd": 0,
+          "fee_hkd": 21,
           "fx_margin_pct": 1.92
         }
       },
@@ -737,9 +737,9 @@
         "high_value_friendly": true
       },
       "hk_license": null,
-      "nriremit_score": null,
-      "checked": false,
-      "last_verified": null,
+      "nriremit_score": 6.5,
+      "checked": true,
+      "last_verified": "2026-12-28",
       "service_notice": null,
       "live_source": "board",
       "profile_url": "https://nriremit.com/remittance.html?provider=federalbank"
