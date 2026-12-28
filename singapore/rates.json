@@ -1,25 +1,25 @@
 {
- "updated_at": "2026-12-28T11:01:12Z",
- "mid_market_rate": 71.9066,
+ "updated_at": "2026-12-28T12:00:52Z",
+ "mid_market_rate": 71.8248,
  "providers": [
   {
-   "id": "ofx",
-   "name": "OFX",
-   "type": "moneyTransferProvider",
+   "id": "ocbc",
+   "name": "OCBC",
+   "type": "bank",
    "via": "wise-comparison",
    "quotes": {
     "1000": {
-     "fee_sgd": 15.0,
-     "rate": 69.6602,
-     "received_inr": 68615
+     "fee_sgd": 0.0,
+     "rate": 70.0904,
+     "received_inr": 70090
     },
     "5000": {
-     "fee_sgd": 15.0,
-     "rate": 69.6602,
-     "received_inr": 347256
+     "fee_sgd": 0.0,
+     "rate": 70.0904,
+     "received_inr": 350452
     }
    },
-   "collected_at": "2026-12-28T10:37:29.339178Z"
+   "collected_at": "2026-12-28T11:30:03.764585Z"
   },
   {
    "id": "paypal",
@@ -29,16 +29,35 @@
    "quotes": {
     "1000": {
      "fee_sgd": 6.49,
-     "rate": 68.2297,
-     "received_inr": 67787
+     "rate": 68.2064,
+     "received_inr": 67763
     },
     "5000": {
      "fee_sgd": 6.49,
-     "rate": 68.2297,
-     "received_inr": 340705
+     "rate": 68.2064,
+     "received_inr": 340589
     }
    },
-   "collected_at": "2026-12-28T10:41:58.573349Z"
+   "collected_at": "2026-12-28T11:31:04.680024Z"
+  },
+  {
+   "id": "ofx",
+   "name": "OFX",
+   "type": "moneyTransferProvider",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 15.0,
+     "rate": 69.5968,
+     "received_inr": 68553
+    },
+    "5000": {
+     "fee_sgd": 15.0,
+     "rate": 69.5968,
+     "received_inr": 346940
+    }
+   },
+   "collected_at": "2026-12-28T10:37:29.339178Z"
   },
   {
    "id": "wise",
@@ -48,13 +67,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 4.03,
-     "rate": 71.9009,
-     "received_inr": 71611
+     "rate": 71.8248,
+     "received_inr": 71535
     },
     "5000": {
      "fee_sgd": 17.18,
-     "rate": 71.9066,
-     "received_inr": 358298
+     "rate": 71.8248,
+     "received_inr": 357890
     }
    }
   },
@@ -65,34 +84,15 @@
    "quotes": {
     "1000": {
      "fee_sgd": 3.5,
-     "rate": 71.8512,
-     "received_inr": 71600
+     "rate": 71.7849,
+     "received_inr": 71534
     },
     "5000": {
      "fee_sgd": 16.5,
-     "rate": 71.8512,
-     "received_inr": 358070
+     "rate": 71.7849,
+     "received_inr": 357740
     }
    }
-  },
-  {
-   "id": "ocbc",
-   "name": "OCBC",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 0.0,
-     "rate": 70.148,
-     "received_inr": 70148
-    },
-    "5000": {
-     "fee_sgd": 0.0,
-     "rate": 70.148,
-     "received_inr": 350740
-    }
-   },
-   "collected_at": "2026-12-28T10:30:05.554363Z"
   },
   {
    "id": "currencyfair",
@@ -119,13 +119,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 71.7163,
-     "received_inr": 70999
+     "rate": 71.7108,
+     "received_inr": 70994
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 71.7163,
-     "received_inr": 357864
+     "rate": 71.7108,
+     "received_inr": 357837
     }
    }
   }
