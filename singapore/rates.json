@@ -1,25 +1,25 @@
 {
- "updated_at": "2026-12-29T22:01:15Z",
- "mid_market_rate": 71.9475,
+ "updated_at": "2026-12-29T23:01:07Z",
+ "mid_market_rate": 71.9413,
  "providers": [
   {
-   "id": "ocbc",
-   "name": "OCBC",
-   "type": "bank",
+   "id": "ofx",
+   "name": "OFX",
+   "type": "moneyTransferProvider",
    "via": "wise-comparison",
    "quotes": {
     "1000": {
-     "fee_sgd": 0.0,
-     "rate": 69.9947,
-     "received_inr": 69995
+     "fee_sgd": 15.0,
+     "rate": 69.6417,
+     "received_inr": 68597
     },
     "5000": {
-     "fee_sgd": 0.0,
-     "rate": 69.9947,
-     "received_inr": 349973
+     "fee_sgd": 15.0,
+     "rate": 69.6417,
+     "received_inr": 347164
     }
    },
-   "collected_at": "2026-12-29T21:30:04.820541Z"
+   "collected_at": "2026-12-29T22:38:35.041210Z"
   },
   {
    "id": "paypal",
@@ -29,35 +29,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 6.49,
-     "rate": 68.3986,
-     "received_inr": 67955
+     "rate": 68.3865,
+     "received_inr": 67943
     },
     "5000": {
      "fee_sgd": 6.49,
-     "rate": 68.3986,
-     "received_inr": 341549
+     "rate": 68.3865,
+     "received_inr": 341489
     }
    },
-   "collected_at": "2026-12-29T21:50:53.150485Z"
-  },
-  {
-   "id": "hsbc-sg",
-   "name": "HSBC Singapore",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 0.0,
-     "rate": 71.3418,
-     "received_inr": 71342
-    },
-    "5000": {
-     "fee_sgd": 0.0,
-     "rate": 71.3418,
-     "received_inr": 356709
-    }
-   },
-   "collected_at": "2026-12-29T01:40:34Z"
+   "collected_at": "2026-12-29T22:43:18.117471Z"
   },
   {
    "id": "wise",
@@ -67,15 +48,34 @@
    "quotes": {
     "1000": {
      "fee_sgd": 4.03,
-     "rate": 71.9402,
-     "received_inr": 71650
+     "rate": 71.9413,
+     "received_inr": 71651
     },
     "5000": {
      "fee_sgd": 17.18,
-     "rate": 71.9475,
-     "received_inr": 358501
+     "rate": 71.9413,
+     "received_inr": 358471
     }
    }
+  },
+  {
+   "id": "hsbc-sg",
+   "name": "HSBC Singapore",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 0.0,
+     "rate": 71.3341,
+     "received_inr": 71334
+    },
+    "5000": {
+     "fee_sgd": 0.0,
+     "rate": 71.3341,
+     "received_inr": 356671
+    }
+   },
+   "collected_at": "2026-12-29T01:40:34Z"
   },
   {
    "id": "western-union",
@@ -84,34 +84,34 @@
    "quotes": {
     "1000": {
      "fee_sgd": 3.5,
-     "rate": 71.8319,
-     "received_inr": 71580
+     "rate": 71.8263,
+     "received_inr": 71575
     },
     "5000": {
      "fee_sgd": 16.5,
-     "rate": 71.8319,
-     "received_inr": 357974
+     "rate": 71.8263,
+     "received_inr": 357947
     }
    }
   },
   {
-   "id": "ofx",
-   "name": "OFX",
-   "type": "moneyTransferProvider",
+   "id": "ocbc",
+   "name": "OCBC",
+   "type": "bank",
    "via": "wise-comparison",
    "quotes": {
     "1000": {
-     "fee_sgd": 15.0,
-     "rate": 69.7115,
-     "received_inr": 68666
+     "fee_sgd": 0.0,
+     "rate": 69.9872,
+     "received_inr": 69987
     },
     "5000": {
-     "fee_sgd": 15.0,
-     "rate": 69.7115,
-     "received_inr": 347512
+     "fee_sgd": 0.0,
+     "rate": 69.9872,
+     "received_inr": 349936
     }
    },
-   "collected_at": "2026-12-29T20:37:49.233588Z"
+   "collected_at": "2026-12-29T22:30:07.669023Z"
   },
   {
    "id": "currencyfair",
