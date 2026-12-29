@@ -1,26 +1,7 @@
 {
- "updated_at": "2026-12-29T08:01:15Z",
- "mid_market_rate": 71.9612,
+ "updated_at": "2026-12-29T09:01:19Z",
+ "mid_market_rate": 71.9983,
  "providers": [
-  {
-   "id": "hsbc-sg",
-   "name": "HSBC Singapore",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 0.0,
-     "rate": 71.3557,
-     "received_inr": 71356
-    },
-    "5000": {
-     "fee_sgd": 0.0,
-     "rate": 71.3557,
-     "received_inr": 356778
-    }
-   },
-   "collected_at": "2026-12-29T01:40:34Z"
-  },
   {
    "id": "ocbc",
    "name": "OCBC",
@@ -29,16 +10,54 @@
    "quotes": {
     "1000": {
      "fee_sgd": 0.0,
-     "rate": 69.9913,
-     "received_inr": 69991
+     "rate": 69.9192,
+     "received_inr": 69919
     },
     "5000": {
      "fee_sgd": 0.0,
-     "rate": 69.9913,
-     "received_inr": 349957
+     "rate": 69.9192,
+     "received_inr": 349596
     }
    },
-   "collected_at": "2026-12-29T07:30:05.342890Z"
+   "collected_at": "2026-12-29T08:30:07.565460Z"
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "type": "moneyTransferProvider",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 6.48,
+     "rate": 68.3494,
+     "received_inr": 67906
+    },
+    "5000": {
+     "fee_sgd": 6.48,
+     "rate": 68.3494,
+     "received_inr": 341304
+    }
+   },
+   "collected_at": "2026-12-29T08:41:24.086545Z"
+  },
+  {
+   "id": "hsbc-sg",
+   "name": "HSBC Singapore",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 0.0,
+     "rate": 71.2928,
+     "received_inr": 71293
+    },
+    "5000": {
+     "fee_sgd": 0.0,
+     "rate": 71.2928,
+     "received_inr": 356464
+    }
+   },
+   "collected_at": "2026-12-29T01:40:34Z"
   },
   {
    "id": "wise",
@@ -48,53 +67,15 @@
    "quotes": {
     "1000": {
      "fee_sgd": 4.03,
-     "rate": 71.9535,
-     "received_inr": 71664
+     "rate": 72.006,
+     "received_inr": 71716
     },
     "5000": {
      "fee_sgd": 17.18,
-     "rate": 71.9612,
-     "received_inr": 358570
+     "rate": 71.9983,
+     "received_inr": 358755
     }
    }
-  },
-  {
-   "id": "ofx",
-   "name": "OFX",
-   "type": "moneyTransferProvider",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 15.0,
-     "rate": 69.7294,
-     "received_inr": 68683
-    },
-    "5000": {
-     "fee_sgd": 15.0,
-     "rate": 69.7294,
-     "received_inr": 347601
-    }
-   },
-   "collected_at": "2026-12-29T06:39:13.326984Z"
-  },
-  {
-   "id": "paypal",
-   "name": "PayPal",
-   "type": "moneyTransferProvider",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 6.49,
-     "rate": 68.4087,
-     "received_inr": 67965
-    },
-    "5000": {
-     "fee_sgd": 6.49,
-     "rate": 68.4087,
-     "received_inr": 341600
-    }
-   },
-   "collected_at": "2026-12-29T07:37:34.458258Z"
   },
   {
    "id": "western-union",
@@ -114,19 +95,38 @@
    }
   },
   {
+   "id": "ofx",
+   "name": "OFX",
+   "type": "moneyTransferProvider",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 15.0,
+     "rate": 69.6693,
+     "received_inr": 68624
+    },
+    "5000": {
+     "fee_sgd": 15.0,
+     "rate": 69.6693,
+     "received_inr": 347302
+    }
+   },
+   "collected_at": "2026-12-29T08:39:13.544583Z"
+  },
+  {
    "id": "currencyfair",
    "name": "CurrencyFair",
    "via": "provider",
    "quotes": {
     "1000": {
      "fee_sgd": 1.68,
-     "rate": 71.418,
-     "received_inr": 71298
+     "rate": 71.4795,
+     "received_inr": 71360
     },
     "5000": {
      "fee_sgd": 1.68,
-     "rate": 71.418,
-     "received_inr": 356970
+     "rate": 71.4795,
+     "received_inr": 357278
     }
    }
   },
@@ -138,13 +138,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 71.8165,
-     "received_inr": 71098
+     "rate": 71.866,
+     "received_inr": 71147
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 71.8165,
-     "received_inr": 358364
+     "rate": 71.866,
+     "received_inr": 358611
     }
    }
   }
