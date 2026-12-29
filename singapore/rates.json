@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-29T16:01:25Z",
- "mid_market_rate": 72.0235,
+ "updated_at": "2026-12-29T17:01:15Z",
+ "mid_market_rate": 71.9631,
  "providers": [
   {
    "id": "ocbc",
@@ -10,16 +10,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 0.0,
-     "rate": 70.0989,
-     "received_inr": 70099
+     "rate": 70.0245,
+     "received_inr": 70025
     },
     "5000": {
      "fee_sgd": 0.0,
-     "rate": 70.0989,
-     "received_inr": 350494
+     "rate": 70.0245,
+     "received_inr": 350123
     }
    },
-   "collected_at": "2026-12-29T15:30:06.162555Z"
+   "collected_at": "2026-12-29T16:30:08.386779Z"
   },
   {
    "id": "wise",
@@ -29,13 +29,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 4.03,
-     "rate": 72.03,
-     "received_inr": 71740
+     "rate": 71.9631,
+     "received_inr": 71673
     },
     "5000": {
      "fee_sgd": 17.18,
-     "rate": 72.0235,
-     "received_inr": 358880
+     "rate": 71.9631,
+     "received_inr": 358579
     }
    }
   },
@@ -64,16 +64,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 6.49,
-     "rate": 68.4044,
-     "received_inr": 67961
+     "rate": 68.3875,
+     "received_inr": 67944
     },
     "5000": {
      "fee_sgd": 6.49,
-     "rate": 68.4044,
-     "received_inr": 341578
+     "rate": 68.3875,
+     "received_inr": 341494
     }
    },
-   "collected_at": "2026-12-29T15:49:12.263010Z"
+   "collected_at": "2026-12-29T16:50:03.961591Z"
   },
   {
    "id": "hsbc-sg",
@@ -83,13 +83,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 0.0,
-     "rate": 71.448,
-     "received_inr": 71448
+     "rate": 71.3722,
+     "received_inr": 71372
     },
     "5000": {
      "fee_sgd": 0.0,
-     "rate": 71.448,
-     "received_inr": 357240
+     "rate": 71.3722,
+     "received_inr": 356861
     }
    },
    "collected_at": "2026-12-29T01:40:34Z"
@@ -102,16 +102,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 15.0,
-     "rate": 69.8002,
-     "received_inr": 68753
+     "rate": 69.7453,
+     "received_inr": 68699
     },
     "5000": {
      "fee_sgd": 15.0,
-     "rate": 69.8002,
-     "received_inr": 347954
+     "rate": 69.7453,
+     "received_inr": 347681
     }
    },
-   "collected_at": "2026-12-29T14:37:26.718619Z"
+   "collected_at": "2026-12-29T16:38:53.254708Z"
   },
   {
    "id": "currencyfair",
@@ -120,13 +120,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 1.68,
-     "rate": 71.5415,
-     "received_inr": 71422
+     "rate": 71.4795,
+     "received_inr": 71360
     },
     "5000": {
      "fee_sgd": 1.68,
-     "rate": 71.5415,
-     "received_inr": 357588
+     "rate": 71.4795,
+     "received_inr": 357278
     }
    }
   },
@@ -138,13 +138,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 71.8346,
-     "received_inr": 71116
+     "rate": 71.7794,
+     "received_inr": 71062
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 71.8346,
-     "received_inr": 358455
+     "rate": 71.7794,
+     "received_inr": 358179
     }
    }
   }
