@@ -3,7 +3,8 @@ HKD to INR remittance rate scraper.
 
 Writes rates.json with:
   - mid_market_rate: Wise's quoted rate (its mid-market rate, no markup) when
-    the Wise comparison call works; otherwise fawazahmed0/currency-api via
+    the Wise comparison call works (a failed call reuses the last Wise rate for
+    up to WISE_MID_CARRY_HOURS); otherwise fawazahmed0/currency-api via
     jsDelivr (free, keyless, updated daily). mid_source says which one.
   - providers[].fee_flat_hkd / fx_margin_pct: live for providers with
     public APIs; omitted for the rest so the frontend falls back to curated
@@ -662,6 +663,35 @@ CURATED_ONLY = [
 ]  # must match PROVIDERS in assets/providers.js (15 in total)
 
 
+# How long a failed Wise call may reuse the last Wise mid-market rate before
+# falling back to the daily currency-api feed (and tripping the health check).
+WISE_MID_CARRY_HOURS = 3
+
+
+def _carried_wise_mid(feed_mid: float | None) -> float | None:
+    """Last Wise mid rate from rates.json, if it is recent enough to reuse.
+
+    Age is taken from the carried Wise provider's fetched_at, which stays at
+    the time of the last successful Wise call (the [carry] step keeps the old
+    value), so repeated failures age it out instead of renewing it forever.
+    """
+    try:
+        old = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        rate = float(old.get("mid_market_rate") or 0)
+        wise_prev = next(p for p in old.get("providers", []) if p.get("id") == "wise")
+        if old.get("mid_source") != "wise" or rate <= 0 or wise_prev.get("source") != "api":
+            return None
+        fetched = dt.datetime.strptime(wise_prev["fetched_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    except Exception:
+        return None
+    age_h = (dt.datetime.now(dt.timezone.utc) - fetched).total_seconds() / 3600
+    if age_h > WISE_MID_CARRY_HOURS:
+        return None
+    if feed_mid and abs(rate / feed_mid - 1) > 0.01:
+        return None
+    return rate
+
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -685,6 +715,15 @@ def main() -> int:
                 f"[mid-market] Wise rate {wise_rate} differs >1% from feed {feed_mid}; using feed",
                 file=sys.stderr,
             )
+    if mid_source != "wise" and wise is None:
+        carried = _carried_wise_mid(feed_mid)
+        if carried:
+            print(
+                f"[mid-market] Wise call failed; keeping previous Wise mid {carried} "
+                f"(max {WISE_MID_CARRY_HOURS} h) instead of falling back to the feed",
+                file=sys.stderr,
+            )
+            mid, mid_source = carried, "wise"
     if mid is None:
         print(
             "No mid-market rate; refusing to write rates.json with stale data.",
