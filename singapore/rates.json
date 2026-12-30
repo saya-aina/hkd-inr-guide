@@ -1,62 +1,25 @@
 {
- "updated_at": "2026-12-30T21:01:09Z",
- "mid_market_rate": 71.9831,
+ "updated_at": "2026-12-30T21:51:25Z",
+ "mid_market_rate": 72.0351,
  "providers": [
   {
-   "id": "hsbc-sg",
-   "name": "HSBC Singapore",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 0.0,
-     "rate": 71.3751,
-     "received_inr": 71375
-    },
-    "5000": {
-     "fee_sgd": 0.0,
-     "rate": 71.3751,
-     "received_inr": 356876
-    }
-   },
-   "collected_at": "2026-12-29T01:40:34Z"
-  },
-  {
-   "id": "ocbc",
-   "name": "OCBC",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 0.0,
-     "rate": 69.8867,
-     "received_inr": 69887
-    },
-    "5000": {
-     "fee_sgd": 0.0,
-     "rate": 69.8867,
-     "received_inr": 349433
-    }
-   },
-   "collected_at": "2026-12-30T20:30:05.913728Z"
-  },
-  {
-   "id": "wise",
-   "name": "Wise",
+   "id": "paypal",
+   "name": "PayPal",
    "type": "moneyTransferProvider",
-   "via": "provider",
+   "via": "wise-comparison",
    "quotes": {
     "1000": {
-     "fee_sgd": 4.03,
-     "rate": 71.9831,
-     "received_inr": 71693
+     "fee_sgd": 6.5,
+     "rate": 68.8593,
+     "received_inr": 68412
     },
     "5000": {
-     "fee_sgd": 17.18,
-     "rate": 71.9831,
-     "received_inr": 358679
+     "fee_sgd": 6.5,
+     "rate": 68.8593,
+     "received_inr": 343849
     }
-   }
+   },
+   "collected_at": "2026-12-30T20:44:40.685982Z"
   },
   {
    "id": "ofx",
@@ -66,35 +29,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 15.0,
-     "rate": 69.7111,
-     "received_inr": 68665
+     "rate": 69.7459,
+     "received_inr": 68700
     },
     "5000": {
      "fee_sgd": 15.0,
-     "rate": 69.7111,
-     "received_inr": 347510
+     "rate": 69.7459,
+     "received_inr": 347683
     }
    },
    "collected_at": "2026-12-30T20:38:24.817430Z"
-  },
-  {
-   "id": "paypal",
-   "name": "PayPal",
-   "type": "moneyTransferProvider",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 6.5,
-     "rate": 68.8249,
-     "received_inr": 68378
-    },
-    "5000": {
-     "fee_sgd": 6.5,
-     "rate": 68.8249,
-     "received_inr": 343677
-    }
-   },
-   "collected_at": "2026-12-30T20:44:40.685982Z"
   },
   {
    "id": "western-union",
@@ -114,19 +58,75 @@
    }
   },
   {
+   "id": "ocbc",
+   "name": "OCBC",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 0.0,
+     "rate": 69.9215,
+     "received_inr": 69922
+    },
+    "5000": {
+     "fee_sgd": 0.0,
+     "rate": 69.9215,
+     "received_inr": 349608
+    }
+   },
+   "collected_at": "2026-12-30T21:30:04.499682Z"
+  },
+  {
+   "id": "hsbc-sg",
+   "name": "HSBC Singapore",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 0.0,
+     "rate": 71.4107,
+     "received_inr": 71411
+    },
+    "5000": {
+     "fee_sgd": 0.0,
+     "rate": 71.4107,
+     "received_inr": 357054
+    }
+   },
+   "collected_at": "2026-12-29T01:40:34Z"
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "type": "moneyTransferProvider",
+   "via": "provider",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 4.03,
+     "rate": 72.0371,
+     "received_inr": 71747
+    },
+    "5000": {
+     "fee_sgd": 17.18,
+     "rate": 72.0351,
+     "received_inr": 358938
+    }
+   }
+  },
+  {
    "id": "currencyfair",
    "name": "CurrencyFair",
    "via": "provider",
    "quotes": {
     "1000": {
      "fee_sgd": 1.68,
-     "rate": 71.4695,
-     "received_inr": 71350
+     "rate": 71.4795,
+     "received_inr": 71360
     },
     "5000": {
      "fee_sgd": 1.68,
-     "rate": 71.4695,
-     "received_inr": 357227
+     "rate": 71.4795,
+     "received_inr": 357278
     }
    }
   },
@@ -138,13 +138,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 71.781,
-     "received_inr": 71063
+     "rate": 71.77,
+     "received_inr": 71052
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 71.781,
-     "received_inr": 358187
+     "rate": 71.77,
+     "received_inr": 358132
     }
    }
   }
