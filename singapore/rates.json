@@ -1,7 +1,26 @@
 {
- "updated_at": "2026-12-31T23:30:48Z",
+ "updated_at": "2026-12-31T23:54:04Z",
  "mid_market_rate": 71.6354,
  "providers": [
+  {
+   "id": "ocbc",
+   "name": "OCBC",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 30.0,
+     "rate": 69.5612,
+     "received_inr": 67474
+    },
+    "5000": {
+     "fee_sgd": 30.0,
+     "rate": 69.5612,
+     "received_inr": 345719
+    }
+   },
+   "collected_at": "2026-12-31T23:30:10.745324Z"
+  },
   {
    "id": "paypal",
    "name": "PayPal",
@@ -56,25 +75,6 @@
      "received_inr": 356531
     }
    }
-  },
-  {
-   "id": "ocbc",
-   "name": "OCBC",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 30.0,
-     "rate": 69.5612,
-     "received_inr": 67474
-    },
-    "5000": {
-     "fee_sgd": 30.0,
-     "rate": 69.5612,
-     "received_inr": 345719
-    }
-   },
-   "collected_at": "2026-12-31T23:30:10.745324Z"
   },
   {
    "id": "wise",
