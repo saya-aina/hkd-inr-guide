@@ -46,7 +46,7 @@ def page(slug, title, desc, eyebrow, h1, sub, body, faqs, crumbs, published, mod
     nav = NAV.replace('<a href="providers.html" class="nav-prov">', '<a href="providers.html" class="nav-prov active">') if slug != "compare.html" else NAV
     schema = [ld({"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc,
                   "datePublished": published, "dateModified": modified, "mainEntityOfPage": url,
-                  "author": {"@type": "Person", "name": "Vinod Bangera"},
+                  "author": {"@type": "Organization", "name": "nriremit"},
                   "publisher": {"@type": "Organization", "name": "nriremit", "logo": {"@type": "ImageObject", "url": SITE + "logo.png"}}})]
     if faqs:
         schema.append(ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
