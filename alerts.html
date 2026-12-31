@@ -99,6 +99,8 @@ f.addEventListener("submit", async e => {
     await fetch(BREVO_FORM_URL, { method: "POST", mode: "no-cors", body: new FormData(f) });
     msg.textContent = "Almost done: check your inbox and confirm your email to start the alerts. If it is not there in a few minutes, check your Spam or Promotions folder.";
     f.reset();
+    // Counts a submitted form, not a confirmed subscriber (Brevo confirms by email).
+    if (window.gtag) window.gtag("event", "rate_alert_signup", { corridor: "hk" });
   } catch (err) { msg.textContent = "Something went wrong. Please try again."; }
 });
 </script>
