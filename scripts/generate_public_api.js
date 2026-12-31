@@ -98,6 +98,7 @@ function buildProviderRecord(sandbox, id, ratesByAmount) {
     hk_license: p.hk_license ? { entity: p.hk_license.entity, licence_no: p.hk_license.licence_no, regulator: p.hk_license.regulator } : null,
     nriremit_score: score ? score.total : null,
     checked: !!p.last_verified,
+    ranked: !!p.last_verified && !p.manual_quote && !p.service_notice,
     last_verified: p.last_verified || null,
     service_notice: p.service_notice || null,
     live_source: ratesData_liveSourceFor(ratesByAmount, p.id),
@@ -147,7 +148,7 @@ function main() {
   // amount. Never crown an outage-flagged provider even if its last-known
   // figure would otherwise rank first (see remittance.html's isRankable()).
   const bestValue = providers
-    .filter((p) => p.checked && !p.service_notice && p.type === "fintech" && p.quotes[10000])
+    .filter((p) => p.ranked && p.type === "fintech" && p.quotes[10000])
     .sort((a, b) => b.quotes[10000].net_inr - a.quotes[10000].net_inr)[0];
 
   const out = {

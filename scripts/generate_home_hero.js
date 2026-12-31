@@ -9,7 +9,7 @@
  * interactive comparison on remittance.html.
  *
  * Ranking rule — deliberately the same as the rest of the site:
- *   - only providers marked `checked` (independently verified, dated) are ranked;
+ *   - only providers marked `ranked` (verified, dated, and not a hand-typed quote) are ranked;
  *   - providers with a service_notice (reported outage) are never ranked;
  *   - banks are excluded from the top 3, matching the homepage widget's old
  *     `!p.group` rule and the API's best_value_provider_id rule.
@@ -59,7 +59,7 @@ function esc(s) {
 const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
 
 function isRankable(p) {
-  return p.checked && !p.service_notice;
+  return p.ranked && !p.service_notice;
 }
 
 function pill(p) {
