@@ -83,7 +83,7 @@
 
 <section class="hero">
   <div>
-    <div class="hero-badge"><span class="dot"></span> Compare <span id="providerCount">15</span> providers · Hong Kong → India</div>
+    <div class="hero-badge"><span class="dot"></span> Compare <span id="providerCount">16</span> providers · Hong Kong → India</div>
 
     <h1 class="hero-head">Compare HKD to INR rates before you send from <span class="accent">Hong Kong</span>.</h1>
     <p class="hero-sub">Live, dated rates with each provider&rsquo;s fee already included, so you can see what actually reaches India. New to this? Read <a href="send-money-hong-kong-to-india.html">the complete guide to sending money from Hong Kong to India</a>.</p>
@@ -261,6 +261,7 @@
     try {
       const n = PROVIDERS.length, sp = document.getElementById("statProviders");
       if (sp) sp.textContent = n;
+      const pc = document.getElementById("providerCount"); if (pc) pc.textContent = n;
       if (cta) cta.innerHTML = "Compare all " + n + " &amp; send";
       if (cta2) cta2.textContent = "See all " + n + " providers \u2192";
     } catch (_) {}
