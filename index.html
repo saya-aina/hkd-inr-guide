@@ -224,7 +224,7 @@
 (function () {
   // Re-renders the hero's top-3 panel when the amount changes. The server-sent version
   // (scripts/generate_home_hero.js) covers HK$10,000; keep markup and rules in step with it.
-  //   rank rule : last_verified (checked) && no service_notice && not a bank && within the provider's per-transfer cap
+  //   rank rule : last_verified (checked) && not a manual quote && no service_notice && not a bank && within the provider's per-transfer cap
   //   saving    : best ranked vs HSBC HK's board rate, same amount; omitted unless positive
   const hkdEl = document.getElementById("hkd");
   const box = document.getElementById("heroQuotes");
@@ -233,7 +233,7 @@
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const PAGES = { wise: "rates-wise-hkd-inr-today.html", wu: "western-union-hkd-to-inr.html", ofx: "ofx-hkd-to-inr.html", mg: "moneygram-hkd-to-inr.html", wirebarley: "wirebarley-hkd-to-inr.html", currencyfair: "currencyfair-hkd-to-inr.html", panda: "panda-remit-review.html" };
   const within = (p, hkd) => !p.max_single_transfer_hkd || hkd <= p.max_single_transfer_hkd;
-  const ok = p => p.last_verified && !p.service_notice;
+  const ok = p => p.last_verified && !p.manual_quote && !p.service_notice;
 
   function renderHero(hkd, mid, ranked) {
     const hsbc = PROVIDERS.find(p => p.id === "hsbc");

@@ -49,8 +49,8 @@ function main() {
     // indicative/unverified ones — same ordering rule as remittance.html's own
     // isRankable()-based sort, so the static table and the JS one never disagree.
     .sort((a, b) => {
-      const aRank = a.p.checked && !a.p.service_notice ? 0 : 1;
-      const bRank = b.p.checked && !b.p.service_notice ? 0 : 1;
+      const aRank = a.p.ranked ? 0 : 1;
+      const bRank = b.p.ranked ? 0 : 1;
       if (aRank !== bRank) return aRank - bRank;
       return b.q.net_inr - a.q.net_inr;
     });
@@ -61,7 +61,7 @@ function main() {
   let html = "";
   // Text version of the JS "HKD to INR snapshot today" box, so the best-rate summary is
   // in the server-sent HTML too (the JS box is filled in client-side).
-  const ranked = rows.filter(({ p }) => p.checked && !p.service_notice);
+  const ranked = rows.filter(({ p }) => p.ranked);
   if (ranked.length) {
     const bestNet = ranked[0];
     const bestRate = ranked.slice().sort((x, y) => y.q.effective_rate_inr_per_hkd - x.q.effective_rate_inr_per_hkd)[0];
