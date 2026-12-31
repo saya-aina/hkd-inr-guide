@@ -83,7 +83,7 @@
 
 <section class="hero">
   <div>
-    <div class="hero-badge"><span class="dot"></span> Compare <span id="providerCount">15</span> providers · Hong Kong → India</div>
+    <div class="hero-badge"><span class="dot"></span> Compare <span id="providerCount">16</span> providers · Hong Kong → India</div>
 
     <h1 class="hero-head">Compare HKD to INR rates before you send from <span class="accent">Hong Kong</span>.</h1>
     <p class="hero-sub">Live, dated rates with each provider&rsquo;s fee already included, so you can see what actually reaches India. New to this? Read <a href="send-money-hong-kong-to-india.html">the complete guide to sending money from Hong Kong to India</a>.</p>
@@ -125,10 +125,13 @@
   <p class="hq-foot">Rates generated 2026-12-31 12:00 UTC · mid-market 11.9200 · indicative, not a quote</p>
 </div>
 <!-- HERO_QUOTES_END -->
-    <a href="remittance.html" id="widgetCta" class="go-btn widget-cta">Compare all 15 &amp; send</a>
-    <div class="widget-chips">
-      <span class="mini-badge" title="Several providers accept Hong Kong's iAM Smart digital ID for onboarding — no document upload needed.">iAM Smart ready</span>
-      <span class="mini-badge" title="Several providers process on Saturday and Sunday, with no Hong Kong weekend FX lag.">Weekend FX</span>
+    <a href="remittance.html" id="widgetCta" class="go-btn widget-cta">Compare all 16 &amp; send</a>
+    <div class="widget-chips" aria-label="Show only providers that offer">
+      <a class="mini-badge badge-link" data-filter="iam_smart" href="remittance.html?filter=iam_smart#providers" title="Providers that accept Hong Kong's iAM Smart digital ID for onboarding. Tap to filter the comparison.">iAM Smart ready</a>
+      <a class="mini-badge badge-link" data-filter="weekend" href="remittance.html?filter=weekend#providers" title="Providers that process on Saturday and Sunday. Tap to filter the comparison.">Weekend FX</a>
+      <a class="mini-badge badge-link" data-filter="fps" href="remittance.html?filter=fps#providers" title="Providers you can fund with Hong Kong's Faster Payment System. Tap to filter the comparison.">Fund by FPS</a>
+      <a class="mini-badge badge-link" data-filter="firc" href="remittance.html?filter=firc#providers" title="Providers that support an e-FIRC for your tax records. Tap to filter the comparison.">e-FIRC</a>
+      <a class="mini-badge badge-link" data-filter="nre" href="remittance.html?filter=nre#providers" title="Providers that can pay into an NRE account. Tap to filter the comparison.">NRE direct</a>
     </div>
   </div>
 </section>
@@ -171,7 +174,7 @@
 </section>
 
 <div class="stats-band">
-  <div class="stat-item"><div class="big">15</div><div class="label">Providers compared</div></div>
+  <div class="stat-item"><div class="big" id="statProviders">16</div><div class="label">Providers compared</div></div>
   <div class="stat-item"><div class="big">Hourly</div><div class="label">Mid-market rate updates</div></div>
   <div class="stat-item"><div class="big">0 ₹</div><div class="label">Added to your fee for using us</div></div>
   <div class="stat-item"><div class="big">HK→IN</div><div class="label">One corridor, independent</div></div>
@@ -257,8 +260,17 @@
     const mid = window.__midRate, hkd = parseFloat(hkdEl.value) || 0;
     const cta = document.getElementById("widgetCta"), cta2 = document.getElementById("heroCta");
     const q = hkd ? "?amount=" + hkd : "";
+    // Keep provider counts in step with the data so copy cannot drift from the list.
+    try {
+      const n = PROVIDERS.length, sp = document.getElementById("statProviders");
+      if (sp) sp.textContent = n;
+      const pc = document.getElementById("providerCount"); if (pc) pc.textContent = n;
+      if (cta) cta.innerHTML = "Compare all " + n + " &amp; send";
+      if (cta2) cta2.textContent = "See all " + n + " providers \u2192";
+    } catch (_) {}
     if (cta) cta.href = "remittance.html" + q;
     if (cta2) cta2.href = "remittance.html" + q;
+    document.querySelectorAll("a.badge-link[data-filter]").forEach(a => { a.href = "remittance.html?filter=" + a.dataset.filter + (hkd ? "&amount=" + hkd : "") + "#providers"; });
     // Keep whatever is already on screen (the server-sent top 3) unless we can compute a real replacement.
     if (!box || !mid || !hkd) return;
     const ranked = PROVIDERS.filter(p => ok(p) && !p.group && within(p, hkd))

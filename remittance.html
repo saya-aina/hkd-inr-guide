@@ -635,6 +635,14 @@ document.querySelectorAll(".filter-chip").forEach(chip => {
 });
 hkdEl.addEventListener("input", render);
 sortEl.addEventListener("change", render);
+// Deep link from the homepage badges: ?filter=iam_smart,weekend ticks those filters.
+try {
+  const want = (new URLSearchParams(location.search).get("filter") || "").split(",").map(x => x.trim()).filter(Boolean);
+  document.querySelectorAll("[data-filter]").forEach(cb => {
+    if (want.includes(cb.dataset.filter) && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event("change", { bubbles: true })); }
+  });
+  if (want.length) { const fb = document.querySelector(".filters-block"); if (fb) fb.classList.add("filters-open"); }
+} catch (_) {}
 
 /* "Send for" presets — one tap pre-applies a filter + sort combination for a
    common reason to send money. Doesn't touch the amount field. */
