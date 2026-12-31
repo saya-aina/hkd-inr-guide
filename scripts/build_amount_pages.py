@@ -131,7 +131,7 @@ for slug, fn in PAGES.items():
     path = ROOT / slug; old = path.read_text(encoding="utf-8")
     new, n = CONT.subn(lambda m: m.group(1) + block(fn()) + m.group(2), old)
     if n != 1: raise SystemExit(f"{slug}: container not found ({n})")
-    new = TS.sub(lambda m: m.group(1) + f"Updated {when(AS_OF)}. Rates refresh hourly; figures are indicative, not a quote." + m.group(2), new)
+    new = TS.sub(lambda m: m.group(1) + f"Updated {when(AS_OF)}. Live rates refresh every 30 minutes; figures are indicative, not a quote." + m.group(2), new)
     if new == old: continue
     path.write_text(new, encoding="utf-8")
     pat = re.compile(r"(<loc>" + re.escape(SITE + slug) + r"</loc><lastmod>)[0-9-]+(</lastmod>)")
