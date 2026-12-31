@@ -85,13 +85,10 @@
   <div>
     <div class="hero-badge"><span class="dot"></span> Compare <span id="providerCount">15</span> providers · Hong Kong → India</div>
 
-    <h1 class="hero-head">The one-stop money-transfer guide for NRIs in <span class="accent">Hong Kong</span>.</h1>
-    <p class="hero-sub">Compare HKD to INR rates and send money from Hong Kong to India, with live, dated provider rates. New to this? Read <a href="send-money-hong-kong-to-india.html">the complete guide to sending money from Hong Kong to India</a>.</p>
-    <p class="hero-sub"><strong>New:</strong> sending from Singapore? <a href="/singapore/">Compare SGD to INR rates</a> (test page, updated hourly).</p>
-    <p class="hero-sub">Save money on your transfers to India, and sidestep the operational and compliance rigmarole that trips most people up. While you&rsquo;re here, catch India&rsquo;s top stories &mdash; and a weekly Narayan Uncle strip.</p>
+    <h1 class="hero-head">Compare HKD to INR rates before you send from <span class="accent">Hong Kong</span>.</h1>
+    <p class="hero-sub">Live, dated rates with each provider&rsquo;s fee already included, so you can see what actually reaches India. New to this? Read <a href="send-money-hong-kong-to-india.html">the complete guide to sending money from Hong Kong to India</a>.</p>
     <div class="hero-ctas">
-      <a href="remittance.html" class="cta-pill">Compare HKD → INR rates →</a>
-      <a href="mumbai-buzurg.html" class="cta-pill ghost">Read the latest strip ↓</a>
+      <a href="remittance.html" id="heroCta" class="cta-pill">See all 15 providers →</a>
     </div>
 
     <p class="trust-strip">Independent &middot; focused on the Hong Kong &rarr; India corridor &middot; built on hands-on NRI-banking and compliance experience &middot; <a href="methodology.html#money">How we make money &rarr;</a></p>
@@ -101,15 +98,34 @@
     </div>
   </div>
   <div class="widget">
-    <div class="widget-head"><span class="widget-title">Transfer Money</span><span class="live-badge" id="midRateLabel">Mid-market rate</span></div>
-    <div class="widget-swap">
-      <div class="widget-field"><div style="flex:1"><label>You send</label><input id="hkd" class="widget-amount" type="number" inputmode="decimal" value="10000" min="0" step="100" aria-label="Amount to send in HKD"></div><span class="currency-chip"><span class="flag">🇭🇰</span> HKD</span></div>
-      <div class="rate-chip" id="widgetRateChip">1 HKD <span class="arrow">→</span> — INR</div>
-      <div class="widget-field receive"><div style="flex:1"><label>They receive</label><div class="amount-display" id="widgetReceiveDisplay">—</div></div><span class="currency-chip"><span class="flag">🇮🇳</span> INR</span></div>
-    </div>
-    <div class="widget-via" id="widgetVia"></div>
-    <a href="remittance.html" id="widgetCta" class="go-btn widget-cta">Compare &amp; send</a>
-    <div class="widget-foot"><span id="widgetMid" class="widget-mid"></span><span class="best-rate-tag" id="widgetTag">Mid-market</span></div>
+    <div class="widget-head"><span class="widget-title">Top 3 for your transfer</span><span class="live-badge" id="midRateLabel">Mid-market rate</span></div>
+    <div class="widget-field"><div style="flex:1"><label for="hkd">You send</label><input id="hkd" class="widget-amount" type="number" inputmode="decimal" value="10000" min="0" step="100" aria-label="Amount to send in HKD"></div><span class="currency-chip"><span class="flag">🇭🇰</span> HKD</span></div>
+    <!-- HERO_QUOTES_START -->
+<!-- Generated hourly by scripts/generate_home_hero.js from api/v1/rates.json. The inline script
+     below re-renders this panel when the visitor changes the amount (keep markup in step). -->
+<div id="heroQuotes" data-amount="10000">
+  <p class="hq-save"><strong>+₹8,797</strong> more than HSBC HK's board rate today <span class="hq-save-sub">(Wise vs HSBC HK, fees included)</span></p>
+  <ol class="hq-list">
+    <li class="hq-row hq-best">
+      <span class="hq-rank">1</span>
+      <div class="hq-main"><span class="hq-name"><a href="rates-wise-hkd-inr-today.html">Wise</a></span><span class="status-pill live">Live</span><span class="hq-meta">Fee HK$60.62 included · Seconds</span></div>
+      <div class="hq-amt"><span class="hq-inr">₹1,18,742</span><span class="hq-rate">11.9466 per HK$</span></div>
+    </li>
+    <li class="hq-row">
+      <span class="hq-rank">2</span>
+      <div class="hq-main"><span class="hq-name"><a href="wirebarley-hkd-to-inr.html">WireBarley</a></span><span class="status-pill checked">Checked</span><span class="hq-meta">Fee HK$20.00 included · 1–2 Days</span></div>
+      <div class="hq-amt"><span class="hq-inr">₹1,18,391</span><span class="hq-rate">11.8391 per HK$</span></div>
+    </li>
+    <li class="hq-row">
+      <span class="hq-rank">3</span>
+      <div class="hq-main"><span class="hq-name"><a href="moneygram-hkd-to-inr.html">MoneyGram</a></span><span class="status-pill checked">Checked</span><span class="hq-meta">Fee HK$8.00 included · 1 Day</span></div>
+      <div class="hq-amt"><span class="hq-inr">₹1,18,295</span><span class="hq-rate">11.8295 per HK$</span></div>
+    </li>
+  </ol>
+  <p class="hq-foot">Rates generated 2026-12-31 09:08 UTC · mid-market 11.9466 · indicative, not a quote</p>
+</div>
+<!-- HERO_QUOTES_END -->
+    <a href="remittance.html" id="widgetCta" class="go-btn widget-cta">Compare all 15 &amp; send</a>
     <div class="widget-chips">
       <span class="mini-badge" title="Several providers accept Hong Kong's iAM Smart digital ID for onboarding — no document upload needed.">iAM Smart ready</span>
       <span class="mini-badge" title="Several providers process on Saturday and Sunday, with no Hong Kong weekend FX lag.">Weekend FX</span>
@@ -119,7 +135,7 @@
 
 <section>
   <div class="section-head">
-    <div><h2>Why nriremit?</h2><p class="meta">Four reasons to make this your HK → India home.</p></div>
+    <div><h2>Why nriremit?</h2><p class="meta">Three reasons to make this your HK → India home.</p></div>
   </div>
   <div class="features-with-strip">
     <div class="features-grid">
@@ -150,30 +166,6 @@
         <p>"Zero fee is cheapest." "NRE interest is taxable." "Comparison sites mark up prices." Eight common misconceptions, calmly corrected.</p>
         <span class="feature-link">Clear the air →</span>
       </a>
-
-      <a href="india-beat.html" class="feature-card">
-        <div class="feature-icon green">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        </div>
-        <h3>News from home, every week</h3>
-        <p>India Beat — a weekly round-up of the news from home that matters to NRIs — markets, policy, health and sport. The stories you miss between work hours and sleep.</p>
-        <span class="feature-link">This week's edition →</span>
-      </a>
-
-    </div>
-
-    <div class="strip-col">
-    <a href="mumbai-buzurg.html" class="citizen-sidebar" aria-label="Read Mumbai Buzurg — the latest strip">
-      <div class="citizen-sidebar-banner">
-        <span class="citizen-sidebar-eyebrow">Mumbai Buzurg</span>
-        <span class="citizen-sidebar-ep">Latest · 25 Dec</span>
-      </div>
-      <img src="assets/cartoon-make-my-day.jpg" width="1200" height="715" alt="Latest Mumbai Buzurg strip, a Clint Eastwood tribute: Narayan Uncle growls at a garbage-tosser, Go ahead, make my day" loading="lazy">
-      <div class="citizen-sidebar-foot">
-        <span>Read full strip</span>
-        <span class="arrow">→</span>
-      </div>
-        </a>
     </div>
   </div>
 </section>
@@ -184,57 +176,10 @@
   <div class="stat-item"><div class="big">0 ₹</div><div class="label">Added to your fee for using us</div></div>
   <div class="stat-item"><div class="big">HK→IN</div><div class="label">One corridor, independent</div></div>
 </div>
-
-<section>
-  <div class="section-head">
-    <div><h2>From this week's "India Beat"</h2><p class="meta">Edition of 25 December 2026 · Three recent stories from home.</p></div>
-    <a href="india-beat.html" style="color: var(--brand-dark); font-weight: 600;">View all →</a>
-  </div>
-  <div class="news-grid">
-  <article class="news-card">
-    <div class="news-visual v3" style="background: linear-gradient(135deg, #dcfce7 0%, #86efac 100%);"><img class="news-img" src="assets/news-fpi-disclosure.jpg" width="1200" height="670" alt="Illustration of an open glass door revealing a glowing map of India, with gold coins flowing in, a stack of paper forms and a shield icon, in front of a Hong Kong skyline" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="news-tag">Investment &amp; Policy</span><span class="ai-note">AI-generated illustration</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="#166534" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="28" width="14" height="56" rx="2"/><rect x="43" y="52" width="14" height="32" rx="2"/><rect x="70" y="72" width="14" height="12" rx="2"/><path d="M18 20 L44 38 L60 34 L84 58"/></svg>
-    </div>
-    <div class="news-body">
-      <span class="news-meta">Published 22 Dec 2026 · SEBI · Newsonair (AIR)</span>
-      <h3 class="news-title"><a href="https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797943932566.pdf" target="_blank" rel="noopener">SEBI Board Scraps Extra Disclosure Rules for Foreign Portfolio Investors and Halves the SME IPO Minimum</a></h3>
-      <p class="news-excerpt">On 22 December SEBI&#8217;s board approved removing the Additional Disclosure Framework, which required look-through ownership disclosure from foreign portfolio investors with very concentrated or very large Indian holdings. It takes effect only after the FPI Regulations are amended, so nothing has changed yet, and NRIs invest through the PIS route rather than as FPIs. The board also cut the minimum SME IPO application from &#8377;2 lakh to &#8377;1 lakh, which may open small-company issues to more retail investors once notified.</p>
-      <div class="news-footer"><span class="author">Sources: <a href="https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797943932566.pdf" target="_blank" rel="noopener">SEBI press release (PDF)</a> · <a href="https://newsonair.gov.in/sebi-eases-additional-disclosure-norms-for-foreign-portfolio-investors/" target="_blank" rel="noopener">Newsonair</a></span><a class="arrow" href="https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797943932566.pdf" target="_blank" rel="noopener" aria-label="Read the original">→</a></div>
-    </div>
-  </article>
-  <article class="news-card">
-    <div class="news-visual v1" style="background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%);"><img class="news-img" src="assets/news-sensex-rupee.jpg" width="1200" height="670" alt="Illustration of a falling bar chart beside a glowing map of India, with gold coins on a see-saw tilted towards a Hong Kong-style coin" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="news-tag">Markets &amp; Forex</span><span class="ai-note">AI-generated illustration</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 78 L38 50 L54 62 L86 22"/><path d="M68 22 L86 22 L86 40"/></svg>
-    </div>
-    <div class="news-body">
-      <span class="news-meta">Published 24 Dec 2026 · Newsonair (AIR) · DD India</span>
-      <h3 class="news-title"><a href="https://newsonair.gov.in/domestic-markets-decline-by-1/" target="_blank" rel="noopener">Sensex Falls 786 Points and the Rupee Slips to 92.94, With Foreign Investors Still Net Buyers in December</a></h3>
-      <p class="news-excerpt">The Sensex closed at 82,179 on 24 December, down 786 points, and the Nifty at 25,280. The rupee settled at 92.94 per US dollar, about 0.55% weaker than on 11 December, so each HK$ buys slightly more rupees (roughly &#8377;11.8&ndash;12.0, our estimate from the HKD peg). Foreign investors bought a net &#8377;33,013 crore of equities in December up to 22 December but remain net sellers for 2026 so far, so avoid moving a large sum on one day&#8217;s move.</p>
-      <div class="news-footer"><span class="author">Sources: <a href="https://newsonair.gov.in/domestic-markets-decline-by-1/" target="_blank" rel="noopener">Markets</a> · <a href="https://newsonair.gov.in/rupee-depreciates-by-6-paise-against-us-dollar/" target="_blank" rel="noopener">Rupee close</a> · <a href="https://ddindia.co.in/2026/12/sebi-approves-removal-of-additional-disclosure-framework-for-foreign-portfolio-investors/" target="_blank" rel="noopener">FPI flows</a></span><a class="arrow" href="https://newsonair.gov.in/domestic-markets-decline-by-1/" target="_blank" rel="noopener" aria-label="Read the original">→</a></div>
-    </div>
-  </article>
-  <article class="news-card">
-    <div class="news-visual v2" style="background: linear-gradient(135deg, #fef3c7 0%, #fcd34d 100%);"><img class="news-img" src="assets/news-womens-odi-sweep.jpg" width="1200" height="670" alt="Illustration of a floodlit cricket stadium with a golden trophy, stumps, a bat and ball with motion trails and three stars above a cheering crowd" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="news-tag">Sports &amp; Community</span><span class="ai-note">AI-generated illustration</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="#92400e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 84 C20 62 14 44 14 34 C14 22 24 14 34 14 C42 14 48 18 50 24 C52 18 58 14 66 14 C76 14 86 22 86 34 C86 44 80 62 50 84 Z"/></svg>
-    </div>
-    <div class="news-body">
-      <span class="news-meta">Published 23 Dec 2026 · Newsonair (AIR)</span>
-      <h3 class="news-title"><a href="https://newsonair.gov.in/india-wins-3-match-odi-series-against-south-africa-3-0/" target="_blank" rel="noopener">India Women Sweep South Africa 3-0 With Back-to-Back Centuries From Mandhana and Verma</a></h3>
-      <p class="news-excerpt">India won the third ODI in Bloemfontein by 154 runs, posting 378/5 after Smriti Mandhana made 137 and Shafali Verma 131, to take the series 3-0. Verma was Player of the Match and of the Series, and Mandhana&#8217;s 15th ODI hundred equalled Meg Lanning&#8217;s record. The men&#8217;s side won the first T20I against Sri Lanka by five wickets, with the series moving to Pune on 27 December, so there is plenty to follow over the holidays.</p>
-      <div class="news-footer"><span class="author">Sources: <a href="https://newsonair.gov.in/india-wins-3-match-odi-series-against-south-africa-3-0/" target="_blank" rel="noopener">ODI series sweep</a> · <a href="https://newsonair.gov.in/t20i-indian-men-defeat-lanka-by-five-wickets-in-first-match/" target="_blank" rel="noopener">first T20I</a></span><a class="arrow" href="https://newsonair.gov.in/india-wins-3-match-odi-series-against-south-africa-3-0/" target="_blank" rel="noopener" aria-label="Read the original">→</a></div>
-    </div>
-  </article>
-
-</div>
-</section>
-
 <div class="disclaimer">
-  <strong>Disclaimer.</strong> nriremit is an independent informational directory. Not authorised by the HKMA, SFC or RBI. Rates shown are indicative; verify directly with providers. Links to providers may be affiliate links. Myths &amp; Facts and India Beat are editorial content — verify facts against primary sources. Nothing here constitutes tax, legal, or investment advice.
+  <strong>Disclaimer.</strong> nriremit is an independent informational directory. Not authorised by the HKMA, SFC or RBI. Rates shown are indicative; verify directly with providers. Links to providers may be affiliate links. Myths &amp; Facts is editorial content — verify facts against primary sources. Nothing here constitutes tax, legal, or investment advice.
 </div>
 
-</div>
-
-<div class="wrap"><p class="cluster-nav">Sending from Singapore? <a href="/singapore/">SGD to INR rates</a> · <a href="/singapore/send-money-singapore-to-india.html">Singapore guide</a> · <a href="/singapore/upi-paynow.html">PayNow to UPI</a></p>
 </div>
 </main>
 <footer class="site">
@@ -274,22 +219,52 @@
   });
 })();
 (function () {
+  // Re-renders the hero's top-3 panel when the amount changes. The server-sent version
+  // (scripts/generate_home_hero.js) covers HK$10,000; keep markup and rules in step with it.
+  //   rank rule : last_verified (checked) && no service_notice && not a bank && within the provider's per-transfer cap
+  //   saving    : best ranked vs HSBC HK's board rate, same amount; omitted unless positive
   const hkdEl = document.getElementById("hkd");
+  const box = document.getElementById("heroQuotes");
   const fmt = (n, d) => n.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const PAGES = { wise: "rates-wise-hkd-inr-today.html", wu: "western-union-hkd-to-inr.html", ofx: "ofx-hkd-to-inr.html", mg: "moneygram-hkd-to-inr.html", wirebarley: "wirebarley-hkd-to-inr.html", currencyfair: "currencyfair-hkd-to-inr.html", panda: "panda-remit-review.html" };
+  const within = (p, hkd) => !p.max_single_transfer_hkd || hkd <= p.max_single_transfer_hkd;
+  const ok = p => p.last_verified && !p.service_notice;
+
+  function renderHero(hkd, mid, ranked) {
+    const hsbc = PROVIDERS.find(p => p.id === "hsbc");
+    const hq = hsbc && ok(hsbc) && within(hsbc, hkd) ? effectiveINR(hsbc, hkd) : null;
+    const saving = hq ? ranked[0].e.net_inr - hq.net_inr : 0;
+    let html = "";
+    if (saving > 0) html += '<p class="hq-save"><strong>+' + inr(saving) + '</strong> more than HSBC HK\'s board rate today <span class="hq-save-sub">(' + esc(ranked[0].p.name) + ' vs HSBC HK, fees included)</span></p>';
+    html += '<ol class="hq-list">';
+    ranked.forEach((r, i) => {
+      const live = r.e.live_source === "api" || r.e.live_source === "api_promo";
+      const nm = PAGES[r.p.id] ? '<a href="' + PAGES[r.p.id] + '">' + esc(r.p.name) + "</a>" : esc(r.p.name);
+      html += '<li class="hq-row' + (i === 0 ? " hq-best" : "") + '"><span class="hq-rank">' + (i + 1) + "</span>" +
+        '<div class="hq-main"><span class="hq-name">' + nm + "</span>" +
+        (live ? '<span class="status-pill live">Live</span>' : '<span class="status-pill checked">Checked</span>') +
+        '<span class="hq-meta">Fee HK$' + fmt(r.e.flat, 2) + " included · " + esc(r.p.delivery_label) + "</span></div>" +
+        '<div class="hq-amt"><span class="hq-inr">' + inr(r.e.net_inr) + '</span><span class="hq-rate">' + fmt(r.e.rate, 4) + " per HK$</span></div></li>";
+    });
+    html += '</ol><p class="hq-foot">Mid-market ' + fmt(mid, 4) + " · indicative, not a quote</p>";
+    box.dataset.amount = String(hkd);
+    box.innerHTML = html;
+  }
+
   function update() {
     const mid = window.__midRate, hkd = parseFloat(hkdEl.value) || 0;
-    const cta = document.getElementById("widgetCta");
-    if (cta) cta.href = "remittance.html" + (hkd ? "?amount=" + hkd : "");
-    if (!mid || !hkd) return;
-    const ranked = PROVIDERS.filter(p => p.last_verified && !p.service_notice && !p.group && (!p.max_single_transfer_hkd || hkd <= p.max_single_transfer_hkd))
-      .map(p => ({ p: p, e: effectiveINR(p, hkd) })).filter(r => r.e).sort((a, b) => b.e.net_inr - a.e.net_inr);
-    if (!ranked.length) return; // keep the mid-market view if nothing checked applies
-    const best = ranked[0];
-    document.getElementById("widgetReceiveDisplay").textContent = fmt(best.e.net_inr, 2);
-    document.getElementById("widgetRateChip").innerHTML = "1 HKD <span class=\"arrow\">→</span> " + fmt(best.e.rate, 4) + " INR";
-    document.getElementById("widgetVia").textContent = "Best Value today: " + best.p.name + " (fee HK$" + fmt(best.e.flat, 2) + " included)";
-    document.getElementById("widgetMid").textContent = "Mid-market " + fmt(mid, 4) + " · indicative, not a quote";
-    document.getElementById("widgetTag").textContent = "Best Value";
+    const cta = document.getElementById("widgetCta"), cta2 = document.getElementById("heroCta");
+    const q = hkd ? "?amount=" + hkd : "";
+    if (cta) cta.href = "remittance.html" + q;
+    if (cta2) cta2.href = "remittance.html" + q;
+    // Keep whatever is already on screen (the server-sent top 3) unless we can compute a real replacement.
+    if (!box || !mid || !hkd) return;
+    const ranked = PROVIDERS.filter(p => ok(p) && !p.group && within(p, hkd))
+      .map(p => ({ p: p, e: effectiveINR(p, hkd) })).filter(r => r.e).sort((a, b) => b.e.net_inr - a.e.net_inr).slice(0, 3);
+    if (!ranked.length) return;
+    renderHero(hkd, mid, ranked);
   }
   window.__onRateUpdate = update;
   hkdEl.addEventListener("input", update);
