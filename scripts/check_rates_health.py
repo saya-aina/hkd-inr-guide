@@ -24,7 +24,7 @@ fee_steps, margin_curve) is still correct — for the 5 live-API providers the f
 comes from the same quote as the rate, so it's covered, but the 8 bank/board
 providers hardcode an assumed fee in assets/providers.js that nothing re-checks,
 and the 2 curated-only providers (MoneyGram, WireBarley) only get their fee
-re-confirmed when the weekly manual-rate-check task runs and Vinod replies. This
+re-confirmed when the weekly manual-rate-check task runs and the site owner replies. This
 section reads every provider's `last_verified` date straight out of
 assets/providers.js (never recomputes it) and warns — it never fails the job —
 when a fee has gone unconfirmed for FEE_STALE_DAYS or has no confirmation date
