@@ -212,6 +212,30 @@ h1.hero-head .accent::after {
   font-size: 12px; font-weight: 600;
 }
 .best-rate-tag::before { content: "★ "; }
+
+/* Homepage hero: top-3 provider panel (markup from scripts/generate_home_hero.js, re-rendered by index.html) */
+#heroQuotes { margin: 14px 0 14px; }
+.hq-save { margin: 0 0 12px; padding: 10px 14px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-sm); color: #047857; font-size: 15px; line-height: 1.35; }
+.hq-save strong { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.hq-save-sub { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: #065f46; opacity: .85; }
+.hq-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.hq-row { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.hq-row.hq-best { background: var(--surface); border-color: var(--brand-highlight); box-shadow: 0 0 0 1px var(--brand-highlight); }
+.hq-rank { width: 26px; height: 26px; border-radius: 50%; background: var(--dark); color: #fff; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.hq-best .hq-rank { background: var(--brand-highlight); color: var(--dark); }
+.hq-main { min-width: 0; line-height: 1.3; }
+.hq-name { font-weight: 700; font-size: 15px; color: var(--dark); }
+.hq-name a { color: inherit; text-decoration: none; }
+.hq-name a:hover { text-decoration: underline; }
+.hq-meta { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-soft); }
+.hq-amt { text-align: right; line-height: 1.2; }
+.hq-inr { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; color: var(--dark); font-variant-numeric: tabular-nums; }
+.hq-rate { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.hq-foot { margin: 10px 0 0; font-size: 11px; color: var(--ink-faint); }
+@media (max-width: 420px) {
+  .hq-row { grid-template-columns: 24px 1fr auto; gap: 10px; padding: 11px 12px; }
+  .hq-inr { font-size: 17px; }
+}
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 40px; padding: 10px 0 60px; }
   /* On mobile, stack the widget ABOVE the text column so the first live number
@@ -885,6 +909,7 @@ em.slant, .slant { font-style: italic; }
 .trust-strip a { color: var(--brand-dark); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
 
 .hero-stats { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 14px 0 0; }
+.hero-stats[hidden], .hero-stats span:empty { display: none; }
 .hero-stats span { font-size: 13px; font-weight: 600; color: var(--brand-dark); background: var(--brand-soft, #eef2ff); padding: 5px 12px; border-radius: 999px; }
 .promo-note { display:block; margin-top:6px; padding:6px 10px; border-radius:8px; background:#f1f5f9; color:#334155; font-size:12.5px; line-height:1.4; }
 .promo-note.warn { background:#fff7ed; color:#9a3412; border:1px solid #fed7aa; }
