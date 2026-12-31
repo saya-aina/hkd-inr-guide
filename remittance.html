@@ -134,6 +134,13 @@
       </span>
     </label>
     <label class="filter-chip">
+      <input type="checkbox" data-filter="fps">
+      <span class="chip-text">
+        <span class="chip-title">Fund by FPS</span>
+        <span class="chip-sub">24/7 instant HKD funding, confirmed by the provider</span>
+      </span>
+    </label>
+    <label class="filter-chip">
       <input type="checkbox" data-filter="instant">
       <span class="chip-text">
         <span class="chip-title">Instant delivery</span>
@@ -159,6 +166,22 @@
     <button type="button" class="preset-chip" data-preset="school">School fees</button>
     <button type="button" class="preset-chip" data-preset="investment">Investment</button>
   </div>
+</div>
+
+<div class="tools-block" id="tools">
+  <section class="tool-card" id="reverseCalc" aria-labelledby="rcTitle">
+    <h2 id="rcTitle">Need a set amount in India?</h2>
+    <p class="tool-sub">Enter the rupees your family needs to receive. We work out how much HKD to send with each checked provider, fees included.</p>
+    <div class="tool-row"><label for="targetInr">They should receive</label><div class="amount-row"><input id="targetInr" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 100000"><span class="suffix">INR</span></div></div>
+    <div id="rcResult" class="rc-result" aria-live="polite"></div>
+  </section>
+  <section class="tool-card" id="rateAlert" aria-labelledby="raTitle">
+    <h2 id="raTitle">Waiting for a better rate?</h2>
+    <p class="tool-sub">Set a target mid-market rate. This page tells you whether it has been reached each time you open it.</p>
+    <div class="tool-row"><label for="alertTarget">Target rate (INR per HKD)</label><div class="amount-row"><input id="alertTarget" type="number" inputmode="decimal" step="0.01" min="5" max="20" placeholder="e.g. 12.10"><button type="button" id="alertSave" class="tool-btn">Save</button></div></div>
+    <p id="alertStatus" class="tool-status" aria-live="polite"></p>
+    <p class="tool-fine">This only checks while the page is open. For an email when the rate is reached, <a id="alertEmailLink" href="alerts.html">set up the free email alert</a>.</p>
+  </section>
 </div>
 
 <div class="main-grid">
@@ -350,6 +373,7 @@
 
 </div>
 
+<div class="wrap"><p class="cluster-nav">Using Instarem? It closes on 31 January 2027. <a href="instarem-shutdown-hong-kong-alternatives.html">What to do about your balance and where to send from instead →</a></p></div>
 </main>
 <footer class="site">
   <div class="inner">
@@ -420,6 +444,7 @@ function passes(p, f) {
   if (f.nre && !p.nre) return false;
   if (f.firc && !p.firc) return false;
   if (f.weekend && !p.weekend_processing) return false;
+  if (f.fps && !p.fps) return false;
   if (f.instant && !p.instant_imps) return false;
   if (f.upi && !p.upi) return false;
   if (hkd && p.max_single_transfer_hkd && hkd > p.max_single_transfer_hkd) return false;
@@ -506,6 +531,7 @@ function render() {
       p.iam_smart ? badge("iAM Smart", "") : null,
       p.nre ? badge("NRE", "") : null,
       p.firc ? badge("eFIRC", "") : badge("No eFIRC", "warn"),
+      p.fps ? badge("FPS funding", "") : null,
       p.weekend_processing ? badge("Weekend FX", "") : badge("Weekday FX only", "warn"),
       p.instant_imps ? badge("Instant IMPS", "") : badge("Batched", "neutral"),
       p.upi ? badge("UPI payout", "") : null,
@@ -538,7 +564,63 @@ function render() {
   }
 }
 
-window.__onRateUpdate = render;
+/* ---- Tools: target-INR (reverse) calculator and rate-target check ---- */
+function hkdForTarget(p, targetInr) {
+  const net = h => { const e = effectiveINR(p, h); return e ? e.net_inr : 0; };
+  let hi = Math.min(p.max_single_transfer_hkd || 1e7, 1e7), lo = 1;
+  if (net(hi) < targetInr) return null; // cannot reach this amount in one transfer
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (net(m) >= targetInr) hi = m; else lo = m; }
+  let h = Math.ceil(hi);
+  for (let i = 0; i < 5 && net(h) < targetInr; i++) h++; // fee steps can make net(h) dip; settle on a verified amount
+  return net(h) >= targetInr ? h : null;
+}
+function renderReverse() {
+  const out = document.getElementById("rcResult"), inp = document.getElementById("targetInr");
+  if (!out || !inp) return;
+  const target = parseFloat(inp.value) || 0;
+  if (!window.__midRate || !target) { out.innerHTML = ""; return; }
+  const rows = PROVIDERS.filter(p => !p.group && isRankable(p)).map(p => {
+    const h = hkdForTarget(p, target);
+    return h == null ? null : { p: p, h: h, e: effectiveINR(p, h) };
+  }).filter(r => r && r.e).sort((a, b) => a.h - b.h);
+  if (!rows.length) { out.innerHTML = '<p class="tool-note">No checked provider can deliver that amount in a single transfer. Try a smaller amount or split it.</p>'; return; }
+  const best = rows[0], worst = rows[rows.length - 1];
+  out.innerHTML = '<p class="rc-head">To deliver <strong>₹' + target.toLocaleString("en-IN") + '</strong>, send about <strong>HK$' + best.h.toLocaleString("en-IN") + '</strong> with ' + best.p.name + '.' +
+    (rows.length > 1 ? ' That is HK$' + (worst.h - best.h).toLocaleString("en-IN") + ' less than the dearest checked option.' : '') + '</p>' +
+    '<table class="rc-table"><thead><tr><th>Provider</th><th>You send</th><th>Fee</th><th>They receive</th></tr></thead><tbody>' +
+    rows.map(r => '<tr><td>' + r.p.name + '</td><td>HK$' + r.h.toLocaleString("en-IN") + '</td><td>' + (r.e.flat === 0 ? "Zero" : fmtFee(r.e.flat)) + '</td><td>₹' + Math.round(r.e.net_inr).toLocaleString("en-IN") + '</td></tr>').join("") +
+    '</tbody></table><p class="tool-fine">Checked providers only, rounded up to whole HKD so the recipient never gets less than you asked for. Banks and unverified providers are excluded because their figures are indicative.</p>' +
+    '<button type="button" class="tool-btn" id="rcUse">Use HK$' + best.h.toLocaleString("en-IN") + ' in the comparison</button>';
+  document.getElementById("rcUse").addEventListener("click", () => {
+    hkdEl.value = best.h; hkdEl.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("calc").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+const TARGET_KEY = "nriremit.targetRate";
+function readTarget() { try { const v = parseFloat(localStorage.getItem(TARGET_KEY)); return v > 0 ? v : 0; } catch (_) { return 0; } }
+function renderTargetStatus() {
+  const st = document.getElementById("alertStatus"), inp = document.getElementById("alertTarget"), link = document.getElementById("alertEmailLink");
+  if (!st || !inp) return;
+  const t = parseFloat(inp.value) || 0, mid = window.__midRate;
+  if (link) link.href = t > 0 ? "alerts.html?target=" + encodeURIComponent(t) : "alerts.html";
+  if (!t || !mid) { st.textContent = ""; st.className = "tool-status"; return; }
+  const diff = mid - t;
+  if (diff >= 0) { st.className = "tool-status hit"; st.textContent = "Target reached. Mid-market is " + fmtRate(mid) + ", at or above your " + fmtRate(t) + "."; }
+  else { st.className = "tool-status"; st.textContent = "Not yet. Mid-market is " + fmtRate(mid) + ", " + fmtRate(-diff) + " (" + (-diff / mid * 100).toFixed(1) + "%) below your " + fmtRate(t) + "."; }
+}
+(function () {
+  const inp = document.getElementById("alertTarget"), save = document.getElementById("alertSave"), tgt = document.getElementById("targetInr");
+  if (!inp) return;
+  const saved = readTarget(); if (saved) inp.value = saved;
+  inp.addEventListener("input", renderTargetStatus);
+  save.addEventListener("click", () => {
+    const v = parseFloat(inp.value);
+    try { if (v > 0) localStorage.setItem(TARGET_KEY, String(v)); else localStorage.removeItem(TARGET_KEY); } catch (_) {}
+    renderTargetStatus();
+  });
+  tgt.addEventListener("input", renderReverse);
+})();
+window.__onRateUpdate = function (m) { render(m); try { renderReverse(); renderTargetStatus(); } catch (_) {} };
 document.querySelectorAll(".filter-chip").forEach(chip => {
   const input = chip.querySelector("input");
   input.addEventListener("change", () => { chip.classList.toggle("active", input.checked); render(); });
@@ -570,7 +652,7 @@ document.querySelectorAll(".preset-chip").forEach(btn => {
   });
 });
 
-loadLiveOverrides().then(render).then(() => {
+loadLiveOverrides().then(window.__onRateUpdate).then(() => {
   // Deep link from the public API's profile_url (developers.html#schema) or any
   // external link: ?provider=wise scrolls to and briefly highlights that card.
   try {
