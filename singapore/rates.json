@@ -1,7 +1,25 @@
 {
- "updated_at": "2026-12-31T22:30:53Z",
- "mid_market_rate": 71.7269,
+ "updated_at": "2026-12-31T23:00:48Z",
+ "mid_market_rate": 71.6524,
  "providers": [
+  {
+   "id": "wise",
+   "name": "Wise",
+   "type": "moneyTransferProvider",
+   "via": "provider",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 4.03,
+     "rate": 71.6524,
+     "received_inr": 71364
+    },
+    "5000": {
+     "fee_sgd": 17.18,
+     "rate": 71.6524,
+     "received_inr": 357031
+    }
+   }
+  },
   {
    "id": "ocbc",
    "name": "OCBC",
@@ -10,13 +28,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 30.0,
-     "rate": 69.7015,
-     "received_inr": 67610
+     "rate": 69.5766,
+     "received_inr": 67489
     },
     "5000": {
      "fee_sgd": 30.0,
-     "rate": 69.7015,
-     "received_inr": 346416
+     "rate": 69.5766,
+     "received_inr": 345796
     }
    },
    "collected_at": "2026-12-31T22:30:10.978272Z"
@@ -29,16 +47,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 6.51,
-     "rate": 68.789,
-     "received_inr": 68341
+     "rate": 68.9136,
+     "received_inr": 68465
     },
     "5000": {
      "fee_sgd": 6.51,
-     "rate": 68.789,
-     "received_inr": 343497
+     "rate": 68.9136,
+     "received_inr": 344120
     }
    },
-   "collected_at": "2026-12-31T21:30:34.944088Z"
+   "collected_at": "2026-12-31T22:41:17.261405Z"
   },
   {
    "id": "ofx",
@@ -48,34 +66,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 15.0,
-     "rate": 69.4468,
-     "received_inr": 68405
+     "rate": 69.2299,
+     "received_inr": 68191
     },
     "5000": {
      "fee_sgd": 15.0,
-     "rate": 69.4468,
-     "received_inr": 346192
+     "rate": 69.2299,
+     "received_inr": 345111
     }
    },
-   "collected_at": "2026-12-31T20:37:18.551115Z"
-  },
-  {
-   "id": "wise",
-   "name": "Wise",
-   "type": "moneyTransferProvider",
-   "via": "provider",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 4.03,
-     "rate": 71.7269,
-     "received_inr": 71438
-    },
-    "5000": {
-     "fee_sgd": 17.18,
-     "rate": 71.7269,
-     "received_inr": 357402
-    }
-   }
+   "collected_at": "2026-12-31T22:38:31.554448Z"
   },
   {
    "id": "western-union",
@@ -84,13 +84,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 3.5,
-     "rate": 71.6849,
-     "received_inr": 71434
+     "rate": 71.5422,
+     "received_inr": 71292
     },
     "5000": {
      "fee_sgd": 16.5,
-     "rate": 71.6849,
-     "received_inr": 357242
+     "rate": 71.5422,
+     "received_inr": 356531
     }
    }
   },
