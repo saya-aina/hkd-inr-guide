@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-31T12:00:56Z",
- "mid_market_rate": 71.7578,
+ "updated_at": "2026-12-31T12:30:55Z",
+ "mid_market_rate": 71.7228,
  "providers": [
   {
    "id": "ocbc",
@@ -10,16 +10,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 0.0,
-     "rate": 69.6814,
-     "received_inr": 69681
+     "rate": 69.6847,
+     "received_inr": 69685
     },
     "5000": {
      "fee_sgd": 0.0,
-     "rate": 69.6814,
-     "received_inr": 348407
+     "rate": 69.6847,
+     "received_inr": 348423
     }
    },
-   "collected_at": "2026-12-31T11:30:09.531670Z"
+   "collected_at": "2026-12-31T12:30:05.415172Z"
   },
   {
    "id": "paypal",
@@ -29,13 +29,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 6.5,
-     "rate": 68.9086,
-     "received_inr": 68461
+     "rate": 68.9119,
+     "received_inr": 68464
     },
     "5000": {
      "fee_sgd": 6.5,
-     "rate": 68.9086,
-     "received_inr": 344095
+     "rate": 68.9119,
+     "received_inr": 344112
     }
    },
    "collected_at": "2026-12-31T11:43:08.464009Z"
@@ -48,13 +48,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 15.0,
-     "rate": 69.5277,
-     "received_inr": 68485
+     "rate": 69.531,
+     "received_inr": 68488
     },
     "5000": {
      "fee_sgd": 15.0,
-     "rate": 69.5277,
-     "received_inr": 346596
+     "rate": 69.531,
+     "received_inr": 346612
     }
    },
    "collected_at": "2026-12-31T10:37:30.408901Z"
@@ -84,13 +84,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 4.03,
-     "rate": 71.7578,
-     "received_inr": 71469
+     "rate": 71.7228,
+     "received_inr": 71434
     },
     "5000": {
      "fee_sgd": 17.18,
-     "rate": 71.7578,
-     "received_inr": 357556
+     "rate": 71.7228,
+     "received_inr": 357382
     }
    }
   },
@@ -101,13 +101,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 1.68,
-     "rate": 71.3565,
-     "received_inr": 71236
+     "rate": 71.326,
+     "received_inr": 71206
     },
     "5000": {
      "fee_sgd": 1.68,
-     "rate": 71.3565,
-     "received_inr": 356662
+     "rate": 71.326,
+     "received_inr": 356510
     }
    }
   },
@@ -119,13 +119,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 71.6043,
-     "received_inr": 70888
+     "rate": 71.6153,
+     "received_inr": 70899
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 71.6043,
-     "received_inr": 357305
+     "rate": 71.6153,
+     "received_inr": 357360
     }
    }
   }
