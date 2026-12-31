@@ -133,7 +133,7 @@ def provider_page(pid):
         rank_line = f"That ranks {f['name']} number {pos} of {len(rk)} checked providers on rupees received at HK$10,000 (best: {e(rk[0]['name'])} at {inr(rk[0]['quotes']['10000']['net_inr'])})."
     else:
         rank_line = f"{e(f['name'])} is not yet hand-verified by nriremit, so it is not ranked against the {len(rk)} checked providers."
-    src = "rates feed, refreshed hourly" if live else f"checked by hand against {e(f['name'])}'s own quote page; last verified {fmt_date(verified)}" if verified else "indicative"
+    src = "rates feed, refreshed every 30 minutes" if live else f"checked by hand against {e(f['name'])}'s own quote page; last verified {fmt_date(verified)}" if verified else "indicative"
     cap = p["max_single_transfer_hkd"]
     yn = lambda b: "Yes" if b else "No / not confirmed"
     flags = p["flags"]

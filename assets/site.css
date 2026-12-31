@@ -83,7 +83,6 @@ nav.main {
   nav.main.nav-open .nav-items a.active { background: var(--brand-soft); }
 }
 @media (min-width: 941px) { .nav-toggle { display: none; } }
-}
 
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
@@ -126,7 +125,7 @@ nav.main {
 }
 
 /* HERO (homepage + remittance) */
-.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 20px 0 80px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 20px 0 24px; }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--surface); border: 1px solid var(--line);
@@ -256,7 +255,7 @@ h1.hero-head .accent::after {
   .hq-inr { font-size: 17px; }
 }
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 40px; padding: 10px 0 60px; }
+  .hero { grid-template-columns: 1fr; gap: 40px; padding: 10px 0 24px; }
   /* On mobile, stack the widget ABOVE the text column so the first live number
      is reachable without scrolling past marketing copy. (§2.1 of beat-monito-plan) */
   .hero > .widget { order: -1; }
