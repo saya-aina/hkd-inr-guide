@@ -526,7 +526,7 @@ function render() {
       : isLive
       ? '<span class="status-pill live" title="Rate and fee fetched from the provider API.">Live</span>'
       : (p.last_verified
-        ? '<span class="status-pill checked" title="Rate and fee checked manually on ' + p.last_verified + '.' + (p.manual_quote ? ' Hand-typed quotes go stale, so this provider is listed but not ranked until it has a live feed.' : '') + '">Checked ' + p.last_verified + (p.manual_quote ? ' \u00b7 not ranked' : '') + '</span>'
+        ? '<span class="status-pill checked" title="Rate and fee checked manually on ' + p.last_verified + '.' + (p.manual_quote ? ' Hand-typed quotes go stale, so this provider is listed but not ranked until it has a live feed.' : '') + '">' + (p.manual_quote ? 'Hand-checked \u00b7 not ranked' : 'Checked ' + p.last_verified) + '</span>'
         : '<span class="status-pill indicative" title="Indicative figure \u2014 not a quote.">Indicative</span>');
     const outageBanner = isServiceDown ? '<p class="service-outage-note" style="margin:6px 0 0;padding:8px 10px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;font-size:13px;color:#991b1b">' + p.service_notice + '</p>' : '';
     const isBest = bestP && p.id === bestP.id && sortEl.value === "rate";
