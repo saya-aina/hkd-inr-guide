@@ -126,9 +126,12 @@
 </div>
 <!-- HERO_QUOTES_END -->
     <a href="remittance.html" id="widgetCta" class="go-btn widget-cta">Compare all 16 &amp; send</a>
-    <div class="widget-chips">
-      <span class="mini-badge" title="Several providers accept Hong Kong's iAM Smart digital ID for onboarding — no document upload needed.">iAM Smart ready</span>
-      <span class="mini-badge" title="Several providers process on Saturday and Sunday, with no Hong Kong weekend FX lag.">Weekend FX</span>
+    <div class="widget-chips" aria-label="Show only providers that offer">
+      <a class="mini-badge badge-link" data-filter="iam_smart" href="remittance.html?filter=iam_smart#providers" title="Providers that accept Hong Kong's iAM Smart digital ID for onboarding. Tap to filter the comparison.">iAM Smart ready</a>
+      <a class="mini-badge badge-link" data-filter="weekend" href="remittance.html?filter=weekend#providers" title="Providers that process on Saturday and Sunday. Tap to filter the comparison.">Weekend FX</a>
+      <a class="mini-badge badge-link" data-filter="fps" href="remittance.html?filter=fps#providers" title="Providers you can fund with Hong Kong's Faster Payment System. Tap to filter the comparison.">Fund by FPS</a>
+      <a class="mini-badge badge-link" data-filter="firc" href="remittance.html?filter=firc#providers" title="Providers that support an e-FIRC for your tax records. Tap to filter the comparison.">e-FIRC</a>
+      <a class="mini-badge badge-link" data-filter="nre" href="remittance.html?filter=nre#providers" title="Providers that can pay into an NRE account. Tap to filter the comparison.">NRE direct</a>
     </div>
   </div>
 </section>
@@ -267,6 +270,7 @@
     } catch (_) {}
     if (cta) cta.href = "remittance.html" + q;
     if (cta2) cta2.href = "remittance.html" + q;
+    document.querySelectorAll("a.badge-link[data-filter]").forEach(a => { a.href = "remittance.html?filter=" + a.dataset.filter + (hkd ? "&amount=" + hkd : "") + "#providers"; });
     // Keep whatever is already on screen (the server-sent top 3) unless we can compute a real replacement.
     if (!box || !mid || !hkd) return;
     const ranked = PROVIDERS.filter(p => ok(p) && !p.group && within(p, hkd))
