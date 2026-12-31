@@ -43,7 +43,7 @@ MAX_AGE_H = 6
 # so allow a long weekend before calling it stale (the 5-day published_at check below still applies).
 MAX_AGE_H_BY_ID = {"hsbc": 72, "dbs": 72}
 MAX_QUOTE_AGE_H = 48  # for wise-comparison fallback providers: the underlying quote, not just our fetch
-ALERT_HOUR_UTC = 9  # the one run a day where staleness alone may fail the job
+ALERT_HOUR_UTC = 9  # the one run a day (first of the hour) where staleness alone may fail the job
 
 # Bank board rates do not update on weekends or bank holidays, so stale board rates on those days are expected
 # and must not fail the job. Weekends are automatic. Holidays are listed by hand (UTC dates when HK and/or India
@@ -203,7 +203,7 @@ if stale:
 if broken:
     print("RATE FEED DEGRADED:\n- " + "\n- ".join(broken))
 
-if broken or (stale and now.hour == ALERT_HOUR_UTC):
+if broken or (stale and now.hour == ALERT_HOUR_UTC and now.minute < 30):  # first run of the hour only, now that runs are every 30 min
     sys.exit(1)
 if stale:
     print("Stale only - not failing this run; next staleness alert at %02d:00 UTC." % ALERT_HOUR_UTC)
