@@ -1,9 +1,9 @@
 name: Update rates.json
 
-# Runs scraper.py hourly, commits the result if it changed.
+# Runs scraper.py every 30 minutes, commits the result if it changed.
 #
 # Notes before you ship this:
-#   1. GitHub Actions cron is best-effort — "0 * * * *" often fires 15–60 min late
+#   1. GitHub Actions cron is best-effort — "0 * * * *" (and any fixed minute) often fires 15–60 min late
 #      during peak hours. Don't promise users minute-accurate updates.
 #   2. Workflows on repos with no human activity for 60 days get paused.
 #      Push a nudge commit, or use workflow_dispatch to kick it awake.
@@ -14,7 +14,7 @@ name: Update rates.json
 
 on:
   schedule:
-    - cron: "0 * * * *"      # top of every hour, UTC
+    - cron: "7,37 * * * *"    # twice an hour, UTC (off the :00/:30 peak)
   workflow_dispatch:          # manual trigger from the Actions tab
 
 permissions:
