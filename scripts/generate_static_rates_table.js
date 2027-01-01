@@ -37,9 +37,10 @@ function esc(s) {
 
 function statusLabel(p) {
   if (p.service_notice) return '<span class="status-pill indicative" style="background:#fee2e2;color:#991b1b">⚠ Service outage reported</span>';
+  const live = p.live_source === "api" || p.live_source === "api_promo";
+  if (live) return '<span class="status-pill live">' + (p.ranked ? "Live" : "Live \u00b7 not ranked") + "</span>";
   if (!p.checked) return '<span class="status-pill indicative">Indicative</span>';
-  if (p.live_source === "api" || p.live_source === "api_promo") return '<span class="status-pill live">Live</span>';
-  return '<span class="status-pill checked">Checked</span>';
+  return '<span class="status-pill checked">' + (p.ranked ? "Checked" : "Hand-checked \u00b7 not ranked") + "</span>";
 }
 
 function main() {
