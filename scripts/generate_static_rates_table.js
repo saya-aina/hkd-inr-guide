@@ -25,6 +25,8 @@ const ROOT = path.join(__dirname, "..");
 const API_PATH = path.join(ROOT, "api", "v1", "rates.json");
 const TARGET = path.join(ROOT, "remittance.html");
 const START = "<!-- STATIC_RATES_TABLE_START -->";
+const LD_START = "<!-- ITEMLIST_JSONLD_START -->";
+const LD_END = "<!-- ITEMLIST_JSONLD_END -->";
 const END = "<!-- STATIC_RATES_TABLE_END -->";
 const REFERENCE_HKD = 10000;
 const PROVIDER_PAGES = {wise:"rates-wise-hkd-inr-today.html",wu:"western-union-hkd-to-inr.html",ofx:"ofx-hkd-to-inr.html",mg:"moneygram-hkd-to-inr.html",wirebarley:"wirebarley-hkd-to-inr.html",currencyfair:"currencyfair-hkd-to-inr.html",panda:"panda-remit-review.html",hsbc:"hsbc-hk-to-india-remittance.html",hdfc:"hdfc-remitnow-hong-kong.html",federalbank:"federal-bank-nri-remittance-hong-kong.html"};
@@ -86,11 +88,44 @@ function main() {
   html += "</table>\n";
   html += '<p class="status-legend">Mid-market rate used above: ' + api.mid_market_rate.toFixed(4) + '. Full methodology: <a href="methodology.html">how we check and rank these</a>. Free API of this same data: <a href="developers.html">developers.html</a>.</p>\n';
 
+  // Machine-readable version of the same ranking (schema.org ItemList), from the same
+  // api/v1/rates.json rows, so a crawler or an assistant reading the page gets the order
+  // and the figures without parsing the table. Ranked providers only — the ones we rank
+  // are the only ones the order is meaningful for.
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "HKD to INR money transfer providers, ranked by rupees received on HK$" + REFERENCE_HKD.toLocaleString("en-IN"),
+    description:
+      "Providers on a live rate feed or a dated hand check, ranked by what the recipient receives after fees. " +
+      "Figures generated " + genLabel + ". Hand-typed and indicative figures are listed on the page but not ranked.",
+    itemListOrder: "https://schema.org/ItemListOrderDescending",
+    numberOfItems: ranked.length,
+    itemListElement: ranked.map(({ p, q }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: p.name,
+      url: "https://nriremit.com/" + (PROVIDER_PAGES[p.id] || "remittance.html?provider=" + encodeURIComponent(p.id)),
+      description:
+        "₹" + Math.round(q.net_inr).toLocaleString("en-IN") + " received on HK$" + REFERENCE_HKD.toLocaleString("en-IN") +
+        ", effective rate " + q.effective_rate_inr_per_hkd.toFixed(4) + " INR per HKD, fee HK$" + q.fee_hkd.toFixed(2) +
+        (p.promo_label ? " (new-customer rate)" : ""),
+    })),
+  };
+  // "<" can't appear raw inside a script element; JSON has no other way to close it either.
+  const ldBlock = '<script type="application/ld+json">\n' +
+    JSON.stringify(ld, null, 2).replace(/</g, "\\u003c") + "\n<\/script>";
+
   const full = fs.readFileSync(TARGET, "utf8");
   const startIdx = full.indexOf(START);
   const endIdx = full.indexOf(END);
   if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
     throw new Error("Could not find STATIC_RATES_TABLE markers in " + TARGET);
+  }
+  const ldStartIdx = full.indexOf(LD_START);
+  const ldEndIdx = full.indexOf(LD_END);
+  if (ldStartIdx === -1 || ldEndIdx === -1 || ldEndIdx < ldStartIdx) {
+    throw new Error("Could not find ITEMLIST_JSONLD markers in " + TARGET);
   }
   const before = full.slice(0, startIdx + START.length);
   const after = full.slice(endIdx);
@@ -105,8 +140,13 @@ function main() {
     "    </div>\n    " +
     after;
 
-  fs.writeFileSync(TARGET, next);
-  console.error("Updated static rates table in " + TARGET + " (" + rows.length + " providers)");
+  const withLd =
+    next.slice(0, next.indexOf(LD_START) + LD_START.length) +
+    (ranked.length ? "\n" + ldBlock + "\n" : "") +
+    next.slice(next.indexOf(LD_END));
+
+  fs.writeFileSync(TARGET, withLd);
+  console.error("Updated static rates table in " + TARGET + " (" + rows.length + " providers, " + ranked.length + " in ItemList)");
 }
 
 main();
