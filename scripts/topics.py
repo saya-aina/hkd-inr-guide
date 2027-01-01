@@ -15,12 +15,27 @@ RELATED = {
     "prop": ("buy-property-in-india-from-hong-kong.html", "Buying property in India from Hong Kong"),
     "family": ("send-money-to-family-india-from-hong-kong.html", "Sending money to family in India"),
 }
+# Each topic page links to the comparison view already filtered to what that page is about,
+# instead of the unfiltered list. Keys match the argument passed to related() below; a page
+# with no sensible filter (e.g. "safe", about licensing) keeps the plain link.
+FILTERED = {
+    "purpose": ("nre", "Compare providers that route to an NRE account"),
+    "high": ("high_value", "Compare providers that carry HK$120,000 or more"),
+    "tax": ("firc", "Compare providers that issue an eFIRC"),
+    "upi": ("upi", "Compare providers that pay out to a UPI ID"),
+    "prop": ("nre,firc", "Compare providers with NRE routing and an eFIRC"),
+    "family": ("instant", "Compare providers that deliver instantly by IMPS"),
+}
+
 def related(me):
     li = "".join(f'<li><a href="{u}">{t}</a></li>' for k, (u, t) in RELATED.items() if k != me)
     return ("<h2>Related guides</h2><ul>" + li +
             '<li><a href="send-money-hong-kong-to-india.html">Complete guide: send money from Hong Kong to India</a></li>'
             '<li><a href="nre-from-hk.html">NRE account from Hong Kong</a></li><li><a href="firc-hong-kong.html">FIRC from Hong Kong</a></li>'
-            '<li><a href="guides.html">All guides</a></li><li><a href="providers.html">Provider reviews</a></li><li><a href="remittance.html">Compare HKD to INR rates live</a></li></ul>')
+            '<li><a href="guides.html">All guides</a></li><li><a href="providers.html">Provider reviews</a></li>'
+            + (f'<li><a href="remittance.html?filter={FILTERED[me][0]}#providers">{FILTERED[me][1]}</a></li>'
+               if me in FILTERED else '<li><a href="remittance.html">Compare HKD to INR rates live</a></li>')
+            + '</ul>')
 
 def build(c):
     inr, hk, P, AS_OF, MID, fd = c["inr"], c["hk"], c["P"], c["AS_OF"], c["MID"], c["fmt_date"]
