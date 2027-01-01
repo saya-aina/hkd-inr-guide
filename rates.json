@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T14:00:40Z",
+  "updated_at": "2027-01-01T14:30:37Z",
   "mid_market_rate": 11.9288,
   "mid_source": "wise",
   "reference_amount_hkd": 10000,
@@ -11,7 +11,7 @@
       "fx_margin_pct": 0.0,
       "reference_amount_hkd": 10000,
       "source": "api",
-      "fetched_at": "2027-01-01T14:00:17Z"
+      "fetched_at": "2027-01-01T14:30:15Z"
     },
     {
       "id": "ofx",
@@ -32,8 +32,8 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "wise-comparison",
-      "quote_collected_at": "2027-01-01T12:25:08.285032Z",
-      "fetched_at": "2027-01-01T14:00:17Z"
+      "quote_collected_at": "2027-01-01T14:24:53.139087Z",
+      "fetched_at": "2027-01-01T14:30:15Z"
     },
     {
       "id": "wu",
@@ -59,7 +59,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "western-union-catalog",
-      "fetched_at": "2027-01-01T14:00:19Z"
+      "fetched_at": "2027-01-01T14:30:17Z"
     },
     {
       "id": "currencyfair",
@@ -88,7 +88,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "currencyfair-comparisonQuotes",
-      "fetched_at": "2027-01-01T14:00:21Z"
+      "fetched_at": "2027-01-01T14:30:19Z"
     },
     {
       "id": "panda",
@@ -97,8 +97,8 @@
       "reference_amount_hkd": 10000,
       "source": "api_promo",
       "promo_label": "new_customer_only",
-      "published_at": "2027-01-01T14:04:22Z",
-      "fetched_at": "2027-01-01T14:00:22Z"
+      "published_at": "2027-01-01T14:34:20Z",
+      "fetched_at": "2027-01-01T14:30:20Z"
     },
     {
       "id": "icici",
