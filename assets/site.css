@@ -1052,3 +1052,9 @@ a.mini-badge.badge-link:hover, a.mini-badge.badge-link:focus-visible { backgroun
   .hero-compact .hero-head { font-size: 28px; }
   .hero-compact .hero-sub { display: none; }
 }
+
+/* Payout method choice above the provider list */
+.recv-choice { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 12px; }
+.recv-label { font-weight:700; font-size:14px; margin-right:4px; }
+.recv-note { margin:0 0 12px; padding:10px 12px; font-size:13px; line-height:1.5; border:1px solid #fde68a; background:#fffbeb; color:#78350f; border-radius:8px; }
+.recv-note[hidden] { display:none; }
