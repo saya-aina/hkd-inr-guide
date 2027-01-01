@@ -21,7 +21,7 @@
   "federalbank": {
     "slug": "federal-bank-nri-remittance-hong-kong.html", "name": "Federal Bank NRI remittance",
     "kind": "Indian bank route through a licensed Hong Kong partner",
-    "rate_basis": "Federal Bank's board rate as tracked in our feed (indicative, not hand-verified).",
+    "rate_basis": "Federal Bank's published rate for HKD. It is a board rate, not a quote.",
     "suits": "Someone with a Federal Bank NRI account who is comfortable registering once at a branch of the Hong Kong partner and then transferring in person; the recipient is credited in real time on that route.",
     "not_suits": "Anyone who wants a fully digital, no-branch-visit service. We could not find a product named \"Federal Bank Rapid Remit\"; the real route is a branch-based tie-up with Lulu Financial Services Hong Kong (Lulu Money).",
     "extra": "Our table's delivery label is 1 day; the partner route describes real-time crediting once the transfer is processed, so confirm timing when you register.",
