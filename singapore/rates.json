@@ -1,7 +1,26 @@
 {
- "updated_at": "2027-01-01T11:00:45Z",
- "mid_market_rate": 71.905,
+ "updated_at": "2027-01-01T11:30:43Z",
+ "mid_market_rate": 71.9482,
  "providers": [
+  {
+   "id": "hsbc-sg",
+   "name": "HSBC Singapore",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 0.0,
+     "rate": 71.3558,
+     "received_inr": 71356
+    },
+    "5000": {
+     "fee_sgd": 0.0,
+     "rate": 71.3558,
+     "received_inr": 356779
+    }
+   },
+   "collected_at": "2027-01-01T10:03:49Z"
+  },
   {
    "id": "paypal",
    "name": "PayPal",
@@ -10,13 +29,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 6.51,
-     "rate": 68.7098,
-     "received_inr": 68263
+     "rate": 68.9423,
+     "received_inr": 68494
     },
     "5000": {
      "fee_sgd": 6.51,
-     "rate": 68.7098,
-     "received_inr": 343102
+     "rate": 68.9423,
+     "received_inr": 344263
     }
    },
    "collected_at": "2027-01-01T02:30:33.344464Z"
@@ -29,13 +48,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 15.0,
-     "rate": 69.2294,
-     "received_inr": 68191
+     "rate": 69.4637,
+     "received_inr": 68422
     },
     "5000": {
      "fee_sgd": 15.0,
-     "rate": 69.2294,
-     "received_inr": 345109
+     "rate": 69.4637,
+     "received_inr": 346276
     }
    },
    "collected_at": "2027-01-01T10:36:37.774843Z"
@@ -48,16 +67,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 30.0,
-     "rate": 69.6099,
-     "received_inr": 67522
+     "rate": 69.8455,
+     "received_inr": 67750
     },
     "5000": {
      "fee_sgd": 30.0,
-     "rate": 69.6099,
-     "received_inr": 345961
+     "rate": 69.8455,
+     "received_inr": 347132
     }
    },
-   "collected_at": "2027-01-01T10:30:06.832263Z"
+   "collected_at": "2027-01-01T11:30:10.592188Z"
   },
   {
    "id": "wise",
@@ -67,13 +86,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 4.03,
-     "rate": 71.905,
-     "received_inr": 71615
+     "rate": 71.9482,
+     "received_inr": 71658
     },
     "5000": {
      "fee_sgd": 17.18,
-     "rate": 71.905,
-     "received_inr": 358290
+     "rate": 71.9482,
+     "received_inr": 358505
     }
    }
   },
