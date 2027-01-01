@@ -1013,3 +1013,18 @@ a.mini-badge.badge-link:hover, a.mini-badge.badge-link:focus-visible { backgroun
 
 .page-links { line-height: 2; margin: 0 0 16px; }
 .page-links a { color: var(--brand-dark); font-weight: 600; white-space: nowrap; }
+/* HOMEPAGE FAQ — plain <details>, so every answer is in the server-sent HTML for
+   crawlers and readable with no JS. Closed by default; the text is there either way. */
+.faq-block { margin-bottom: 72px; }
+.faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 10px; }
+.faq-item > summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 16px; color: var(--dark);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; list-style: none; }
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item > summary::after { content: ""; width: 9px; height: 9px; flex-shrink: 0;
+  border-right: 2px solid var(--ink-faint); border-bottom: 2px solid var(--ink-faint);
+  transform: translateY(-3px) rotate(45deg); transition: transform .15s; }
+.faq-item[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.faq-item[open] > summary { padding-bottom: 6px; }
+.faq-item > p { margin: 0; padding: 0 20px 18px; color: var(--ink-soft); line-height: 1.65; font-size: 15px; }
+.faq-item a { color: var(--brand-dark); font-weight: 600; }
+.faq-item a:hover { text-decoration: underline; }
