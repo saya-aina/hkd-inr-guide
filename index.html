@@ -197,7 +197,7 @@
     <div><h2>About</h2><ul><li><a href="about.html">About nriremit</a></li><li><a href="methodology.html">Methodology</a></li><li><a href="methodology.html#money">How we make money</a></li><li><a href="developers.html">Developers &amp; API</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="contact.html">Contact</a></li></ul></div>
   </div>
   <div class="disclaim"><strong>Disclaimer:</strong> nriremit provides comparison information only. We are not a financial advisor, bank, or money transfer operator. Always verify rates and fees directly with providers before initiating a transfer.</div>
-  <div class="copyright"><span>© 2026 nriremit. All rights reserved.</span><div class="links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="privacy.html#cookies">Cookies</a></div></div>
+  <div class="copyright"><span>© nriremit. All rights reserved.</span><div class="links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="privacy.html#cookies">Cookies</a></div></div>
 </footer>
 
 <script src="assets/midrate.js"></script>
@@ -240,14 +240,15 @@
     const hq = hsbc && ok(hsbc) && within(hsbc, hkd) ? effectiveINR(hsbc, hkd) : null;
     const saving = hq ? ranked[0].e.net_inr - hq.net_inr : 0;
     let html = "";
-    if (saving > 0) html += '<p class="hq-save"><strong>+' + inr(saving) + '</strong> more than HSBC HK\'s board rate today <span class="hq-save-sub">(' + esc(ranked[0].p.name) + ' vs HSBC HK, fees included)</span></p>';
+    if (saving > 0) html += '<p class="hq-save"><strong>+' + inr(saving) + '</strong> more than HSBC HK\'s board rate today <span class="hq-save-sub">(' + esc(ranked[0].p.name) + (ranked[0].e.live_source === "api_promo" ? "'s new-customer rate" : "") + ' vs HSBC HK, fees included)</span></p>';
     html += '<ol class="hq-list">';
     ranked.forEach((r, i) => {
-      const live = r.e.live_source === "api" || r.e.live_source === "api_promo";
+      const promo = r.e.live_source === "api_promo";
+      const live = r.e.live_source === "api";
       const nm = PAGES[r.p.id] ? '<a href="' + PAGES[r.p.id] + '">' + esc(r.p.name) + "</a>" : esc(r.p.name);
       html += '<li class="hq-row' + (i === 0 ? " hq-best" : "") + '"><span class="hq-rank">' + (i + 1) + "</span>" +
         '<div class="hq-main"><span class="hq-name">' + nm + "</span>" +
-        (live ? '<span class="status-pill live">Live</span>' : '<span class="status-pill checked">Checked</span>') +
+        (promo ? '<span class="status-pill promo">New customers</span>' : live ? '<span class="status-pill live">Live</span>' : '<span class="status-pill checked">Checked</span>') +
         '<span class="hq-meta">Fee HK$' + fmt(r.e.flat, 2) + " included · " + esc(r.p.delivery_label) + "</span></div>" +
         '<div class="hq-amt"><span class="hq-inr">' + inr(r.e.net_inr) + '</span><span class="hq-rate">' + fmt(r.e.rate, 4) + " per HK$</span></div></li>";
     });

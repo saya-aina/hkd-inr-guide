@@ -26,7 +26,8 @@ def when(iso):
 def status(p):
     if p.get("service_notice"): return "Service outage reported"
     if not p["checked"]: return "Indicative"
-    return "Live" if p["live_source"] in ("api", "api_promo") else "Checked by hand"
+    if p["live_source"] == "api_promo": return "Live · new customers"
+    return "Live" if p["live_source"] == "api" else "Checked by hand"
 def pname(p):
     f = facts.get(p["id"]); return f'<a href="{f["slug"]}">{e(p["name"])}</a>' if f else e(p["name"])
 
@@ -56,7 +57,9 @@ def notes(a):
     return s
 
 def checked_best(a, flag=None):
-    r = [(p, q) for p, q in eligible(a, flag) if p["checked"]]
+    # `ranked`, not `checked`: hand-typed quotes are listed but never crowned
+    # (same rule as remittance.html, the hero, the API and the alert email).
+    r = [(p, q) for p, q in eligible(a, flag) if p.get("ranked")]
     return sorted(r, key=lambda x: -x[1]["net_inr"])
 
 def summary(a, flag=None, label=""):
@@ -64,19 +67,21 @@ def summary(a, flag=None, label=""):
     if not cb: return ""
     best, bq = cb[0]; worst, wq = cb[-1]
     gap = bq["net_inr"] - wq["net_inr"]
-    s = (f"<p><strong>{when(AS_OF)}:</strong> among providers we have hand-checked{label}, sending {hk(a)} gets the most rupees with "
-         f"{e(best['name'])}: about {inr(bq['net_inr'])} after a fee of HK${bq['fee_hkd']:g} and a {bq['fx_margin_pct']:g}% margin below the mid-market rate of {MID} INR per HKD.")
+    promo = " on its new-customer rate (a first transfer only; returning customers normally pay more)" if best["live_source"] == "api_promo" else ""
+    s = (f"<p><strong>{when(AS_OF)}:</strong> among the providers we rank — those on a live feed or a dated hand check{label} — sending {hk(a)} gets the most rupees with "
+         f"{e(best['name'])}{promo}: about {inr(bq['net_inr'])} after a fee of HK${bq['fee_hkd']:g} and a {bq['fx_margin_pct']:g}% margin below the mid-market rate of {MID} INR per HKD.")
     if len(cb) > 1:
-        s += f" The lowest of the {len(cb)} checked is {e(worst['name'])} at {inr(wq['net_inr'])}, a gap of {inr(gap)} ({gap / wq['net_inr'] * 100:.1f}%)."
-    s += f" The best checked provider's fee is {bq['fee_hkd'] / a * 100:.2f}% of the amount.</p>"
+        s += f" The lowest of the {len(cb)} we rank at this amount is {e(worst['name'])} at {inr(wq['net_inr'])}, a gap of {inr(gap)} ({gap / wq['net_inr'] * 100:.1f}%)."
+    s += f" The best-ranked provider's fee is {bq['fee_hkd'] / a * 100:.2f}% of the amount.</p>"
     return s
 
 def winners_line():
     parts = []
     for a in AMOUNTS:
         cb = checked_best(a)
-        if cb: parts.append(f"{hk(a)}: {e(cb[0][0]['name'])}")
-    return "<p><strong>Best checked provider by amount today:</strong> " + "; ".join(parts) + ".</p>"
+        if cb: parts.append(f"{hk(a)}: {e(cb[0][0]['name'])}" + (" (new customers)" if cb[0][0]["live_source"] == "api_promo" else ""))
+    return ("<p><strong>Best ranked provider by amount today:</strong> " + "; ".join(parts) + ". "
+            "Entries marked <em>new customers</em> are a first-transfer offer, not the standard price.</p>")
 
 def block(inner):
     return f"<!-- STATIC_RANK_START -->\n{inner}\n<!-- STATIC_RANK_END -->"

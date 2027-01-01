@@ -42,20 +42,24 @@ def contacts():
 def best_provider(api):
     """Best checked provider at HK$10,000, from the public API payload (same model as the site).
 
-    Skips unchecked (indicative) figures, banks, and any provider with a service notice.
+    Skips banks, indicative figures, hand-typed quotes that are no longer ranked,
+    and any provider with a service notice -- the same rule as the site's Best Value.
+    Returns (name, net_inr, promo_label).
     """
     best = None
     for p in api.get("providers", []):
-        if p.get("type") != "fintech" or not p.get("checked") or p.get("service_notice"):
+        if p.get("type") != "fintech" or not p.get("ranked") or p.get("service_notice"):
             continue
         inr = ((p.get("quotes") or {}).get("10000") or {}).get("net_inr")
         if inr and (best is None or inr > best[1]):
-            best = (p["name"], inr)
-    return best or (None, None)
+            best = (p["name"], inr, p.get("promo_label"))
+    return best or (None, None, None)
 
 
-def build(rate, target, prov, inr):
-    line = "<p>Best checked provider today for HK$10,000: <strong>%s</strong>, about ₹%s.</p>" % (prov, format(round(inr), ",")) if prov else ""
+def build(rate, target, prov, inr, promo=None):
+    note = " This is a new-customer rate, for a first transfer only." if promo else ""
+    line = ("<p>Best ranked provider today for HK$10,000: <strong>%s</strong>, about ₹%s.%s</p>"
+            % (prov, format(round(inr), ","), note)) if prov else ""
     hit = "<p><strong>Your target of %.2f has been reached.</strong></p>" % target if target else ""
     return ("<div style='font-family:Arial,sans-serif;max-width:520px'>" + hit +
             "<h2>HKD to INR: %.4f</h2><p>Mid-market rate today.</p>%s"
@@ -74,10 +78,10 @@ def main():
     if not rate:
         print("No mid_market_rate; skipping."); return 0
     try:
-        prov, inr = best_provider(json.load(open("api/v1/rates.json")))
+        prov, inr, promo = best_provider(json.load(open("api/v1/rates.json")))
     except (OSError, ValueError) as e:
         print("No provider line: could not read api/v1/rates.json:", e)
-        prov, inr = None, None
+        prov, inr, promo = None, None, None
     sent = skipped = 0
     for c in contacts():
         if sent >= MAX_SENDS:
@@ -94,7 +98,7 @@ def main():
             print("DRY", c["email"], subj); sent += 1; continue
         try:
             call("POST", "/smtp/email", {"sender": {"email": SENDER, "name": SENDER_NAME}, "to": [{"email": c["email"]}],
-                                         "subject": subj, "htmlContent": build(rate, target, prov, inr),
+                                         "subject": subj, "htmlContent": build(rate, target, prov, inr, promo),
                                          "headers": {"List-Unsubscribe": "<mailto:%s?subject=unsubscribe>" % SENDER}})
             sent += 1
         except urllib.error.HTTPError as e:

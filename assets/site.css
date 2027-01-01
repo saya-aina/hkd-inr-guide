@@ -249,6 +249,7 @@ h1.hero-head .accent::after {
 .hq-amt { text-align: right; line-height: 1.2; }
 .hq-inr { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; color: var(--dark); font-variant-numeric: tabular-nums; }
 .hq-rate { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.hq-promo-note { margin: 8px 0 0; padding: 6px 10px; border-radius: 8px; background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; font-size: 12px; line-height: 1.4; }
 .hq-foot { margin: 10px 0 0; font-size: 11px; color: var(--ink-faint); }
 @media (max-width: 420px) {
   .hq-row { grid-template-columns: 24px 1fr auto; gap: 10px; padding: 11px 12px; }
