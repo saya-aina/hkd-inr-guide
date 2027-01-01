@@ -980,3 +980,11 @@ a.mini-badge.badge-link:hover, a.mini-badge.badge-link:focus-visible { backgroun
 /* Status pill must wrap inside the identity column instead of running over the Rate column */
 .provider-identity > div:last-child { min-width: 0; }
 .provider-identity .status-pill { white-space: normal; margin-left: 0; max-width: 100%; line-height: 1.35; }
+
+/* Quote age on provider cards, and the after-click note (remittance.html) */
+.quote-age { font-size: 12px; color: #475569; background: #f1f5f9; border-radius: 999px; padding: 2px 8px; }
+.quote-age.stale { color: #92400e; background: #fef3c7; font-weight: 600; }
+.after-click { margin: 0 0 12px; font-size: 14px; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; background: #fff; }
+.after-click summary { cursor: pointer; font-weight: 600; }
+.after-click ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.5; }
+.provider-foot { flex-wrap: wrap; gap: 8px; }

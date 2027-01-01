@@ -54,6 +54,7 @@ async function main() {
   const dom = new JSDOM(blank, { url: "https://nriremit.com/remittance.html", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: vc });
   const w = dom.window;
   const ctx = dom.getInternalVMContext();
+  w.__PRERENDER = true; // page must not bake relative quote ages into the static HTML
 
   // Same-origin fetch of rates.json only; anything else (jsdelivr fallback etc.) fails closed.
   w.fetch = async (u) => {
