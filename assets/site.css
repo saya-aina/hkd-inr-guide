@@ -1028,3 +1028,27 @@ a.mini-badge.badge-link:hover, a.mini-badge.badge-link:focus-visible { backgroun
 .faq-item > p { margin: 0; padding: 0 20px 18px; color: var(--ink-soft); line-height: 1.65; font-size: 15px; }
 .faq-item a { color: var(--brand-dark); font-weight: 600; }
 .faq-item a:hover { text-decoration: underline; }
+
+/* COMPARISON PAGE — get to the providers quickly. */
+#calc.calc-bar { display: none; }
+.filters-compact { margin-bottom: 14px; }
+.filters-compact .filters-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters-compact .filter-chip { padding: 8px 14px; align-items: center; gap: 8px; }
+.filters-compact .chip-sub { display: none; }
+.filters-compact .chip-title { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.filters-compact .filters-head { display: none; }
+@media (min-width: 761px) {
+  .presets-block { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .presets-block .presets-head, .presets-block .presets-row { margin: 0; }
+}
+.main-grid .section-head { margin-bottom: 14px; }
+.main-grid .section-head h2 { font-size: 24px; line-height: 1.25; }
+.pay-note a { text-decoration: underline; }
+.hero.hero-compact { margin-bottom: 20px; padding-top: 0; padding-bottom: 0; }
+.hero-compact .hero-head { font-size: 40px; line-height: 1.1; }
+.hero-compact .hero-sub { font-size: 15px; }
+@media (max-width: 900px) { .hero.hero-compact { gap: 20px; } }
+@media (max-width: 760px) {
+  .hero-compact .hero-head { font-size: 28px; }
+  .hero-compact .hero-sub { display: none; }
+}
