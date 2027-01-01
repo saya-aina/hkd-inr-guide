@@ -67,6 +67,8 @@ function buildProviderRecord(sandbox, id, ratesByAmount, ratesData) {
     if (!eff) continue;
     quotes[hkd] = {
       net_inr: round2(eff.net_inr),
+      total_paid_hkd: round2(eff.paid),
+      net_inr_equal_spend: round2(eff.value),
       effective_rate_inr_per_hkd: round4(eff.rate),
       fee_hkd: round2(eff.flat),
       fx_margin_pct: eff.margin == null ? null : round2(eff.margin),
@@ -152,12 +154,12 @@ function main() {
 
   // Best Value: same rule as remittance.html's isRankable() — checked
   // (last_verified) AND not reporting a service outage — among fintechs
-  // (not bank board rates), highest net_inr at the 10,000 HKD reference
+  // (not bank board rates), highest net_inr_equal_spend at the 10,000 HKD reference
   // amount. Never crown an outage-flagged provider even if its last-known
   // figure would otherwise rank first (see remittance.html's isRankable()).
   const bestValue = providers
     .filter((p) => p.ranked && p.type === "fintech" && p.quotes[10000])
-    .sort((a, b) => b.quotes[10000].net_inr - a.quotes[10000].net_inr)[0];
+    .sort((a, b) => b.quotes[10000].net_inr_equal_spend - a.quotes[10000].net_inr_equal_spend)[0];
 
   const out = {
     schema_version: "v1",

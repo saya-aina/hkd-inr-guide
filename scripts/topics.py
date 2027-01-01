@@ -73,7 +73,7 @@ def build(c):
 
     # 2. High-value
     big = [p for p in P.values() if p["flags"]["high_value_friendly"] and p["max_single_transfer_hkd"] >= 120000 and "100000" in p["quotes"] and not p.get("service_notice")]
-    big.sort(key=lambda p: -p["quotes"]["100000"]["net_inr"])
+    big.sort(key=lambda p: -p["quotes"]["100000"]["net_inr_equal_spend"])
     rows = "".join(f"<tr><td>{p['name']}</td><td>{inr(p['quotes']['100000']['net_inr'])}</td><td>{hk(p['max_single_transfer_hkd'])}</td><td>{'Checked' if p['checked'] else 'Indicative'}</td></tr>" for p in big)
     cap = sorted([p for p in P.values() if not p.get("service_notice") and p["max_single_transfer_hkd"] < 120000], key=lambda p: p["max_single_transfer_hkd"])
     capl = ", ".join(f"{p['name']} ({hk(p['max_single_transfer_hkd'])})" for p in cap)

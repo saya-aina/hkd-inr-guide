@@ -109,7 +109,7 @@ def page(slug, title, desc, eyebrow, h1, sub, body, faqs, crumbs, published, mod
 
 def ranked():
     r = [p for p in rates["providers"] if p.get("checked") and not p.get("service_notice") and "10000" in p["quotes"]]
-    return sorted(r, key=lambda p: -p["quotes"]["10000"]["net_inr"])
+    return sorted(r, key=lambda p: -p["quotes"]["10000"]["net_inr_equal_spend"])
 
 def product_schema(f, p, q10):
     """FinancialProduct JSON-LD. No offers, ratings or links: the page carries no affiliate link."""
@@ -130,7 +130,7 @@ def provider_page(pid):
     verified = p.get("last_verified")
     if pid in ids:
         pos = ids.index(pid) + 1
-        rank_line = f"That ranks {f['name']} number {pos} of {len(rk)} checked providers on rupees received at HK$10,000 (best: {e(rk[0]['name'])} at {inr(rk[0]['quotes']['10000']['net_inr'])})."
+        rank_line = f"That ranks {f['name']} number {pos} of {len(rk)} checked providers on rupees per Hong Kong dollar paid, at HK$10,000 (best: {e(rk[0]['name'])})."
     else:
         rank_line = f"{e(f['name'])} is not yet hand-verified by nriremit, so it is not ranked against the {len(rk)} checked providers."
     src = "rates feed, refreshed every 30 minutes" if live else f"checked by hand against {e(f['name'])}'s own quote page; last verified {fmt_date(verified)}" if verified else "indicative"
@@ -235,14 +235,14 @@ def providers_hub():
     for p in ranked():
         q = p["quotes"]["10000"]; f = facts.get(p["id"])
         name = f'<a href="{f["slug"]}">{e(p["name"])}</a>' if f else e(p["name"])
-        rows += f"<tr><td>{name}</td><td>{inr(q['net_inr'])}</td><td>HK${q['fee_hkd']:g}</td><td>{q['fx_margin_pct']:g}%</td><td>HK${p['max_single_transfer_hkd']:,}</td></tr>\n"
+        rows += f"<tr><td>{name}</td><td>{inr(q['net_inr'])}</td><td>HK${q['fee_hkd']:g}{' on top' if q['total_paid_hkd'] > 10000 else ''}</td><td>{q['fx_margin_pct']:g}%</td><td>HK${p['max_single_transfer_hkd']:,}</td></tr>\n"
     rev = "".join(f'<li><a href="{s}">{e(t)}</a></li>' for s, t in OTHER_REVIEWS)
     prov = "".join(f'<li><a href="{v["slug"]}"><strong>{e(v["name"])}</strong></a>: {e(v["kind"])}. {e(v["suits"])}</li>' for v in facts.values())
     body = f'''<div class="in-brief"><p style="margin:0 0 10px;font-weight:700;color:var(--dark)">Provider reviews, {fmt_date(AS_OF)}</p>
-<ul><li>The table ranks every provider we have hand-checked by the rupees a recipient gets from HK$10,000. Mid-market rate used: {MID} INR per HKD.</li>
+<ul><li>The table ranks every provider we have hand-checked by rupees per Hong Kong dollar paid on a HK$10,000 order, fees included. Mid-market rate used: {MID} INR per HKD.</li>
 <li>Each name that links has its own page with the fee model, cap, NRE and eFIRC support, and who it suits.</li>
 <li>Figures are indicative and not a quote. <a href="methodology.html">How we check them</a>.</li></ul></div>
-<h2 id="table">Checked providers ranked by rupees received (HK$10,000)</h2>
+<h2 id="table">Checked providers ranked by value for money (HK$10,000 order)</h2>
 <table><tr><th>Provider</th><th>Recipient gets</th><th>Fee</th><th>FX margin</th><th>Per-transfer cap</th></tr>
 {rows}</table>
 <h2 id="pages">Provider pages</h2>
@@ -377,16 +377,13 @@ def side(pid):
             "watch": f["not_suits"] + " " + f["data_note"]}
 
 def paid(q, amt):
-    """What the sender actually pays. A provider that adds its fee on top converts the whole
-    amount (received / rate = amount), so the sender pays amount + fee."""
-    on_top = q["fee_hkd"] and abs(q["net_inr"] / q["effective_rate_inr_per_hkd"] - amt) < q["fee_hkd"] / 2
-    return amt + q["fee_hkd"] if on_top else amt
+    return q["total_paid_hkd"]
 
 def same_spend(a_id, b_id, amt):
     """Rupee gap when both senders spend the same total, fee included."""
     def val(i):
         q = P[i]["quotes"][str(amt)]
-        return q["net_inr"] / paid(q, amt) * amt
+        return q["net_inr_equal_spend"]
     a, b = val(a_id), val(b_id)
     return (a_id if a >= b else b_id), abs(a - b)
 
@@ -424,7 +421,7 @@ def vs_page(slug):
     pa, pb = paid(qa, 10000), paid(qb, 10000)
     if abs(pa - pb) >= 0.01:
         lines.append(f"On a HK$10,000 order, {e(na)} delivers {inr(qa['net_inr'])} for HK${pa:,.2f} paid, and {e(nb)} delivers {inr(qb['net_inr'])} for HK${pb:,.2f} paid. "
-                     "Our main table ranks on rupees received, so its order can differ.")
+                     "Our main table ranks on the same basis: rupees per Hong Kong dollar paid.")
     for pid in (a_id, b_id):
         p = P[pid]
         if p.get("live_source") == "api_promo":
