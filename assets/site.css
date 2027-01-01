@@ -975,3 +975,7 @@ em.slant, .slant { font-style: italic; }
 /* Homepage badges that act as filter links into the comparison */
 a.mini-badge.badge-link { text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: background .15s, border-color .15s; }
 a.mini-badge.badge-link:hover, a.mini-badge.badge-link:focus-visible { background: #fff; border-color: var(--brand-dark); outline: none; }
+
+/* Status pill must wrap inside the identity column instead of running over the Rate column */
+.provider-identity > div:last-child { min-width: 0; }
+.provider-identity .status-pill { white-space: normal; margin-left: 0; max-width: 100%; line-height: 1.35; }
