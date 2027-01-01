@@ -54,7 +54,7 @@ function main() {
       const aRank = a.p.ranked ? 0 : 1;
       const bRank = b.p.ranked ? 0 : 1;
       if (aRank !== bRank) return aRank - bRank;
-      return b.q.net_inr - a.q.net_inr;
+      return b.q.net_inr_equal_spend - a.q.net_inr_equal_spend;
     });
 
   const genDate = new Date(api.generated_at);
@@ -68,7 +68,7 @@ function main() {
     const bestNet = ranked[0];
     const bestRate = ranked.slice().sort((x, y) => y.q.effective_rate_inr_per_hkd - x.q.effective_rate_inr_per_hkd)[0];
     html += '<p class="static-summary"><strong>HKD to INR remittance rates today:</strong> sending HK$' + REFERENCE_HKD.toLocaleString("en-IN") +
-      ", the most rupees received is ₹" + Math.round(bestNet.q.net_inr).toLocaleString("en-IN") + " with " + esc(bestNet.p.name) +
+      ", the best value for the total paid is " + esc(bestNet.p.name) + ": ₹" + Math.round(bestNet.q.net_inr).toLocaleString("en-IN") + " received for HK$" + bestNet.q.total_paid_hkd.toLocaleString("en-HK") + " paid" +
       ". The best effective exchange rate is " + bestRate.q.effective_rate_inr_per_hkd.toFixed(4) + " INR per HKD, from " + esc(bestRate.p.name) +
       ". " + rows.length + " providers compared below.</p>\n";
   }
@@ -81,7 +81,7 @@ function main() {
     html += "    <td>" + statusLabel(p) + "</td>\n";
     html += "    <td>₹" + Math.round(q.net_inr).toLocaleString("en-IN") + "</td>\n";
     html += "    <td>" + q.effective_rate_inr_per_hkd.toFixed(4) + "</td>\n";
-    html += "    <td>HK$" + q.fee_hkd.toFixed(2) + "</td>\n";
+    html += "    <td>HK$" + q.fee_hkd.toFixed(2) + (q.total_paid_hkd > REFERENCE_HKD ? " on top" : "") + "</td>\n";
     html += "    <td>" + (p.nriremit_score != null ? p.nriremit_score.toFixed(1) : "—") + "</td>\n";
     html += "  </tr>\n";
   }
@@ -95,9 +95,9 @@ function main() {
   const ld = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "HKD to INR money transfer providers, ranked by rupees received on HK$" + REFERENCE_HKD.toLocaleString("en-IN"),
+    name: "HKD to INR money transfer providers, ranked by rupees per HK$ paid on an order of HK$" + REFERENCE_HKD.toLocaleString("en-IN"),
     description:
-      "Providers on a live rate feed or a dated hand check, ranked by what the recipient receives after fees. " +
+      "Providers on a live rate feed or a dated hand check, ranked by rupees received per Hong Kong dollar paid, fees included. " +
       "Figures generated " + genLabel + ". Hand-typed and indicative figures are listed on the page but not ranked.",
     itemListOrder: "https://schema.org/ItemListOrderDescending",
     numberOfItems: ranked.length,

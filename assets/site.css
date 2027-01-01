@@ -1006,3 +1006,7 @@ a.mini-badge.badge-link:hover, a.mini-badge.badge-link:focus-visible { backgroun
 .persona-detail { display: block; font-size: 13px; color: var(--ink-soft); }
 .persona-foot { font-size: 12.5px; color: var(--ink-faint); margin: 0 0 18px; }
 .cta-facts { display: block; }
+
+/* Tables that gained a "You pay" column scroll inside their own box on phones. */
+#rcResult, .snap-more { overflow-x: auto; }
+#table + table { display: block; overflow-x: auto; }

@@ -166,10 +166,10 @@ async function loadMidRateAndTimestamp() {
 
 function mainListOnly(providers) { return providers.filter(p => !p.group); }
 function tieredByNet(rows) {
-  // rows: [{p, e}]. Checked and not outage-flagged first, ranked by net_inr desc; everything else (indicative, or a reported service outage) after, also by net_inr desc.
+  // rows: [{p, e}]. Checked and not outage-flagged first, ranked by value desc; everything else (indicative, or a reported service outage) after, also by value desc.
   const rankable = r => r.p.last_verified && !r.p.service_notice;
-  const checked = rows.filter(rankable).sort((a,b) => b.e.net_inr - a.e.net_inr);
-  const indicative = rows.filter(r => !rankable(r)).sort((a,b) => b.e.net_inr - a.e.net_inr);
+  const checked = rows.filter(rankable).sort((a,b) => b.e.value - a.e.value);
+  const indicative = rows.filter(r => !rankable(r)).sort((a,b) => b.e.value - a.e.value);
   return checked.concat(indicative);
 }
 function statusLabel(p) {

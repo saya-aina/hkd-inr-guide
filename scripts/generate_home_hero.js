@@ -78,13 +78,13 @@ function main() {
   const ranked = api.providers
     .filter((p) => p.type !== "bank" && isRankable(p) && p.quotes[key])
     .map((p) => ({ p, q: p.quotes[key] }))
-    .sort((a, b) => b.q.net_inr - a.q.net_inr)
+    .sort((a, b) => b.q.net_inr_equal_spend - a.q.net_inr_equal_spend)
     .slice(0, TOP_N);
   if (!ranked.length) throw new Error("No checked providers to show in the hero — refusing to write an empty panel");
 
   const base = api.providers.find((p) => p.id === BASELINE_ID);
   const baseQ = base && isRankable(base) ? base.quotes[key] : null;
-  const saving = baseQ ? ranked[0].q.net_inr - baseQ.net_inr : 0;
+  const saving = baseQ ? ranked[0].q.net_inr_equal_spend - baseQ.net_inr_equal_spend : 0;
 
   let html = '<div id="heroQuotes" data-amount="' + REFERENCE_HKD + '">\n';
   if (saving > 0) {
@@ -99,7 +99,7 @@ function main() {
     html += '    <li class="hq-row' + (i === 0 ? " hq-best" : "") + '">\n';
     html += '      <span class="hq-rank">' + (i + 1) + "</span>\n";
     html += '      <div class="hq-main"><span class="hq-name">' + name + "</span>" + pill(p) +
-      '<span class="hq-meta">Fee HK$' + q.fee_hkd.toFixed(2) + " included · " + esc(p.delivery_label) + "</span></div>\n";
+      '<span class="hq-meta">Fee HK$' + q.fee_hkd.toFixed(2) + (q.total_paid_hkd > REFERENCE_HKD ? " on top · " : " included · ") + esc(p.delivery_label) + "</span></div>\n";
     html += '      <div class="hq-amt"><span class="hq-inr">' + inr(q.net_inr) + '</span><span class="hq-rate">' +
       q.effective_rate_inr_per_hkd.toFixed(4) + " per HK$</span></div>\n";
     html += "    </li>\n";

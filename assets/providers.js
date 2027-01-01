@@ -109,8 +109,19 @@ function livePandaPromo(p) {
 function principalFor(p, hkd, fee) {
   return p.fee_additive ? hkd : Math.max(0, hkd - fee);
 }
+// Ranking figure. "net_inr" is what arrives on an order of `hkd`; a provider that adds its fee on
+// top takes hkd + fee from the sender for it, so orders are not equal spends. "value" is the rupees
+// per HK$ actually paid, scaled back to `hkd`, and every ranking sorts on it.
 function effectiveINR(p, hkdIn) {
   const hkd = hkdIn != null ? hkdIn : (parseFloat(document.getElementById("hkd").value) || 0);
+  const e = quoteFor(p, hkd);
+  if (!e) return null;
+  e.on_top = p.fee_additive && e.flat > 0 ? e.flat : 0;
+  e.paid = hkd + e.on_top;
+  e.value = e.net_inr * hkd / e.paid;
+  return e;
+}
+function quoteFor(p, hkd) {
   const midRate = window.__midRate;
   if (!midRate || !hkd) return null;
   // A manually-flagged service outage (see service_notice on the provider object)

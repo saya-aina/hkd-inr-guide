@@ -135,7 +135,7 @@
     html += '</div>';
     html += '<div class="amount-row">Sending HK$' + fmtHKD(amountUsed) + '</div>';
     html += '<div class="receive">' + fmtINR(q.net_inr) + '<span class="unit">received</span></div>';
-    html += '<div class="rate-line">1 HKD → ' + q.effective_rate_inr_per_hkd.toFixed(4) + ' INR · fee HK$' + q.fee_hkd.toFixed(2) + '</div>';
+    html += '<div class="rate-line">1 HKD → ' + q.effective_rate_inr_per_hkd.toFixed(4) + ' INR · fee HK$' + q.fee_hkd.toFixed(2) + (q.total_paid_hkd > amountUsed ? ' on top' : '') + '</div>';
     document.getElementById("body").innerHTML = html;
     document.getElementById("midLine").textContent = "Mid-market " + data.mid_market_rate.toFixed(4) + " · indicative, not a quote" +
       (p.promo_label ? " · this provider's rate is a first-transfer offer for new customers" : "");

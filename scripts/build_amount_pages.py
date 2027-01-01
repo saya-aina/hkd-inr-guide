@@ -40,11 +40,14 @@ def eligible(a, flag=None):
         out.append((p, q))
     return out
 
+def on_top(q, a):
+    return " on top" if q["total_paid_hkd"] > a else ""
+
 def table(rows, a, extra_col=None):
     th = "<th>Provider</th><th>Recipient gets</th><th>Fee</th><th>FX margin</th><th>Speed</th><th>Status</th>"
     body = ""
     for p, q in rows:
-        body += (f"<tr><td>{pname(p)}</td><td>{inr(q['net_inr'])}</td><td>HK${q['fee_hkd']:g}</td>"
+        body += (f"<tr><td>{pname(p)}</td><td>{inr(q['net_inr'])}</td><td>HK${q['fee_hkd']:g}{on_top(q, a)}</td>"
                  f"<td>{q['fx_margin_pct']:g}%</td><td>{e(p['delivery_label'])}</td><td>{status(p)}</td></tr>\n")
     return f"<table><tr>{th}</tr>\n{body}</table>"
 
@@ -60,18 +63,18 @@ def checked_best(a, flag=None):
     # `ranked`, not `checked`: hand-typed quotes are listed but never crowned
     # (same rule as remittance.html, the hero, the API and the alert email).
     r = [(p, q) for p, q in eligible(a, flag) if p.get("ranked")]
-    return sorted(r, key=lambda x: -x[1]["net_inr"])
+    return sorted(r, key=lambda x: -x[1]["net_inr_equal_spend"])
 
 def summary(a, flag=None, label=""):
     cb = checked_best(a, flag)
     if not cb: return ""
     best, bq = cb[0]; worst, wq = cb[-1]
-    gap = bq["net_inr"] - wq["net_inr"]
+    gap = bq["net_inr_equal_spend"] - wq["net_inr_equal_spend"]
     promo = " on its new-customer rate (a first transfer only; returning customers normally pay more)" if best["live_source"] == "api_promo" else ""
-    s = (f"<p><strong>{when(AS_OF)}:</strong> among the providers we rank — those on a live feed or a dated hand check{label} — sending {hk(a)} gets the most rupees with "
-         f"{e(best['name'])}{promo}: about {inr(bq['net_inr'])} after a fee of HK${bq['fee_hkd']:g} and a {bq['fx_margin_pct']:g}% margin below the mid-market rate of {MID} INR per HKD.")
+    s = (f"<p><strong>{when(AS_OF)}:</strong> among the providers we rank — those on a live feed or a dated hand check{label} — sending {hk(a)} gets the most rupees per Hong Kong dollar paid with "
+         f"{e(best['name'])}{promo}: about {inr(bq['net_inr'])} received, fee HK${bq['fee_hkd']:g}{on_top(bq, a)}, with a {bq['fx_margin_pct']:g}% margin below the mid-market rate of {MID} INR per HKD.")
     if len(cb) > 1:
-        s += f" The lowest of the {len(cb)} we rank at this amount is {e(worst['name'])} at {inr(wq['net_inr'])}, a gap of {inr(gap)} ({gap / wq['net_inr'] * 100:.1f}%)."
+        s += f" The lowest of the {len(cb)} we rank at this amount is {e(worst['name'])} at {inr(wq['net_inr'])}; for the same total spend the gap is {inr(gap)} ({gap / wq['net_inr_equal_spend'] * 100:.1f}%)."
     s += f" The best-ranked provider's fee is {bq['fee_hkd'] / a * 100:.2f}% of the amount.</p>"
     return s
 
@@ -106,14 +109,14 @@ PERSONA_PAGE = {"cheapest": "best-cheapest-hkd-to-inr-today.html",
 
 def persona_row(a, self_slug=None):
     """Winner for each way of choosing, from the providers we rank at this amount.
-    Cheapest = most rupees received. Fastest = shortest stated delivery, ties to most rupees.
-    Best audit trail = NRE routing and an eFIRC, then most rupees."""
+    Cheapest = most rupees per HK$ paid. Fastest = shortest stated delivery, ties to best value.
+    Best audit trail = NRE routing and an eFIRC, then best value."""
     ranked = checked_best(a)
     if not ranked: return ""
     audit = [r for r in ranked if r[0]["flags"]["nre"] and r[0]["flags"]["firc"]]
     picks = [
-        ("cheapest", "Cheapest", ranked[0], inr(ranked[0][1]["net_inr"]) + " received"),
-        ("fastest", "Fastest", sorted(ranked, key=lambda x: (x[0]["delivery_minutes"], -x[1]["net_inr"]))[0], None),
+        ("cheapest", "Cheapest", ranked[0], inr(ranked[0][1]["net_inr"]) + " for HK$" + f'{ranked[0][1]["total_paid_hkd"]:,.0f} paid'),
+        ("fastest", "Fastest", sorted(ranked, key=lambda x: (x[0]["delivery_minutes"], -x[1]["net_inr_equal_spend"]))[0], None),
         ("audit", "Best audit trail", audit[0] if audit else None, "NRE and eFIRC"),
     ]
     cells = []
@@ -134,13 +137,13 @@ def persona_row(a, self_slug=None):
             f'recalculated every 30 minutes. Speed is each provider\'s own stated time, not a measured one.</p>')
 
 def amount_inner(a, flag=None, order=None, label="", self_slug=None):
-    rows = sorted(eligible(a, flag), key=order or (lambda x: -x[1]["net_inr"]))
+    rows = sorted(eligible(a, flag), key=order or (lambda x: -x[1]["net_inr_equal_spend"]))
     return summary(a, flag, label) + "\n" + table(rows, a) + "\n" + notes(a) + ("\n" + winners_line() if not flag else "") + "\n" + (pn_links(a) if not flag and order is None else "")
 
 def range_inner(amts):
     out = ""
     for a in amts:
-        out += f"<h2>{hk(a)}</h2>\n" + summary(a) + "\n" + table(sorted(eligible(a), key=lambda x: -x[1]["net_inr"]), a) + "\n" + notes(a) + "\n"
+        out += f"<h2>{hk(a)}</h2>\n" + summary(a) + "\n" + table(sorted(eligible(a), key=lambda x: -x[1]["net_inr_equal_spend"]), a) + "\n" + notes(a) + "\n"
     return out + winners_line() + "\n" + pn_links(amts[-1])
 
 def wise_inner():
@@ -157,7 +160,7 @@ PAGES = {
     "rates-hkd-to-inr-50000.html": lambda: range_inner([25000, 50000]),
     "rates-hkd-to-inr-100000.html": lambda: amount_inner(100000),
     "best-cheapest-hkd-to-inr-today.html": lambda: amount_inner(10000, self_slug="best-cheapest-hkd-to-inr-today.html"),
-    "best-fastest-hkd-to-inr-today.html": lambda: amount_inner(10000, order=lambda x: (x[0]["delivery_minutes"], -x[1]["net_inr"]), self_slug="best-fastest-hkd-to-inr-today.html"),
+    "best-fastest-hkd-to-inr-today.html": lambda: amount_inner(10000, order=lambda x: (x[0]["delivery_minutes"], -x[1]["net_inr_equal_spend"]), self_slug="best-fastest-hkd-to-inr-today.html"),
     "best-for-nre-today.html": lambda: amount_inner(10000, flag="nre", label=" that route to an NRE account", self_slug="best-for-nre-today.html"),
     "rates-wise-hkd-inr-today.html": wise_inner,
 }

@@ -50,10 +50,11 @@ def best_provider(api):
     for p in api.get("providers", []):
         if p.get("type") != "fintech" or not p.get("ranked") or p.get("service_notice"):
             continue
-        inr = ((p.get("quotes") or {}).get("10000") or {}).get("net_inr")
-        if inr and (best is None or inr > best[1]):
-            best = (p["name"], inr, p.get("promo_label"))
-    return best or (None, None, None)
+        inr = ((p.get("quotes") or {}).get("10000") or {}).get("net_inr_equal_spend")
+        got = p["quotes"]["10000"]["net_inr"] if inr else None
+        if inr and (best is None or inr > best[3]):
+            best = (p["name"], got, p.get("promo_label"), inr)
+    return best[:3] if best else (None, None, None)
 
 
 def build(rate, target, prov, inr, promo=None):
