@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
-  "generated_at": "2027-01-01T16:00:49Z",
-  "source_updated_at": "2027-01-01T16:00:45Z",
+  "generated_at": "2027-01-01T16:30:41Z",
+  "source_updated_at": "2027-01-01T16:30:37Z",
   "mid_market_rate": 11.9288,
   "mid_source": "wise",
   "reference_amounts_hkd": [
@@ -159,52 +159,52 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11884.54,
+          "net_inr": 11878.46,
           "total_paid_hkd": 1030,
-          "net_inr_equal_spend": 11538.39,
-          "effective_rate_inr_per_hkd": 11.8845,
+          "net_inr_equal_spend": 11532.49,
+          "effective_rate_inr_per_hkd": 11.8785,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.37
+          "fx_margin_pct": 0.42
         },
         "5000": {
-          "net_inr": 59422.72,
+          "net_inr": 59392.3,
           "total_paid_hkd": 5030,
-          "net_inr_equal_spend": 59068.31,
-          "effective_rate_inr_per_hkd": 11.8845,
+          "net_inr_equal_spend": 59038.07,
+          "effective_rate_inr_per_hkd": 11.8785,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.37
+          "fx_margin_pct": 0.42
         },
         "10000": {
-          "net_inr": 118845.44,
+          "net_inr": 118784.6,
           "total_paid_hkd": 10030,
-          "net_inr_equal_spend": 118489.97,
-          "effective_rate_inr_per_hkd": 11.8845,
+          "net_inr_equal_spend": 118429.32,
+          "effective_rate_inr_per_hkd": 11.8785,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.37
+          "fx_margin_pct": 0.42
         },
         "25000": {
-          "net_inr": 297113.6,
+          "net_inr": 296961.51,
           "total_paid_hkd": 25030,
-          "net_inr_equal_spend": 296757.49,
-          "effective_rate_inr_per_hkd": 11.8845,
+          "net_inr_equal_spend": 296605.58,
+          "effective_rate_inr_per_hkd": 11.8785,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.37
+          "fx_margin_pct": 0.42
         },
         "50000": {
-          "net_inr": 594227.21,
+          "net_inr": 593923.02,
           "total_paid_hkd": 50030,
-          "net_inr_equal_spend": 593870.89,
-          "effective_rate_inr_per_hkd": 11.8845,
+          "net_inr_equal_spend": 593566.88,
+          "effective_rate_inr_per_hkd": 11.8785,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.37
+          "fx_margin_pct": 0.42
         },
         "100000": {
-          "net_inr": 1188454.42,
+          "net_inr": 1187846.05,
           "total_paid_hkd": 100030,
-          "net_inr_equal_spend": 1188097.99,
-          "effective_rate_inr_per_hkd": 11.8845,
+          "net_inr_equal_spend": 1187489.8,
+          "effective_rate_inr_per_hkd": 11.8785,
           "fee_hkd": 30,
-          "fx_margin_pct": 0.37
+          "fx_margin_pct": 0.42
         }
       },
       "delivery_label": "2 Hrs",
@@ -224,7 +224,7 @@
         "licence_no": "20-01-02962",
         "regulator": "C&ED MSO"
       },
-      "nriremit_score": 8.6,
+      "nriremit_score": 8.5,
       "checked": true,
       "ranked": true,
       "last_verified": "2026-12-31",
