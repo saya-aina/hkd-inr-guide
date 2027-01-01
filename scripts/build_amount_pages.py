@@ -151,7 +151,7 @@ def wise_inner():
     rows = "".join(f"<tr><td>{hk(a)}</td><td>{inr(w['quotes'][str(a)]['net_inr'])}</td><td>HK${w['quotes'][str(a)]['fee_hkd']:g}</td><td>{w['quotes'][str(a)]['fx_margin_pct']:g}%</td></tr>\n" for a in AMOUNTS)
     return (f"<p><strong>{when(AS_OF)}:</strong> Wise uses the mid-market rate ({MID} INR per HKD) and charges a fee that scales with the amount. "
             f"Sending HK$10,000, the recipient gets about {inr(w['quotes']['10000']['net_inr'])}. Cap: {hk(w['max_single_transfer_hkd'])} per transfer. "
-            f"Wise issues an eFIRC, processes at weekends and pays UPI. Last hand-checked {when(w['last_verified'])}.</p>"
+            f"Wise issues an eFIRC, processes at weekends and pays UPI.</p>"
             f"<table><tr><th>You send</th><th>Recipient gets</th><th>Fee</th><th>FX margin</th></tr>\n{rows}</table>"
             f'<p><a href="providers.html">All provider reviews</a> · <a href="compare.html">Head-to-head comparisons</a></p>')
 

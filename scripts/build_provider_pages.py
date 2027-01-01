@@ -108,7 +108,7 @@ def page(slug, title, desc, eyebrow, h1, sub, body, faqs, crumbs, published, mod
 '''
 
 def ranked():
-    r = [p for p in rates["providers"] if p.get("checked") and not p.get("service_notice") and "10000" in p["quotes"]]
+    r = [p for p in rates["providers"] if p.get("ranked") and "10000" in p["quotes"]]
     return sorted(r, key=lambda p: -p["quotes"]["10000"]["net_inr_equal_spend"])
 
 def product_schema(f, p, q10):
@@ -130,10 +130,10 @@ def provider_page(pid):
     verified = p.get("last_verified")
     if pid in ids:
         pos = ids.index(pid) + 1
-        rank_line = f"That ranks {f['name']} number {pos} of {len(rk)} checked providers on rupees per Hong Kong dollar paid, at HK$10,000 (best: {e(rk[0]['name'])})."
+        rank_line = f"That ranks {f['name']} number {pos} of {len(rk)} ranked providers on rupees per Hong Kong dollar paid, at HK$10,000{'' if pos == 1 else ' (best: ' + e(rk[0]['name']) + ')'}."
     else:
-        rank_line = f"{e(f['name'])} is not yet hand-verified by nriremit, so it is not ranked against the {len(rk)} checked providers."
-    src = "rates feed, refreshed every 30 minutes" if live else f"checked by hand against {e(f['name'])}'s own quote page; last verified {fmt_date(verified)}" if verified else "indicative"
+        rank_line = f"{e(f['name'])} is listed but not ranked, because we do not have a live rate for it that we have checked."
+    src = "rates feed, refreshed every 30 minutes" if live else f"estimate based on our hand check of {fmt_date(verified)}" if verified else "indicative"
     cap = p["max_single_transfer_hkd"]
     yn = lambda b: "Yes" if b else "No / not confirmed"
     flags = p["flags"]
@@ -239,10 +239,10 @@ def providers_hub():
     rev = "".join(f'<li><a href="{s}">{e(t)}</a></li>' for s, t in OTHER_REVIEWS)
     prov = "".join(f'<li><a href="{v["slug"]}"><strong>{e(v["name"])}</strong></a>: {e(v["kind"])}. {e(v["suits"])}</li>' for v in facts.values())
     body = f'''<div class="in-brief"><p style="margin:0 0 10px;font-weight:700;color:var(--dark)">Provider reviews, {fmt_date(AS_OF)}</p>
-<ul><li>The table ranks every provider we have hand-checked by rupees per Hong Kong dollar paid on a HK$10,000 order, fees included. Mid-market rate used: {MID} INR per HKD.</li>
+<ul><li>The table covers providers with a checked live rate, ranked by rupees per Hong Kong dollar paid on a HK$10,000 order, fees included. Mid-market rate used: {MID} INR per HKD.</li>
 <li>Each name that links has its own page with the fee model, cap, NRE and eFIRC support, and who it suits.</li>
 <li>Figures are indicative and not a quote. <a href="methodology.html">How we check them</a>.</li></ul></div>
-<h2 id="table">Checked providers ranked by value for money (HK$10,000 order)</h2>
+<h2 id="table">Ranked providers by value for money (HK$10,000 order)</h2>
 <table><tr><th>Provider</th><th>Recipient gets</th><th>Fee</th><th>FX margin</th><th>Per-transfer cap</th></tr>
 {rows}</table>
 <h2 id="pages">Provider pages</h2>
