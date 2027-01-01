@@ -1,6 +1,6 @@
 {
- "updated_at": "2027-01-01T08:30:56Z",
- "mid_market_rate": 71.7987,
+ "updated_at": "2027-01-01T09:00:50Z",
+ "mid_market_rate": 71.7996,
  "providers": [
   {
    "id": "ocbc",
@@ -10,13 +10,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 30.0,
-     "rate": 69.716,
-     "received_inr": 67625
+     "rate": 69.7188,
+     "received_inr": 67627
     },
     "5000": {
      "fee_sgd": 30.0,
-     "rate": 69.716,
-     "received_inr": 346489
+     "rate": 69.7188,
+     "received_inr": 346502
     }
    },
    "collected_at": "2027-01-01T08:30:07.640790Z"
@@ -29,13 +29,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 6.51,
-     "rate": 68.8146,
-     "received_inr": 68367
+     "rate": 68.8173,
+     "received_inr": 68369
     },
     "5000": {
      "fee_sgd": 6.51,
-     "rate": 68.8146,
-     "received_inr": 343625
+     "rate": 68.8173,
+     "received_inr": 343638
     }
    },
    "collected_at": "2027-01-01T02:30:33.344464Z"
@@ -48,16 +48,16 @@
    "quotes": {
     "1000": {
      "fee_sgd": 15.0,
-     "rate": 69.2183,
-     "received_inr": 68180
+     "rate": 69.2294,
+     "received_inr": 68191
     },
     "5000": {
      "fee_sgd": 15.0,
-     "rate": 69.2183,
-     "received_inr": 345053
+     "rate": 69.2294,
+     "received_inr": 345109
     }
    },
-   "collected_at": "2027-01-01T06:37:20.763268Z"
+   "collected_at": "2027-01-01T08:36:16.486069Z"
   },
   {
    "id": "wise",
@@ -67,13 +67,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 4.03,
-     "rate": 71.7987,
-     "received_inr": 71509
+     "rate": 71.7996,
+     "received_inr": 71510
     },
     "5000": {
      "fee_sgd": 17.18,
-     "rate": 71.7987,
-     "received_inr": 357760
+     "rate": 71.7996,
+     "received_inr": 357764
     }
    }
   },
@@ -119,13 +119,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 71.6961,
-     "received_inr": 70979
+     "rate": 71.7326,
+     "received_inr": 71015
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 71.6961,
-     "received_inr": 357764
+     "rate": 71.7326,
+     "received_inr": 357946
     }
    }
   }
