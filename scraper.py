@@ -264,6 +264,70 @@ def _wu_body(amount: int) -> dict[str, Any]:
     }
 
 
+# How the sender pays x how the recipient is paid, beyond the ranked bank-to-bank price.
+WU_PAY_IN = {"TG": "bank", "DC": "debit", "CC": "credit"}
+WU_PAY_OUT = {"500": "bank", "50A": "upi", "000": "cash"}
+
+
+def wu_options(d: dict[str, Any], amount: int, mid: float) -> dict[str, dict[str, Any]]:
+    """Regular prices from one WU catalog reply, keyed "<payout>_<payin>" (bank_bank is the main quote)."""
+    out: dict[str, dict[str, Any]] = {}
+    for grp in d.get("services_groups", []):
+        payout = WU_PAY_OUT.get(grp.get("service"))
+        for row in grp.get("pay_groups", []):
+            payin = WU_PAY_IN.get(row.get("fund_in"))
+            if not payout or not payin or (payout, payin) == ("bank", "bank"):
+                continue
+            try:
+                fee, fx = float(row["gross_fee"]), float(row["fx_rate"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            margin = (1 - fx / mid) * 100
+            if not (0 <= fee <= amount * 0.1) or not (-0.5 <= margin <= 8):
+                print(f"[wu] implausible {payout}_{payin}: fee {fee} / margin {margin:.2f}%", file=sys.stderr)
+                continue
+            out[f"{payout}_{payin}"] = {"rate": fx, "fee_hkd": round(fee, 2), "fee_included": False,
+                                        "fetched_at": iso_now()}
+    return out
+
+
+def fetch_wise_card_options() -> dict[str, dict[str, Any]]:
+    """Debit and credit card prices from Wise's documented unauthenticated quote (POST /v3/quotes)."""
+    try:
+        r = requests.post(
+            "https://api.wise.com/v3/quotes",
+            json={"sourceCurrency": "HKD", "targetCurrency": "INR", "sourceAmount": AMOUNT_HKD},
+            timeout=TIMEOUT, headers=UA,
+        )
+        r.raise_for_status()
+        return wise_card_options(r.json())
+    except Exception as e:
+        print(f"[wise-card] failed: {e}", file=sys.stderr)
+        return {}
+
+
+def wise_card_options(d: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    rate = float(d.get("rate") or 0)
+    options = d.get("paymentOptions") or []
+    print(f"[wise-card] pay-in types: {sorted({str(o.get('payIn')) for o in options})}", file=sys.stderr)
+    for o in options:
+        payin = {"DEBIT": "debit", "CREDIT": "credit"}.get(o.get("payIn"))
+        if not payin or o.get("payOut") != "BANK_TRANSFER" or o.get("disabled"):
+            continue
+        try:
+            fee, received = float(o["fee"]["total"]), float(o["targetAmount"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        # Only publish if the reply is internally consistent: fee taken out of HK$10,000.
+        if not rate or not (0 <= fee <= AMOUNT_HKD * 0.1) or abs((AMOUNT_HKD - fee) * rate - received) > 5:
+            print(f"[wise-card] {payin}: fee {fee} / amount {received} do not add up", file=sys.stderr)
+            continue
+        out[f"bank_{payin}"] = {"rate": rate, "fee_hkd": round(fee, 2), "fee_included": True,
+                                "fetched_at": iso_now()}
+    return out
+
+
 def fetch_wu_quote(mid: float) -> dict[str, Any] | None:
     """
     Bank-account funded (fund_in TG) transfer paid out Direct to Bank
@@ -271,12 +335,14 @@ def fetch_wu_quote(mid: float) -> dict[str, Any] | None:
     against the mid-market rate used for the whole run.
     """
     try:
-        points = []
+        points, options = [], {}
         for amt in COMPARE_AMOUNTS:
             r = requests.post(WU_URL, json=_wu_body(amt), timeout=TIMEOUT,
                               headers={**UA, "Accept": "application/json"})
             r.raise_for_status()
             d = r.json()
+            if amt == AMOUNT_HKD:
+                options = wu_options(d, amt, mid)
             grp = next((g for g in d.get("services_groups", []) if g.get("service") == "500"), None)
             row = next((p for p in (grp or {}).get("pay_groups", []) if p.get("fund_in") == "TG"), None)
             if not row:
@@ -291,7 +357,7 @@ def fetch_wu_quote(mid: float) -> dict[str, Any] | None:
         ref = next(p for p in points if p["amount_hkd"] == AMOUNT_HKD)
         return {
             "fee_flat_hkd": ref["fee_hkd"], "fx_margin_pct": ref["fx_margin_pct"],
-            "points": points, "reference_amount_hkd": AMOUNT_HKD,
+            "points": points, "reference_amount_hkd": AMOUNT_HKD, "options": options,
             "source": "api", "via": "western-union-catalog", "fetched_at": iso_now(),
         }
     except Exception as e:
@@ -732,7 +798,7 @@ def main() -> int:
         return 1
 
     if wise:
-        providers.append({"id": "wise", **wise})
+        providers.append({"id": "wise", **wise, "options": fetch_wise_card_options()})
     else:
         providers.append(
             {"id": "wise", "source": "unavailable", "fetched_at": iso_now()}
