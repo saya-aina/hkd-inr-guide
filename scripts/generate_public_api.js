@@ -53,7 +53,7 @@ function loadSandbox(ratesData) {
   return sandbox;
 }
 
-function buildProviderRecord(sandbox, id, ratesByAmount) {
+function buildProviderRecord(sandbox, id, ratesByAmount, ratesData) {
   const call = (expr) => vm.runInContext(expr, sandbox);
   const p = call(`PROVIDERS.find(x => x.id === ${JSON.stringify(id)})`);
   if (!p) return null;
@@ -102,6 +102,14 @@ function buildProviderRecord(sandbox, id, ratesByAmount) {
     last_verified: p.last_verified || null,
     service_notice: p.service_notice || null,
     live_source: ratesData_liveSourceFor(ratesByAmount, p.id),
+    // A promo feed is a first-transfer price. Anyone republishing these figures
+    // needs to know that, so it travels with the record (see developers.html).
+    promo_label: (ratesData.providers.find((r) => r.id === id) || {}).promo_label || null,
+    // Where the figure came from: the provider's own public quote feed, or a
+    // third-party rate-comparison feed standing in for it (methodology.html).
+    rate_source: (ratesData.providers.find((r) => r.id === id) || {}).via === "wise-comparison"
+      ? "third_party_comparison_feed"
+      : null,
     profile_url: `https://nriremit.com/remittance.html?provider=${encodeURIComponent(p.id)}`,
   };
 }
@@ -138,7 +146,7 @@ function main() {
 
   const providers = [];
   for (const id of ids) {
-    const rec = buildProviderRecord(sandbox, id, ratesByAmount);
+    const rec = buildProviderRecord(sandbox, id, ratesByAmount, ratesData);
     if (rec) providers.push(rec);
   }
 
@@ -159,6 +167,8 @@ function main() {
     mid_source: ratesData.mid_source,
     reference_amounts_hkd: REFERENCE_AMOUNTS_HKD,
     best_value_provider_id: bestValue ? bestValue.id : null,
+    // Set when best_value_provider_id is ranked on a new-customer promo price.
+    best_value_is_promo: !!(bestValue && bestValue.promo_label),
     providers,
     methodology_url: "https://nriremit.com/methodology.html",
     documentation_url: "https://nriremit.com/developers.html",

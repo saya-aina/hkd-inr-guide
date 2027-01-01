@@ -30,6 +30,8 @@
   .provider-name { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
   .score-chip { font-size: 11px; font-weight: 700; background: #dcfce7; color: #166534; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
   .theme-dark .score-chip { background: #14532d; color: #86efac; }
+  .promo-chip { font-size: 11px; font-weight: 700; background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .theme-dark .promo-chip { background: #431407; color: #fed7aa; border-color: #7c2d12; }
   .amount-row { font-size: 13px; color: #475569; margin-top: 2px; }
   .theme-dark .amount-row { color: #94a3b8; }
   .receive {
@@ -129,12 +131,14 @@
     const { amountUsed, q } = pickQuote(p);
     let html = '<div class="provider-row"><span class="provider-name">' + p.name + '</span>';
     if (p.nriremit_score != null) html += '<span class="score-chip">' + p.nriremit_score.toFixed(1) + '/10</span>';
+    if (p.promo_label) html += '<span class="promo-chip">New customers</span>';
     html += '</div>';
     html += '<div class="amount-row">Sending HK$' + fmtHKD(amountUsed) + '</div>';
     html += '<div class="receive">' + fmtINR(q.net_inr) + '<span class="unit">received</span></div>';
     html += '<div class="rate-line">1 HKD → ' + q.effective_rate_inr_per_hkd.toFixed(4) + ' INR · fee HK$' + q.fee_hkd.toFixed(2) + '</div>';
     document.getElementById("body").innerHTML = html;
-    document.getElementById("midLine").textContent = "Mid-market " + data.mid_market_rate.toFixed(4) + " · indicative, not a quote";
+    document.getElementById("midLine").textContent = "Mid-market " + data.mid_market_rate.toFixed(4) + " · indicative, not a quote" +
+      (p.promo_label ? " · this provider's rate is a first-transfer offer for new customers" : "");
     document.getElementById("liveText").textContent = "Live";
   }
 

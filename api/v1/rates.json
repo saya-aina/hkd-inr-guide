@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "generated_at": "2027-01-01T07:00:44Z",
+  "generated_at": "2027-01-01T07:09:00Z",
   "source_updated_at": "2027-01-01T07:00:40Z",
   "mid_market_rate": 11.9393,
   "mid_source": "wise",
@@ -13,6 +13,7 @@
     100000
   ],
   "best_value_provider_id": "panda",
+  "best_value_is_promo": true,
   "providers": [
     {
       "id": "wise",
@@ -79,6 +80,8 @@
       "last_verified": "2026-11-18",
       "service_notice": null,
       "live_source": "api",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=wise"
     },
     {
@@ -128,6 +131,8 @@
       "last_verified": "2026-12-31",
       "service_notice": null,
       "live_source": "api",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=wu"
     },
     {
@@ -195,6 +200,8 @@
       "last_verified": "2026-12-31",
       "service_notice": null,
       "live_source": "api_promo",
+      "promo_label": "new_customer_only",
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=panda"
     },
     {
@@ -262,6 +269,8 @@
       "last_verified": "2026-11-18",
       "service_notice": null,
       "live_source": "api",
+      "promo_label": null,
+      "rate_source": "third_party_comparison_feed",
       "profile_url": "https://nriremit.com/remittance.html?provider=ofx"
     },
     {
@@ -325,6 +334,8 @@
       "last_verified": "2026-12-26",
       "service_notice": null,
       "live_source": "curated",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=mg"
     },
     {
@@ -376,6 +387,8 @@
       "last_verified": "2026-12-26",
       "service_notice": null,
       "live_source": "curated",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=wirebarley"
     },
     {
@@ -443,6 +456,8 @@
       "last_verified": null,
       "service_notice": null,
       "live_source": "curated",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=singx"
     },
     {
@@ -506,6 +521,8 @@
       "last_verified": null,
       "service_notice": null,
       "live_source": "api",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=currencyfair"
     },
     {
@@ -569,6 +586,8 @@
       "last_verified": null,
       "service_notice": null,
       "live_source": "board",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=axisremit"
     },
     {
@@ -632,6 +651,8 @@
       "last_verified": null,
       "service_notice": null,
       "live_source": "board",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=hdfc"
     },
     {
@@ -695,6 +716,8 @@
       "last_verified": null,
       "service_notice": null,
       "live_source": "board",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=kotak"
     },
     {
@@ -758,6 +781,8 @@
       "last_verified": null,
       "service_notice": null,
       "live_source": "board",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=icici"
     },
     {
@@ -821,6 +846,8 @@
       "last_verified": "2026-12-28",
       "service_notice": null,
       "live_source": "board",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=federalbank"
     },
     {
@@ -884,6 +911,8 @@
       "last_verified": "2026-12-27",
       "service_notice": null,
       "live_source": "board",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=hsbc"
     },
     {
@@ -947,6 +976,8 @@
       "last_verified": null,
       "service_notice": null,
       "live_source": "board",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=dbs"
     },
     {
@@ -1010,6 +1041,8 @@
       "last_verified": null,
       "service_notice": null,
       "live_source": "board",
+      "promo_label": null,
+      "rate_source": null,
       "profile_url": "https://nriremit.com/remittance.html?provider=bochk"
     }
   ],

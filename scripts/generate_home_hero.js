@@ -63,7 +63,10 @@ function isRankable(p) {
 }
 
 function pill(p) {
-  return p.live_source === "api" || p.live_source === "api_promo"
+  // A promo feed is a first-transfer price, not the standard one: never let it
+  // render as a plain "Live" rate here (keep in step with renderHero() in index.html).
+  if (p.live_source === "api_promo") return '<span class="status-pill promo">New customers</span>';
+  return p.live_source === "api"
     ? '<span class="status-pill live">Live</span>'
     : '<span class="status-pill checked">Checked</span>';
 }
@@ -85,8 +88,10 @@ function main() {
 
   let html = '<div id="heroQuotes" data-amount="' + REFERENCE_HKD + '">\n';
   if (saving > 0) {
+    const promoTop = ranked[0].p.live_source === "api_promo";
     html += '  <p class="hq-save"><strong>+' + inr(saving) + "</strong> more than " + BASELINE_LABEL +
-      '\'s board rate today <span class="hq-save-sub">(' + esc(ranked[0].p.name) + " vs " + BASELINE_LABEL + ", fees included)</span></p>\n";
+      '\'s board rate today <span class="hq-save-sub">(' + esc(ranked[0].p.name) +
+      (promoTop ? "'s new-customer rate" : "") + " vs " + BASELINE_LABEL + ", fees included)</span></p>\n";
   }
   html += '  <ol class="hq-list">\n';
   ranked.forEach(({ p, q }, i) => {
@@ -101,6 +106,9 @@ function main() {
   });
   html += "  </ol>\n";
   const gen = new Date(api.generated_at).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  if (ranked.some((r) => r.p.live_source === "api_promo")) {
+    html += '  <p class="hq-promo-note">Rates marked <strong>New customers</strong> are a first-transfer offer. Returning customers normally pay more.</p>\n';
+  }
   html += '  <p class="hq-foot">Rates generated ' + gen + " · mid-market " + api.mid_market_rate.toFixed(4) +
     " · indicative, not a quote</p>\n";
   html += "</div>";
