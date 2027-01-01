@@ -1,26 +1,7 @@
 {
- "updated_at": "2027-01-01T07:30:50Z",
- "mid_market_rate": 71.838,
+ "updated_at": "2027-01-01T08:00:53Z",
+ "mid_market_rate": 71.8226,
  "providers": [
-  {
-   "id": "ocbc",
-   "name": "OCBC",
-   "type": "bank",
-   "via": "wise-comparison",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 30.0,
-     "rate": 69.7216,
-     "received_inr": 67630
-    },
-    "5000": {
-     "fee_sgd": 30.0,
-     "rate": 69.7216,
-     "received_inr": 346516
-    }
-   },
-   "collected_at": "2027-01-01T07:30:14.297695Z"
-  },
   {
    "id": "paypal",
    "name": "PayPal",
@@ -29,13 +10,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 6.51,
-     "rate": 68.82,
-     "received_inr": 68372
+     "rate": 68.8559,
+     "received_inr": 68408
     },
     "5000": {
      "fee_sgd": 6.51,
-     "rate": 68.82,
-     "received_inr": 343652
+     "rate": 68.8559,
+     "received_inr": 343831
     }
    },
    "collected_at": "2027-01-01T02:30:33.344464Z"
@@ -48,16 +29,53 @@
    "quotes": {
     "1000": {
      "fee_sgd": 15.0,
-     "rate": 69.2238,
-     "received_inr": 68185
+     "rate": 69.2599,
+     "received_inr": 68221
     },
     "5000": {
      "fee_sgd": 15.0,
-     "rate": 69.2238,
-     "received_inr": 345081
+     "rate": 69.2599,
+     "received_inr": 345260
     }
    },
    "collected_at": "2027-01-01T06:37:20.763268Z"
+  },
+  {
+   "id": "ocbc",
+   "name": "OCBC",
+   "type": "bank",
+   "via": "wise-comparison",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 30.0,
+     "rate": 69.7579,
+     "received_inr": 67665
+    },
+    "5000": {
+     "fee_sgd": 30.0,
+     "rate": 69.7579,
+     "received_inr": 346697
+    }
+   },
+   "collected_at": "2027-01-01T07:30:14.297695Z"
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "type": "moneyTransferProvider",
+   "via": "provider",
+   "quotes": {
+    "1000": {
+     "fee_sgd": 4.03,
+     "rate": 71.8226,
+     "received_inr": 71533
+    },
+    "5000": {
+     "fee_sgd": 17.18,
+     "rate": 71.8226,
+     "received_inr": 357879
+    }
+   }
   },
   {
    "id": "western-union",
@@ -73,24 +91,6 @@
      "fee_sgd": 16.5,
      "rate": 71.5422,
      "received_inr": 356531
-    }
-   }
-  },
-  {
-   "id": "wise",
-   "name": "Wise",
-   "type": "moneyTransferProvider",
-   "via": "provider",
-   "quotes": {
-    "1000": {
-     "fee_sgd": 4.03,
-     "rate": 71.838,
-     "received_inr": 71548
-    },
-    "5000": {
-     "fee_sgd": 17.18,
-     "rate": 71.838,
-     "received_inr": 357956
     }
    }
   },
@@ -119,13 +119,13 @@
    "quotes": {
     "1000": {
      "fee_sgd": 10.0,
-     "rate": 71.7633,
-     "received_inr": 71046
+     "rate": 71.7258,
+     "received_inr": 71009
     },
     "5000": {
      "fee_sgd": 10.0,
-     "rate": 71.7633,
-     "received_inr": 358099
+     "rate": 71.7258,
+     "received_inr": 357912
     }
    }
   }
