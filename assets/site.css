@@ -59,8 +59,8 @@ nav.main {
 .cta-pill:hover { background: var(--brand-strong); }
 .cta-pill.ghost { background: transparent; color: var(--brand-dark); border: 1px solid var(--line-strong); }
 .cta-pill.ghost:hover { background: var(--brand-soft); color: var(--brand-dark); border-color: var(--brand-soft); }
-@media (max-width: 940px) {
-  /* Phones and tablets: the links live behind a menu button (assets/nav.js). */
+@media (max-width: 1180px) {
+  /* Phones, tablets and narrow desktop windows: the links live behind a menu button (assets/nav.js). */
   nav.main { padding: 8px 10px 8px 14px; gap: 10px; }
   .logo-img { height: 40px; }
   .cta-pill { padding: 10px 16px; font-size: 14px; margin-left: auto; }
@@ -82,7 +82,7 @@ nav.main {
   nav.main.nav-open .nav-items a.active::after { display: none; }
   nav.main.nav-open .nav-items a.active { background: var(--brand-soft); }
 }
-@media (min-width: 941px) { .nav-toggle { display: none; } }
+@media (min-width: 1181px) { .nav-toggle { display: none; } }
 
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
@@ -1011,6 +1011,8 @@ a.mini-badge.badge-link:hover, a.mini-badge.badge-link:focus-visible { backgroun
 #rcResult, .snap-more { overflow-x: auto; }
 #table + table { display: block; overflow-x: auto; }
 
+.page-links { line-height: 2; margin: 0 0 16px; }
+.page-links a { color: var(--brand-dark); font-weight: 600; white-space: nowrap; }
 /* HOMEPAGE FAQ — plain <details>, so every answer is in the server-sent HTML for
    crawlers and readable with no JS. Closed by default; the text is there either way. */
 .faq-block { margin-bottom: 72px; }

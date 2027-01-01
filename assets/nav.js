@@ -1,4 +1,4 @@
-// Collapses the main navigation behind a menu button on phones and tablets (<= 940px).
+// Collapses the main navigation behind a menu button on narrower screens (<= 1180px).
 // Runs straight after the <nav> markup so there is no flash of the full nav row.
 (function () {
   var nav = document.querySelector("nav.main");
