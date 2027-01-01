@@ -336,64 +336,156 @@ def bank_page(pid):
                 "Bank route", f"{e(n)}: sending HKD to India, what your recipient gets", "An indicative, dated figure for the bank route, and when it is worth it.",
                 body, faqs, [("Home", ""), ("Provider reviews", "providers.html"), (n, f["slug"])], "2026-12-13", AS_OF)
 
+# slug: (left, right). Extra keys override the generated title, h1, sub and description lead.
 VS_NEW = {
+    "wise-vs-ofx-hkd-inr.html": ("wise", "ofx"), "wise-vs-western-union-hkd-inr.html": ("wise", "wu"),
+    "wise-vs-hdfc-bank-hkd-inr.html": ("wise", "hdfc"), "wirebarley-vs-moneygram-hkd-inr.html": ("wirebarley", "mg"),
+    "panda-remit-vs-western-union-hkd-inr.html": ("panda", "wu"),
     "wise-vs-moneygram-hkd-inr.html": ("wise", "mg"), "wise-vs-wirebarley-hkd-inr.html": ("wise", "wirebarley"),
     "wise-vs-currencyfair-hkd-inr.html": ("wise", "currencyfair"), "moneygram-vs-western-union-hkd-inr.html": ("mg", "wu"),
 }
+# Titles these URLs already had, kept so that search results do not churn.
+VS_HEAD = {
+    "wise-vs-ofx-hkd-inr.html": ("Wise vs OFX for Hong Kong to India: Which Has the Better Rate?",
+                                 "Wise vs OFX: which gives you more rupees for your Hong Kong dollars?"),
+    "wise-vs-western-union-hkd-inr.html": ("Wise vs Western Union for Hong Kong to India: Rate, Fee & Limit Compared",
+                                           "Wise vs Western Union: which is cheaper for Hong Kong to India?"),
+    "wise-vs-hdfc-bank-hkd-inr.html": ("Wise vs HDFC Bank: Is a Fintech Really Cheaper Than Your Own Bank?",
+                                       "Wise vs your own bank: is HDFC Bank's remittance rate actually worse?"),
+    "wirebarley-vs-moneygram-hkd-inr.html": ("WireBarley vs MoneyGram for Hong Kong to India: Cheaper vs Higher Limit",
+                                             "WireBarley vs MoneyGram: rate against transfer limit"),
+    "panda-remit-vs-western-union-hkd-inr.html": ("Panda Remit vs Western Union for Hong Kong to India: Which Is Cheaper?",
+                                                  "Panda Remit vs Western Union: a new-customer price against a live price"),
+}
+# Providers without an entry in provider-facts.json (that file also generates review pages).
+SIDE = {
+    "wise": {"slug": "rates-wise-hkd-inr-today.html", "link": "Wise: HKD to INR today",
+             "suits": "Anyone who wants the mid-market rate with one visible fee, an eFIRC, weekend processing and UPI payout.",
+             "watch": "The fee grows with the amount, and paying by debit card costs far more than bank transfer or FPS."},
+    "panda": {"slug": "panda-remit-review.html", "link": "Panda Remit review",
+              "suits": "A first transfer under its HK$100,000 cap where no eFIRC is needed.",
+              "watch": "The price shown here is a new-customer offer. Returning customers normally pay more, and Panda does not issue an eFIRC."},
+}
+
+def side(pid):
+    if pid in SIDE: return SIDE[pid]
+    if pid in banks:
+        b = banks[pid]
+        return {"slug": b["slug"], "link": b["name"] + " review", "suits": b["suits"], "watch": b["not_suits"] + " " + b["rate_basis"]}
+    f = facts[pid]
+    return {"slug": f["slug"], "link": f["name"] + ": HKD to INR review", "suits": f["suits"],
+            "watch": f["not_suits"] + " " + f["data_note"]}
+
+def paid(q, amt):
+    """What the sender actually pays. A provider that adds its fee on top converts the whole
+    amount (received / rate = amount), so the sender pays amount + fee."""
+    on_top = q["fee_hkd"] and abs(q["net_inr"] / q["effective_rate_inr_per_hkd"] - amt) < q["fee_hkd"] / 2
+    return amt + q["fee_hkd"] if on_top else amt
+
+def same_spend(a_id, b_id, amt):
+    """Rupee gap when both senders spend the same total, fee included."""
+    def val(i):
+        q = P[i]["quotes"][str(amt)]
+        return q["net_inr"] / paid(q, amt) * amt
+    a, b = val(a_id), val(b_id)
+    return (a_id if a >= b else b_id), abs(a - b)
+
+def data_status(p):
+    if p["type"] == "bank": return "Indicative bank board rate, not a quote"
+    if p.get("live_source") == "api_promo": return "New-customer promo price"
+    if not p.get("ranked"):
+        d = p.get("last_verified")
+        return (f"Checked by hand {fmt_date(d)}, not ranked" if d and p.get("checked") else "Not hand-verified, not ranked")
+    if p.get("rate_source") == "third_party_comparison_feed": return "Third-party comparison feed"
+    return "Live rate feed"
 
 def vs_page(slug):
-    a_id, b_id = VS_NEW[slug]; A, B = P[a_id], P[b_id]; fa, fb = facts.get(a_id), facts[b_id]
+    a_id, b_id = VS_NEW[slug]; A, B = P[a_id], P[b_id]; sa, sb = side(a_id), side(b_id)
     na, nb = A["name"], B["name"]
-    def row(label, fn): return f"<tr><td>{label}</td><td>{fn(A)}</td><td>{fn(B)}</td></tr>"
+    label = lambda i: P[i]["name"] + (" (new customers)" if P[i].get("live_source") == "api_promo" else "")
+    def row(lab, fn): return f"<tr><td>{lab}</td><td>{fn(A)}</td><td>{fn(B)}</td></tr>"
+    def has(p, amt): return str(amt) in p["quotes"] and p["max_single_transfer_hkd"] >= amt
     def qv(p, amt):
-        if str(amt) not in p["quotes"] or p["max_single_transfer_hkd"] < amt: return "Over the cap"
-        q = p["quotes"][str(amt)]; return f"{inr(q['net_inr'])} (fee HK${q['fee_hkd']:g}, margin {q['fx_margin_pct']:g}%)"
+        if not has(p, amt): return "Over the cap"
+        q = p["quotes"][str(amt)]
+        return f"{inr(q['net_inr'])}<br><span style=\"font-size:.9em\">you pay HK${paid(q, amt):,.2f}".replace(".00", "") + "</span>"
     yn = lambda k: (lambda p: "Yes" if p["flags"][k] else "No / not confirmed")
     shared = min(A["max_single_transfer_hkd"], B["max_single_transfer_hkd"])
+    small = na if A["max_single_transfer_hkd"] < B["max_single_transfer_hkd"] else nb
+    big = nb if small == na else na
     lines = []
-    for amt in (10000, 50000, 100000):
-        if amt > shared: 
-            small = na if A["max_single_transfer_hkd"] < B["max_single_transfer_hkd"] else nb
-            lines.append(f"At {hk(amt)} {e(small)} cannot carry the transfer (cap HK${shared:,}).")
-            continue
-        hi, diff, pct = gap_text(a_id, b_id, amt)
-        lines.append(f"At {hk(amt)}, {e(P[hi]['name'])} gives {inr(diff)} more ({pct:.1f}%).")
-    status = lambda p: "Hand-checked" if p["checked"] else "Indicative, not hand-verified"
+    for amt in (1000, 10000, 50000, 100000):
+        if amt > shared:
+            lines.append(f"Above HK${shared:,}, {e(small)} cannot carry a single transfer, so only {e(big)} of these two can.")
+            break
+        hi, diff = same_spend(a_id, b_id, amt)
+        lines.append(f"At {hk(amt)}, <strong>{e(label(hi))}</strong> is ahead by about {inr(diff)} for the same total spend.")
+    qa, qb = A["quotes"]["10000"], B["quotes"]["10000"]
+    pa, pb = paid(qa, 10000), paid(qb, 10000)
+    if abs(pa - pb) >= 0.01:
+        lines.append(f"On a HK$10,000 order, {e(na)} delivers {inr(qa['net_inr'])} for HK${pa:,.2f} paid, and {e(nb)} delivers {inr(qb['net_inr'])} for HK${pb:,.2f} paid. "
+                     "Our main table ranks on rupees received, so its order can differ.")
+    for pid in (a_id, b_id):
+        p = P[pid]
+        if p.get("live_source") == "api_promo":
+            lines.append(f"{e(p['name'])}'s figure is a new-customer offer. Returning customers normally pay more.")
+        elif p["type"] == "bank":
+            lines.append(f"{e(p['name'])}'s figure is an indicative board rate. Ask the bank for its actual rate.")
+        elif not p.get("ranked") and p.get("checked") and p.get("last_verified"):
+            lines.append(f"{e(p['name'])}'s figure was typed in by hand on {fmt_date(p['last_verified'])} and is not ranked.")
+    diffs = []
+    for key, what in (("nre", "routes to an NRE account"), ("firc", "issues an eFIRC"), ("weekend_processing", "processes at weekends"), ("upi", "pays out to UPI")):
+        if A["flags"][key] != B["flags"][key]:
+            yes, no = (na, nb) if A["flags"][key] else (nb, na)
+            diffs.append(f"<li>{e(yes)} {what}; we have not confirmed that {e(no)} does.</li>")
+    if A["max_single_transfer_hkd"] != B["max_single_transfer_hkd"]:
+        diffs.append(f"<li>Per-transfer cap: HK${A['max_single_transfer_hkd']:,} with {e(na)}, HK${B['max_single_transfer_hkd']:,} with {e(nb)}.</li>")
+    if A["delivery_minutes"] != B["delivery_minutes"]:
+        diffs.append(f"<li>Stated speed: {e(A['delivery_label'])} with {e(na)}, {e(B['delivery_label'])} with {e(nb)}.</li>")
+    diff_html = f'<h2 id="differences">Differences that do not move with the rate</h2>\n<ul>{"".join(diffs)}</ul>' if diffs else ""
+    lic = lambda p: (f"{e(p['hk_license']['entity'])}" + (f", {e(p['hk_license']['licence_no'])}" if p['hk_license'].get('licence_no') else ", number not published")) if p.get("hk_license") else "Not listed by us"
+    more = "".join(f'<li><a href="{sl}">{e(t)}</a></li>' for sl, t in VS if sl != slug)
     body = f'''<div class="in-brief">
   <p style="margin:0 0 10px;font-weight:700;color:var(--dark)">{e(na)} vs {e(nb)}, {fmt_date(AS_OF)}</p>
   <ul>{"".join(f"<li>{l}</li>" for l in lines)}
   <li>Mid-market rate: {MID} INR per HKD. Figures are indicative comparison numbers, not quotes.</li></ul>
 </div>
 <h2 id="table">{e(na)} vs {e(nb)}: side by side</h2>
-<table><tr><th></th><th>{e(na)}</th><th>{e(nb)}</th></tr>
-{row("HK$10,000 sent", lambda p: qv(p, 10000))}
-{row("HK$50,000 sent", lambda p: qv(p, 50000))}
-{row("HK$100,000 sent", lambda p: qv(p, 100000))}
+<div style="overflow-x:auto"><table><tr><th></th><th>{e(na)}</th><th>{e(nb)}</th></tr>
+{row("HK$1,000 order", lambda p: qv(p, 1000))}
+{row("HK$10,000 order", lambda p: qv(p, 10000))}
+{row("HK$50,000 order", lambda p: qv(p, 50000))}
+{row("HK$100,000 order", lambda p: qv(p, 100000))}
+{row("Rate margin at HK$10,000", lambda p: f"{p['quotes']['10000']['fx_margin_pct']:g}% below mid-market")}
 {row("Per-transfer cap", lambda p: "HK$" + format(p["max_single_transfer_hkd"], ","))}
 {row("Speed", lambda p: e(p["delivery_label"]))}
 {row("NRE account", yn("nre"))}{row("eFIRC", yn("firc"))}{row("Weekend processing", yn("weekend_processing"))}{row("UPI payout", yn("upi"))}
-{row("Data status", status)}
-</table>
+{row("HK licence", lic)}
+{row("Data status", data_status)}
+</table></div>
+{diff_html}
 <h2 id="suits">Which one suits you</h2>
-<p><strong>{e(na)}:</strong> {e(fa['suits']) if fa else 'Anyone who wants the mid-market rate with a transparent fee, with eFIRC, weekend processing and UPI payout available (verified 18 Nov 2026).'}</p>
-<p><strong>{e(nb)}:</strong> {e(fb['suits'])}</p>
+<p><strong>{e(na)}:</strong> {e(sa['suits'])}</p>
+<p><strong>{e(nb)}:</strong> {e(sb['suits'])}</p>
 <h2 id="watch">What to watch</h2>
-<p>{e(fb['not_suits'])} {e(fb['data_note'])}</p>
+<p><strong>{e(na)}:</strong> {e(sa['watch'])}</p>
+<p><strong>{e(nb)}:</strong> {e(sb['watch'])}</p>
 <div class="callout"><strong>Disclosure:</strong> nriremit is independent and does not accept payment to change a ranking. Neither provider here carries an affiliate or tracking link on this page. Not legal, tax or financial advice. <a href="methodology.html">How we check</a>.</div>
 <h2>More comparisons</h2>
-<ul><li><a href="{fb['slug']}">{e(nb)}: HKD to INR review</a></li>
-{f'<li><a href="{fa["slug"]}">{e(na)}: HKD to INR review</a></li>' if fa else '<li><a href="rates-wise-hkd-inr-today.html">Wise: HKD to INR today</a></li>'}
+<ul><li><a href="{sa['slug']}">{e(sa['link'])}</a></li><li><a href="{sb['slug']}">{e(sb['link'])}</a></li>
+{more}
 <li><a href="compare.html">All head-to-head comparisons</a></li><li><a href="providers.html">All provider reviews</a></li><li><a href="remittance.html">Compare all 16 providers</a></li></ul>'''
-    hi10, d10, p10 = gap_text(a_id, b_id, 10000)
+    hi10, d10 = same_spend(a_id, b_id, 10000)
     faqs = [
-        (f"Is {na} or {nb} cheaper for HK$10,000 to India?", f"On {fmt_date(AS_OF)}, {P[hi10]['name']} gives about {inr(d10)} more rupees ({p10:.1f}%) on our indicative figures. Confirm on each provider's own quote page."),
+        (f"Is {na} or {nb} cheaper for HK$10,000 to India?", f"On {fmt_date(AS_OF)}, {label(hi10)} is ahead by about {inr(d10)} for the same total spend, fees included, on our indicative figures. Confirm on each provider's own quote page."),
         (f"What is the maximum transfer with {na} and {nb}?", f"{na}: HK${A['max_single_transfer_hkd']:,}. {nb}: HK${B['max_single_transfer_hkd']:,} per transfer."),
         (f"Which one supports an eFIRC and NRE accounts?", f"{na}: NRE {'yes' if A['flags']['nre'] else 'not confirmed'}, eFIRC {'yes' if A['flags']['firc'] else 'not confirmed'}. {nb}: NRE {'yes' if B['flags']['nre'] else 'not confirmed'}, eFIRC {'yes' if B['flags']['firc'] else 'not confirmed'}."),
     ]
-    t = f"{na} vs {nb}: HKD to INR Compared"
-    return page(slug, t, f"{na} vs {nb} for Hong Kong to India: HK$10,000 gap {inr(d10)}, fees, limits, NRE and eFIRC, dated {fmt_date(AS_OF)}.",
-                "Provider vs provider", f"{e(na)} vs {e(nb)}: which gives more rupees from Hong Kong?", "Same dated numbers for both, with who each one suits.",
-                body, faqs, [("Home", ""), ("Compare", "compare.html"), (f"{na} vs {nb}", slug)], "2026-12-13", AS_OF)
+    title, h1 = VS_HEAD.get(slug, (f"{na} vs {nb}: HKD to INR Compared", f"{na} vs {nb}: which gives more rupees from Hong Kong?"))
+    return page(slug, title, f"{na} vs {nb} for Hong Kong to India: what you pay and what arrives, limits, NRE and eFIRC, dated {fmt_date(AS_OF)}.",
+                "Provider vs provider", h1, "What you pay, what arrives, and who each one suits.",
+                body, faqs, [("Home", ""), ("Compare", "compare.html"), (f"{na} vs {nb}", slug)],
+                "2026-12-08" if slug in VS_HEAD else "2026-12-13", AS_OF)
 
 def banks_vs_fintechs():
     bank_ids = [p["id"] for p in rates["providers"] if p["type"] == "bank"]

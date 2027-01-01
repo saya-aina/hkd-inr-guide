@@ -12,7 +12,7 @@
   "hdfc": {
     "slug": "hdfc-remitnow-hong-kong.html", "name": "HDFC Bank RemitNow",
     "kind": "Indian bank remittance scheme for NRIs",
-    "rate_basis": "HDFC's published TT buying rate (board rate, last checked 18 Nov 2026). It is a rate, not a quote, and account holders can sometimes negotiate a better one.",
+    "rate_basis": "HDFC's published TT buying rate (board rate, read from its rate sheet). It is a rate, not a quote, and account holders can sometimes negotiate a better one.",
     "suits": "An existing HDFC account holder, especially one with a relationship-manager-serviced NRI account, sending large, infrequent amounts where you can ask for the actual rate on offer.",
     "not_suits": "Anyone comparing on price for a routine transfer: there is no separately stated fee, but the cost is built into a wide exchange-rate margin that statements never show.",
     "extra": "Both HDFC and Wise route to NRE accounts and issue an eFIRC, so the difference is the rate, not the compliance features.",
