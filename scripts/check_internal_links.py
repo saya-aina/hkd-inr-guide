@@ -24,7 +24,7 @@ class P(HTMLParser):
             self.noindex = True
 
 pages = {}
-for f in sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("singapore/*.html")):
+for f in sorted(ROOT.glob("*.html")):
     p = P(); p.feed(f.read_text(encoding="utf-8")); pages[f.relative_to(ROOT).as_posix()] = p
 
 sitemap = set(re.findall(r"<loc>https://nriremit\.com/?([^<]*)</loc>", (ROOT/"sitemap.xml").read_text()))
