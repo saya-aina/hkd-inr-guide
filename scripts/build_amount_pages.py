@@ -168,21 +168,6 @@ PERSONA_FOR = {"rates-hkd-to-inr-10000.html": 10000, "rates-hkd-to-inr-50000.htm
                "best-fastest-hkd-to-inr-today.html": 10000, "best-for-nre-today.html": 10000}
 
 CONT = re.compile(r'(<div id="(?:rankTable|provTable)">)(?:Loading live rates…|<!-- STATIC_RANK_START -->.*?<!-- STATIC_RANK_END -->)(</div>)', re.S)
-MONTH = datetime.date.fromisoformat(AS_OF).strftime("%b %Y")
-# Month stamp in the title. These pages are rebuilt every 30 minutes, so the month is
-# always the current one; the stamp is replaced, never appended twice.
-STAMP = re.compile(r",? \((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}\)|, (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}")
-TITLE = re.compile(r'(<title>|<meta property="og:title" content="|<meta name="twitter:title" content=")([^<"]+)')
-
-def stamp_title(m):
-    """Swap the vague "Today" for the actual month. Rebuilt every 30 minutes, so it stays
-    current; an existing stamp is replaced rather than appended to. The brand suffix is
-    dropped when the result would run past roughly what Google shows."""
-    head, sep, brand = STAMP.sub("", m.group(2)).partition(" | ")
-    head = head.replace(" Today:", ":").replace(" Today", "") + f", {MONTH}"
-    if len(head + sep + brand) > 65: sep = brand = ""
-    return m.group(1) + head + sep + brand
-
 TS = re.compile(r'(<p class="updated" id="tsLine">)[^<]*(</p>)')
 
 sm_path = ROOT / "sitemap.xml"; sm = sm_path.read_text(encoding="utf-8")
@@ -194,7 +179,6 @@ for slug, fn in PAGES.items():
         row = persona_row(PERSONA_FOR[slug], slug)
         new, k = PERSONA.subn(lambda m: m.group(1) + "\n" + row + "\n" + m.group(2), new)
         if k != 1: raise SystemExit(f"{slug}: persona markers not found ({k})")
-    new = TITLE.sub(stamp_title, new)
     new = TS.sub(lambda m: m.group(1) + f"Updated {when(AS_OF)}. Live rates refresh every 30 minutes; figures are indicative, not a quote." + m.group(2), new)
     if new == old: continue
     path.write_text(new, encoding="utf-8")
