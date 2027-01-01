@@ -100,7 +100,40 @@ def pn_links(a):
         parts.append(f'<a href="{WIN_PAGE[cb[0][0]["id"]]}">Winner today: {e(cb[0][0]["name"])}</a>')
     return "<p>" + " · ".join(parts) + "</p>"
 
-def amount_inner(a, flag=None, order=None, label=""):
+PERSONA_PAGE = {"cheapest": "best-cheapest-hkd-to-inr-today.html",
+                "fastest": "best-fastest-hkd-to-inr-today.html",
+                "audit": "best-for-nre-today.html"}
+
+def persona_row(a, self_slug=None):
+    """Winner for each way of choosing, from the providers we rank at this amount.
+    Cheapest = most rupees received. Fastest = shortest stated delivery, ties to most rupees.
+    Best audit trail = NRE routing and an eFIRC, then most rupees."""
+    ranked = checked_best(a)
+    if not ranked: return ""
+    audit = [r for r in ranked if r[0]["flags"]["nre"] and r[0]["flags"]["firc"]]
+    picks = [
+        ("cheapest", "Cheapest", ranked[0], inr(ranked[0][1]["net_inr"]) + " received"),
+        ("fastest", "Fastest", sorted(ranked, key=lambda x: (x[0]["delivery_minutes"], -x[1]["net_inr"]))[0], None),
+        ("audit", "Best audit trail", audit[0] if audit else None, "NRE and eFIRC"),
+    ]
+    cells = []
+    for key, label, pick, detail in picks:
+        if not pick:
+            cells.append(f'<li><span class="persona-label">{label}</span><span class="persona-pick">'
+                         f'No ranked provider qualifies at {hk(a)} today</span></li>')
+            continue
+        prov, q = pick
+        name = e(prov["name"]) + (" (new customers)" if prov["live_source"] == "api_promo" else "")
+        text = detail or e(prov["delivery_label"])
+        href = PERSONA_PAGE[key]
+        inner = (f'<span class="persona-pick">{name}</span><span class="persona-detail">{text}</span>')
+        cells.append(f'<li><span class="persona-label">{label}</span>'
+                     + (inner if href == self_slug else f'<a href="{href}">{inner}</a>') + "</li>")
+    return (f'<ul class="persona-row">{"".join(cells)}</ul>\n'
+            f'<p class="persona-foot">Winners at {hk(a)} among the providers we rank, '
+            f'recalculated every 30 minutes. Speed is each provider\'s own stated time, not a measured one.</p>')
+
+def amount_inner(a, flag=None, order=None, label="", self_slug=None):
     rows = sorted(eligible(a, flag), key=order or (lambda x: -x[1]["net_inr"]))
     return summary(a, flag, label) + "\n" + table(rows, a) + "\n" + notes(a) + ("\n" + winners_line() if not flag else "") + "\n" + (pn_links(a) if not flag and order is None else "")
 
@@ -123,12 +156,33 @@ PAGES = {
     "rates-hkd-to-inr-10000.html": lambda: range_inner([5000, 10000]),
     "rates-hkd-to-inr-50000.html": lambda: range_inner([25000, 50000]),
     "rates-hkd-to-inr-100000.html": lambda: amount_inner(100000),
-    "best-cheapest-hkd-to-inr-today.html": lambda: amount_inner(10000),
-    "best-fastest-hkd-to-inr-today.html": lambda: amount_inner(10000, order=lambda x: (x[0]["delivery_minutes"], -x[1]["net_inr"])),
-    "best-for-nre-today.html": lambda: amount_inner(10000, flag="nre", label=" that route to an NRE account"),
+    "best-cheapest-hkd-to-inr-today.html": lambda: amount_inner(10000, self_slug="best-cheapest-hkd-to-inr-today.html"),
+    "best-fastest-hkd-to-inr-today.html": lambda: amount_inner(10000, order=lambda x: (x[0]["delivery_minutes"], -x[1]["net_inr"]), self_slug="best-fastest-hkd-to-inr-today.html"),
+    "best-for-nre-today.html": lambda: amount_inner(10000, flag="nre", label=" that route to an NRE account", self_slug="best-for-nre-today.html"),
     "rates-wise-hkd-inr-today.html": wise_inner,
 }
+PERSONA = re.compile(r"(<!-- PERSONA_START -->).*?(<!-- PERSONA_END -->)", re.S)
+# The amount the persona row is about, per page, and the page itself so it does not link to itself.
+PERSONA_FOR = {"rates-hkd-to-inr-10000.html": 10000, "rates-hkd-to-inr-50000.html": 50000,
+               "rates-hkd-to-inr-100000.html": 100000, "best-cheapest-hkd-to-inr-today.html": 10000,
+               "best-fastest-hkd-to-inr-today.html": 10000, "best-for-nre-today.html": 10000}
+
 CONT = re.compile(r'(<div id="(?:rankTable|provTable)">)(?:Loading live rates…|<!-- STATIC_RANK_START -->.*?<!-- STATIC_RANK_END -->)(</div>)', re.S)
+MONTH = datetime.date.fromisoformat(AS_OF).strftime("%b %Y")
+# Month stamp in the title. These pages are rebuilt every 30 minutes, so the month is
+# always the current one; the stamp is replaced, never appended twice.
+STAMP = re.compile(r",? \((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}\)|, (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}")
+TITLE = re.compile(r'(<title>|<meta property="og:title" content="|<meta name="twitter:title" content=")([^<"]+)')
+
+def stamp_title(m):
+    """Swap the vague "Today" for the actual month. Rebuilt every 30 minutes, so it stays
+    current; an existing stamp is replaced rather than appended to. The brand suffix is
+    dropped when the result would run past roughly what Google shows."""
+    head, sep, brand = STAMP.sub("", m.group(2)).partition(" | ")
+    head = head.replace(" Today:", ":").replace(" Today", "") + f", {MONTH}"
+    if len(head + sep + brand) > 65: sep = brand = ""
+    return m.group(1) + head + sep + brand
+
 TS = re.compile(r'(<p class="updated" id="tsLine">)[^<]*(</p>)')
 
 sm_path = ROOT / "sitemap.xml"; sm = sm_path.read_text(encoding="utf-8")
@@ -136,6 +190,11 @@ for slug, fn in PAGES.items():
     path = ROOT / slug; old = path.read_text(encoding="utf-8")
     new, n = CONT.subn(lambda m: m.group(1) + block(fn()) + m.group(2), old)
     if n != 1: raise SystemExit(f"{slug}: container not found ({n})")
+    if slug in PERSONA_FOR:
+        row = persona_row(PERSONA_FOR[slug], slug)
+        new, k = PERSONA.subn(lambda m: m.group(1) + "\n" + row + "\n" + m.group(2), new)
+        if k != 1: raise SystemExit(f"{slug}: persona markers not found ({k})")
+    new = TITLE.sub(stamp_title, new)
     new = TS.sub(lambda m: m.group(1) + f"Updated {when(AS_OF)}. Live rates refresh every 30 minutes; figures are indicative, not a quote." + m.group(2), new)
     if new == old: continue
     path.write_text(new, encoding="utf-8")

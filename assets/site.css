@@ -988,3 +988,21 @@ a.mini-badge.badge-link:hover, a.mini-badge.badge-link:focus-visible { backgroun
 .after-click summary { cursor: pointer; font-weight: 600; }
 .after-click ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.5; }
 .provider-foot { flex-wrap: wrap; gap: 8px; }
+
+/* Phone width: three things were pushing the page sideways.
+   A grid item defaults to min-width:auto, so the widest table inside it stretched the
+   whole column past the viewport; the static rates table and the guide tab panels then
+   carried their own tables past the edge. Each now scrolls inside its own box. */
+.main-grid > *, .tools-block > * { min-width: 0; }
+@media (max-width: 760px) { .tools-block { grid-template-columns: minmax(0, 1fr); } }
+#static-rates-fallback, .tabpanel, #rankTable, #provTable { overflow-x: auto; }
+
+/* Winner-by-persona row on the amount and "best today" pages */
+.persona-row { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 0 0 14px; padding: 0; }
+.persona-row li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.persona-row a { text-decoration: none; display: block; }
+.persona-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-faint); font-weight: 700; }
+.persona-pick { display: block; font-weight: 700; color: var(--brand-dark); margin-top: 2px; }
+.persona-detail { display: block; font-size: 13px; color: var(--ink-soft); }
+.persona-foot { font-size: 12.5px; color: var(--ink-faint); margin: 0 0 18px; }
+.cta-facts { display: block; }
