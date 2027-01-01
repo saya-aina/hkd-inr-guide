@@ -592,13 +592,13 @@ function renderReverse() {
     const h = hkdForTarget(p, target);
     return h == null ? null : { p: p, h: h, e: effectiveINR(p, h) };
   }).filter(r => r && r.e).sort((a, b) => a.h - b.h);
-  if (!rows.length) { out.innerHTML = '<p class="tool-note">No checked provider can deliver that amount in a single transfer. Try a smaller amount or split it.</p>'; return; }
+  if (!rows.length) { out.innerHTML = '<p class="tool-note">No ranked provider can deliver that amount in a single transfer. Try a smaller amount or split it.</p>'; return; }
   const best = rows[0], worst = rows[rows.length - 1];
   out.innerHTML = '<p class="rc-head">To deliver <strong>₹' + target.toLocaleString("en-IN") + '</strong>, send about <strong>HK$' + best.h.toLocaleString("en-IN") + '</strong> with ' + best.p.name + '.' +
     (rows.length > 1 ? ' That is HK$' + (worst.h - best.h).toLocaleString("en-IN") + ' less than the dearest checked option.' : '') + '</p>' +
     '<table class="rc-table"><thead><tr><th>Provider</th><th>You send</th><th>Fee</th><th>They receive</th></tr></thead><tbody>' +
     rows.map(r => '<tr><td>' + r.p.name + '</td><td>HK$' + r.h.toLocaleString("en-IN") + '</td><td>' + (r.e.flat === 0 ? "Zero" : fmtFee(r.e.flat)) + '</td><td>₹' + Math.round(r.e.net_inr).toLocaleString("en-IN") + '</td></tr>').join("") +
-    '</tbody></table><p class="tool-fine">Checked providers only, rounded up to whole HKD so the recipient never gets less than you asked for. Banks and unverified providers are excluded because their figures are indicative.</p>' +
+    '</tbody></table><p class="tool-fine">Ranked providers only (live or promo feeds), rounded up to whole HKD so the recipient never gets less than you asked for. Banks, hand-typed quotes and unverified providers are excluded because their figures are indicative or can go stale.</p>' +
     '<button type="button" class="tool-btn" id="rcUse">Use HK$' + best.h.toLocaleString("en-IN") + ' in the comparison</button>';
   document.getElementById("rcUse").addEventListener("click", () => {
     hkdEl.value = best.h; hkdEl.dispatchEvent(new Event("input", { bubbles: true }));
