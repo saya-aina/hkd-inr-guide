@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
-  "generated_at": "2027-01-02T06:01:05Z",
-  "source_updated_at": "2027-01-02T06:01:02Z",
+  "generated_at": "2027-01-02T06:30:44Z",
+  "source_updated_at": "2027-01-02T06:30:40Z",
   "mid_market_rate": 11.9288,
   "mid_source": "wise",
   "reference_amounts_hkd": [
@@ -159,50 +159,50 @@
       "type": "fintech",
       "quotes": {
         "1000": {
-          "net_inr": 11825.02,
+          "net_inr": 11824.78,
           "total_paid_hkd": 1030,
-          "net_inr_equal_spend": 11480.6,
-          "effective_rate_inr_per_hkd": 11.825,
+          "net_inr_equal_spend": 11480.37,
+          "effective_rate_inr_per_hkd": 11.8248,
           "fee_hkd": 30,
           "fx_margin_pct": 0.87
         },
         "5000": {
-          "net_inr": 59125.1,
+          "net_inr": 59123.9,
           "total_paid_hkd": 5030,
-          "net_inr_equal_spend": 58772.46,
-          "effective_rate_inr_per_hkd": 11.825,
+          "net_inr_equal_spend": 58771.28,
+          "effective_rate_inr_per_hkd": 11.8248,
           "fee_hkd": 30,
           "fx_margin_pct": 0.87
         },
         "10000": {
-          "net_inr": 118250.19,
+          "net_inr": 118247.81,
           "total_paid_hkd": 10030,
-          "net_inr_equal_spend": 117896.5,
-          "effective_rate_inr_per_hkd": 11.825,
+          "net_inr_equal_spend": 117894.13,
+          "effective_rate_inr_per_hkd": 11.8248,
           "fee_hkd": 30,
           "fx_margin_pct": 0.87
         },
         "25000": {
-          "net_inr": 295625.49,
+          "net_inr": 295619.52,
           "total_paid_hkd": 25030,
-          "net_inr_equal_spend": 295271.16,
-          "effective_rate_inr_per_hkd": 11.825,
+          "net_inr_equal_spend": 295265.2,
+          "effective_rate_inr_per_hkd": 11.8248,
           "fee_hkd": 30,
           "fx_margin_pct": 0.87
         },
         "50000": {
-          "net_inr": 591250.97,
+          "net_inr": 591239.04,
           "total_paid_hkd": 50030,
-          "net_inr_equal_spend": 590896.43,
-          "effective_rate_inr_per_hkd": 11.825,
+          "net_inr_equal_spend": 590884.51,
+          "effective_rate_inr_per_hkd": 11.8248,
           "fee_hkd": 30,
           "fx_margin_pct": 0.87
         },
         "100000": {
-          "net_inr": 1182501.94,
+          "net_inr": 1182478.09,
           "total_paid_hkd": 100030,
-          "net_inr_equal_spend": 1182147.3,
-          "effective_rate_inr_per_hkd": 11.825,
+          "net_inr_equal_spend": 1182123.45,
+          "effective_rate_inr_per_hkd": 11.8248,
           "fee_hkd": 30,
           "fx_margin_pct": 0.87
         }
