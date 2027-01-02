@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:31:01Z",
+  "updated_at": "2027-01-02T04:00:52Z",
   "mid_market_rate": 11.9288,
   "mid_source": "wise",
   "reference_amount_hkd": 10000,
@@ -11,19 +11,19 @@
       "fx_margin_pct": 0.0,
       "reference_amount_hkd": 10000,
       "source": "api",
-      "fetched_at": "2027-01-02T03:30:32Z",
+      "fetched_at": "2027-01-02T04:00:22Z",
       "options": {
         "bank_debit": {
           "rate": 11.9288,
           "fee_hkd": 476.5,
           "fee_included": true,
-          "fetched_at": "2027-01-02T03:30:32Z"
+          "fetched_at": "2027-01-02T04:00:22Z"
         },
         "bank_credit": {
           "rate": 11.9288,
           "fee_hkd": 488.27,
           "fee_included": true,
-          "fetched_at": "2027-01-02T03:30:32Z"
+          "fetched_at": "2027-01-02T04:00:22Z"
         }
       }
     },
@@ -47,7 +47,7 @@
       "source": "api",
       "via": "wise-comparison",
       "quote_collected_at": "2027-01-02T02:24:01.241975Z",
-      "fetched_at": "2027-01-02T03:30:33Z"
+      "fetched_at": "2027-01-02T04:00:23Z"
     },
     {
       "id": "wu",
@@ -76,54 +76,54 @@
           "rate": 11.4531643,
           "fee_hkd": 280.0,
           "fee_included": false,
-          "fetched_at": "2027-01-02T03:30:35Z"
+          "fetched_at": "2027-01-02T04:00:24Z"
         },
         "cash_bank": {
           "rate": 11.7965089,
           "fee_hkd": 5.0,
           "fee_included": false,
-          "fetched_at": "2027-01-02T03:30:35Z"
+          "fetched_at": "2027-01-02T04:00:24Z"
         },
         "cash_debit": {
           "rate": 11.4531643,
           "fee_hkd": 280.0,
           "fee_included": false,
-          "fetched_at": "2027-01-02T03:30:35Z"
+          "fetched_at": "2027-01-02T04:00:24Z"
         },
         "bank_credit": {
           "rate": 11.7985555,
           "fee_hkd": 280.0,
           "fee_included": false,
-          "fetched_at": "2027-01-02T03:30:35Z"
+          "fetched_at": "2027-01-02T04:00:24Z"
         },
         "bank_debit": {
           "rate": 11.7985555,
           "fee_hkd": 280.0,
           "fee_included": false,
-          "fetched_at": "2027-01-02T03:30:35Z"
+          "fetched_at": "2027-01-02T04:00:24Z"
         },
         "upi_credit": {
           "rate": 11.790548,
           "fee_hkd": 280.0,
           "fee_included": false,
-          "fetched_at": "2027-01-02T03:30:35Z"
+          "fetched_at": "2027-01-02T04:00:24Z"
         },
         "upi_bank": {
           "rate": 11.8739998,
           "fee_hkd": 5.0,
           "fee_included": false,
-          "fetched_at": "2027-01-02T03:30:35Z"
+          "fetched_at": "2027-01-02T04:00:24Z"
         },
         "upi_debit": {
           "rate": 11.790548,
           "fee_hkd": 280.0,
           "fee_included": false,
-          "fetched_at": "2027-01-02T03:30:35Z"
+          "fetched_at": "2027-01-02T04:00:24Z"
         }
       },
       "source": "api",
       "via": "western-union-catalog",
-      "fetched_at": "2027-01-02T03:30:35Z"
+      "fetched_at": "2027-01-02T04:00:25Z"
     },
     {
       "id": "currencyfair",
@@ -152,7 +152,7 @@
       "reference_amount_hkd": 10000,
       "source": "api",
       "via": "currencyfair-comparisonQuotes",
-      "fetched_at": "2027-01-02T03:30:37Z"
+      "fetched_at": "2027-01-02T04:00:27Z"
     },
     {
       "id": "panda",
@@ -161,8 +161,8 @@
       "reference_amount_hkd": 10000,
       "source": "api_promo",
       "promo_label": "new_customer_only",
-      "published_at": "2027-01-02T03:34:38Z",
-      "fetched_at": "2027-01-02T03:30:38Z"
+      "published_at": "2027-01-02T04:04:27Z",
+      "fetched_at": "2027-01-02T04:00:28Z"
     },
     {
       "id": "icici",
@@ -171,7 +171,7 @@
       "rate_inr_per_hkd": 11.59,
       "fx_margin_pct": 2.84,
       "published_at": "2027-01-01T03:46:43Z",
-      "fetched_at": "2027-01-02T01:00:24Z"
+      "fetched_at": "2027-01-02T04:00:32Z"
     },
     {
       "id": "axisremit",
